@@ -20,3 +20,6 @@ reports/validation/environment.json
 *.user
 *.suo
 *.ispac
+
+# Local review notes and diagnostic experiments; excluded from the handoff.
+/.local-review/

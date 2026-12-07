@@ -16,6 +16,8 @@ Chau explicitly authorized committing and pushing the current deliverables on De
 
 ### Updated prerequisite findings
 
+Publication integration on December 8, 2026: after Chau authorized commit/push, merged remote revision `a9a1c95`. Nguyen's accepted files are retained. The two original sheets of the latest remote workbook are preserved byte-for-byte, with only SSAS Validation added. All 15 comparator/artifact tests passed again on this integrated workbook. Earlier revision-divergence and no-Git statements below are dated inspection history. Google Docs publication and cube execution remain blocked; Git publication does not complete those tasks.
+
 - Approved reference `a9a1c95` is available in local Git objects and is newer than working HEAD `85585c5`. Read through `git show`; no revision switched or files from Nguyen replaced.
 - SSIS is accepted under that reference's criteria. Rechecked **71 first-run data conditions**, including **180519 x 32** typed staging fields. Successful repeat is accepted from operator confirmation; no post-repeat data verification claimed. Older missing-main-sales/per-mode/integrity statements below are historical and superseded.
 - Q02 selected-set share, Q03 ProductId tie-break and Q04 dynamic median rules are DECIDED in the reference workbook. Old local sheet notes are preserved but do not govern current C2/C3 controls.

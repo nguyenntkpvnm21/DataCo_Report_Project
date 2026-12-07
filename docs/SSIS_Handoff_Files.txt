@@ -1,0 +1,45 @@
+DataCo SSIS handoff - commit contents
+
+A = added, M = modified, D = removed.
+Local review notes, diagnostics, temporary files, build binaries and caches are excluded.
+First-run data evidence is retained; repeat execution is accepted from operator confirmation without separate second-run artifacts.
+
+A  .gitattributes
+M  .gitignore
+M  README.md
+D  docs/Chau_Change_Log.md
+M  docs/Chau_SQL_Reconciliation.md
+D  docs/Chau_Task_Status.md
+M  docs/Chau_Validation_Run_Guide.md
+M  docs/DataCo_DW_Review.md
+A  docs/SSIS_Handoff_Files.txt
+M  docs/SSIS_Run_Guide.md
+M  docs/SSIS_Validation_Results.md
+M  notebooks/DataCo_Analysis_Validation.ipynb
+M  reports/DataCo_Analysis_Validation.xlsx
+M  reports/validation/baseline.json
+M  reports/validation/csv_checks.csv
+M  reports/validation/csv_sql_reconciliation.csv
+M  reports/validation/final_checks.json
+A  reports/validation/ssis_acceptance/acceptance_summary.json
+A  reports/validation/ssis_acceptance/after_run1.json
+A  reports/validation/ssis_acceptance/after_run1_staging_hashes.csv
+A  reports/validation/ssis_acceptance/after_run1_validation.json
+A  reports/validation/ssis_acceptance/before_repair.json
+A  reports/validation/ssis_acceptance/build.log
+A  reports/validation/ssis_acceptance/manual_run1_provenance.json
+A  reports/validation/ssis_acceptance/repair.log
+A  reports/validation/ssis_acceptance/repair_repeat_final.log
+A  reports/validation/workbook_structure_sha256.json
+M  reports/validation/workbook_verification.json
+D  scripts/chau_environment_check.ps1
+M  scripts/chau_update_workbook.py
+M  scripts/chau_validate.py
+M  scripts/chau_verify.py
+D  scripts/chau_workbook.mjs
+M  scripts/requirements-chau-validation.txt
+A  scripts/ssis_acceptance.py
+A  scripts/ssis_capture.ps1
+A  sql/11_Repair_ShippingMode_CRLF.sql
+A  sql/12_Staging_32Field_Hashes.sql
+M  ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx

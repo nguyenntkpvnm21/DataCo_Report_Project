@@ -1,5 +1,9 @@
 # Chau Technical Work Changelog
 
+## December 8, 2026 - Authorized Git publication integration
+
+Chau explicitly requested committing and pushing the current deliverables. Integrated remote revision `a9a1c95`, retaining Nguyen's accepted implementation. Rebuilt only SSAS Validation on the latest remote workbook, preserving both original worksheet parts, styles, comments and unrelated parts byte-for-byte. Re-ran all 15 comparator/artifact tests successfully. Preservation tests now use recorded input-part hashes rather than a machine-local temporary backup. Both decomposition files and environment diagnostics remain excluded. Google Docs publication and actual cube validation remain blocked. Earlier no-Git statements record the preceding inspection stage.
+
 ## Latest assignment: C1-C3 SSAS validation and data report
 
 - Read the entire new local decomposition and inspected both working HEAD 85585c5 and approved newer revision a9a1c95 without changing checkout or pulling.

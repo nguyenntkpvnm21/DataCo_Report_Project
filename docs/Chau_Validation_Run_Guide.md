@@ -1,37 +1,44 @@
-# Chau Validation Run Guide
+# DataCo Validation Run Guide
 
-## Environment
+## Requirements
 
-Use the existing interpreter from the parent BI directory: `../.venv/Scripts/python.exe`. It has pandas 3.1.2, openpyxl 3.1.5 and IPython. No Python dependency was installed for this work. `scripts/requirements-chau-validation.txt` records dependencies. The notebook runner uses installed IPython directly and captures actual outputs; nbformat/nbclient are not required for its ordinary Python cells.
+Use Python with scripts/requirements-chau-validation.txt installed. The checks were tested with Python 3.14, pandas 3.0.6 and openpyxl 3.1.5. IPython runs the notebook. The standalone 32-field acceptance script uses the Python standard library. The workbook updater edits worksheet XML and preserves styles, comments and unrelated workbook parts.
 
-Workbook value authoring uses the bundled `@oai/artifact-tool` Node runtime. The default module root is `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules`; override `ARTIFACT_NODE_MODULES` if the approved runtime is elsewhere. A junction, builder copy, temporary XLSX files and original backups stay under the system temporary directory `bi_chau_validation`. They are not deliverables or repository dependencies. Node must be on PATH. Original workbook content and all unrelated package parts are verified after export.
+## Retained evidence and acceptance criteria
 
-## Reproduce from repository root
+| Criterion | Basis |
+| --- | --- |
+| Project build | Successful Development build, retained build.log |
+| Data correctness | Verified first-run SQL capture and 32-field fingerprints |
+| First complete execution | Operator confirmation: all three Master_ETL tasks succeeded in Visual Studio Development |
+| Repeat execution | Operator confirmation: all three tasks succeeded again |
+| Data after the repeat | Not independently verified; no separate second-run artifacts retained |
+
+Acceptance is recorded in reports/validation/ssis_acceptance/acceptance_summary.json. The repeat-execution criterion accepts operator confirmation and does not require a second-run image, log, SQL capture, fingerprint or separate provenance file. It must not be interpreted as a comparison of database contents between the two executions.
+
+## Offline reproduction
+
+From the repository root:
 
 ```powershell
-../.venv/Scripts/python.exe -X utf8 scripts/chau_validate.py
-../.venv/Scripts/python.exe -X utf8 scripts/chau_update_workbook.py
-../.venv/Scripts/python.exe -X utf8 scripts/chau_run_notebook.py
+python -X utf8 scripts/chau_validate.py
+python -X utf8 scripts/chau_update_workbook.py
+python -X utf8 scripts/chau_run_notebook.py
+python -X utf8 scripts/chau_verify.py
 ```
 
-The first command only reads the agreed CSV, saved workbook and repository evidence, then writes aggregate controls. The second refreshes the explicitly authorized reconciliation cells. It imports/exports values through Artifact Tool, copies only authored values into the original staging worksheet and preserves the Q01-Q10 XML, styles, comments and other package parts. The third executes every notebook code cell and verifies the baseline without writing workbook SQL cells. No command connects to SQL, modifies CSVs, stages files or creates a commit.
+These commands use the clean CSV and retained first-run evidence. They do not query SQL Server or execute ETL. The workbook refresh uses the recorded acceptance criteria and operator confirmations. The notebook recomputes source controls without changing SQL observations.
 
-`scripts/chau_verify.py` is an additional session preservation/edge-case check. It requires the initial protected-source manifest and original workbook backup in the temporary directory. It intentionally fails if that original audit snapshot is missing; it must not silently create a new baseline after edits. Future sessions may establish a separate pre-change snapshot with the same declared protected scope before editing. Session verification results are saved in `reports/validation/final_checks.json`.
+The first-run capture is after_run1.json, its exact typed row fingerprints are after_run1_staging_hashes.csv, and the validation results are after_run1_validation.json. Capture timestamps identify SQL observation time, not the start/end of package execution. No execution time is inferred where none was recorded.
 
-## Environment probe
+## Capture procedure for a separate reproduction
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/chau_environment_check.ps1
-```
+For a new validation of the first-run state, scripts/ssis_capture.ps1 uses Windows authentication and SELECT/CTE queries. It records UTC capture time, input hash, exact decimal values, binary Shipping Mode labels, constraint metadata and fact-reference hashes. Do not overwrite retained evidence.
 
-The process-only execution policy permits the inspected local probe script without changing persistent policy. It performs one local SQL read-only connection attempt, service/application inventory and SSAS catalog/cube-name schema discovery. It does not inspect unrelated cube data, change services, deploy, create or load databases. Results include real UTC timestamps in `reports/validation/environment.json`. This machine-local diagnostic file is ignored by Git; generate it locally when reproducing the environment probe.
+The 32-field comparison distinguishes NULL from empty, preserves control characters and trailing spaces, and canonicalizes integers, nine-place decimal money and second-resolution timestamps. Rows are matched by Order Item Id. No new capture or ETL execution is required for the accepted handoff.
 
-## When authorized DataCoDW becomes available
+## Input and repair
 
-Run `sql/10_Chau_Validation_ReadOnly.sql` with `sqlcmd -d DataCoDW` on the documented authorized endpoint. Keep full output, run time, endpoint alias, query version and dataset hash. The script is static-checked for read-only statements, but has not been parsed/executed by SQL Server in this environment. Resolve any syntax or schema differences against the actual engine and record them. Never run the creation/load scripts as a side effect of review.
+The input is UTF-8 clean CSV with 53 columns and CRLF record endings. The SSIS pipeline selects 32 columns. The input SHA-256 is 9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652. The exact-path .gitattributes rule pins CRLF in the working tree.
 
-Before importing new SQL values, distinguish recorded historical evidence from newly executed output, confirm identical filters and preserve existing observations. Main-sales, per-mode, FK, trust and rerun checks remain pending until actual evidence is available. Do not infer zero differences from missing output. Exact monetary comparisons require Decimal, not Excel's floating-point arithmetic.
-
-## Preserved sources and scope
-
-Nguyen's existing SQL 01-09, SSIS project/packages and raw/clean CSVs were not changed. `taskdecomposition.md` remains local and ignored; do not stage it. Existing Task 1 specification is preserved including its historical notes. Those notes do not override the newly recorded source hash verification. Report writing and submission are deferred. Chau authorized staging, committing and pushing the reviewed deliverables. Future Git operations still require approval beyond that scope; no pull or configuration change was authorized.
+sql/11_Repair_ShippingMode_CRLF.sql removes only terminal CR/LF from the four approved dimension labels in a guarded transaction, preserving surrogate keys and fact references. Repeat execution changes zero labels. See SSIS_Run_Guide.md for package configuration and the fixed-snapshot loading limitations.

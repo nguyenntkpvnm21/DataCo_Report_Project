@@ -2,13 +2,13 @@
 
 ## Current outcome
 
-Prepared **90 independent reference checks**, covering all seven required groups, in the existing workbook's new **SSAS Validation** sheet. Existing Q01-Q10 and Staging Validation worksheet XML, styles, comments and unrelated package parts are preserved byte-for-byte. Their older local values were not silently replaced by the newer approved workbook. No duplicate validation workbook was created.
+Prepared **90 independent reference checks**, covering all seven required groups, in the existing workbook's new **SSAS Validation** sheet. For the authorized Git publication, the latest remote workbook from `a9a1c95` is the input: its Q01-Q10 and Staging Validation worksheet XML, styles, comments and unrelated package parts are preserved byte-for-byte. This retains Nguyen's approved decisions and recorded first-run SQL results. No duplicate validation workbook was created.
 
 The references use actual CSV values and the latest approved rules from revision `a9a1c95`. All SSAS result and difference cells remain blank and all 90 conclusions are Blocked. **Zero SSAS tests have executed or passed.** Reopened workbook values, precision and preservation are checked in `reports/ssas_validation/workbook_preservation.json`.
 
 ## Revisions and completed prerequisites
 
-Local HEAD is `85585c5`; the approved newer reference is available in the object database and was inspected with read-only `git show`. No pull, switch, checkout, staging, commit, push, reset, clean or configuration change occurred. `taskdecomposition_ssas_chau.md` must stay local. Prior report-pack and status-file working changes were retained.
+Initial inspection used local HEAD `85585c5` and read the newer approved reference through `git show`. On December 8, 2026, Chau explicitly authorized committing and pushing the deliverables. The remote reference `a9a1c95` was then merged, preserving Nguyen's accepted implementation; the SSAS sheet was rebuilt on that reference's workbook. No pull, switch, checkout, reset, clean or configuration change was used. Both decomposition files stay local. The earlier `workflow_status.json` and `final_preservation.json` describe the pre-publication inspection, not the merged publication state. The refreshed `workbook_preservation.json` records the published workbook's hash and retained input-part hashes, enabling preservation tests without temporary local backups.
 
 The newer SSIS acceptance is complete under its recorded evidence criteria. Offline re-execution of the retained acceptance functions passed 71 data checks, including all 180519 x 32 typed staging comparisons. Git LF text bytes differ from the originally captured CRLF file hashes; CRLF reconstruction alone exactly matches both recorded hashes. Both byte representations are recorded in `reference_provenance.json`. Do not present this as a new live SQL query or an independently measured post-second-run state.
 

@@ -68,11 +68,22 @@ Connection settings:
 | Unicode checkbox | Unchecked; the file is UTF-8 |
 | Text qualifier | Double quote (`"`) |
 | Column delimiter | Comma |
-| Header and row delimiter | LF (`{LF}`) |
+| Header and final-column row delimiter | CRLF (`{CR}{LF}`), XML `_x000D__x000A_` |
 | Column names in the first data row | Checked |
 | Locale | English (United States) |
 
 The existing Data Conversion transformation converts the 32 selected fields to their destination types. Keep its precision, scale, lengths, and mappings unchanged when only changing the file path.
+
+The input contract is **UTF-8 CSV, 53 source columns, CRLF record endings**. In a delimited SSIS connection the final FlatFileColumn delimiter ends the record; `DTS:RowDelimiter` is empty by design. The header delimiter and the final Shipping Mode column delimiter must both be CRLF. Do not change the other 52 comma delimiters or regenerate the mappings.
+
+The clean CSV is stored normalized as LF in Git. `core.autocrlf=true` produced CRLF in the reviewed Windows checkout. `.gitattributes` now pins `text eol=crlf` for this exact CSV on every machine; other paths are unaffected. Confirm with:
+
+```powershell
+git check-attr text eol -- data/processed/DataCoSupplyChainDataset_clean.csv
+git ls-files --eol -- data/processed/DataCoSupplyChainDataset_clean.csv
+```
+
+Before loading an existing affected warehouse, execute `sql/11_Repair_ShippingMode_CRLF.sql` against DataCoDW. It removes only terminal CR/LF from the four approved labels in one transaction, preserving ShippingModeKey and every existing item/delivery fact reference. It rejects unexpected labels or duplicate normalized keys and rolls back on failed postconditions. A repeat execution changes zero rows. Never truncate/recreate dimensions or facts to repair this issue.
 
 ## 6. Execute the complete workflow
 
@@ -101,6 +112,26 @@ Execute the following scripts in SSMS against `DataCoDW`:
 4. `sql/08_Validate_Facts.sql`
 
 Compare the outputs with `docs/SSIS_Validation_Results.md`. Check row counts, unique identifiers, missing dimension keys, financial totals, and order-level shipping totals. Queries executing successfully is not sufficient by itself; inspect their returned values.
+
+For detailed data acceptance, use the retained first-run SQL results and 32-field fingerprints. The offline commands do not execute ETL or query the database:
+
+```powershell
+python scripts/chau_validate.py
+python scripts/ssis_acceptance.py --finalize
+python scripts/chau_verify.py
+```
+
+The typed comparison preserves exact text, hidden/trailing characters and NULL semantics, while canonicalizing integers, DECIMAL(19,9) money and DATETIME2(0) timestamps. Rows are matched by Order Item Id. Both aggregate controls and binary labels must match; COUNT DISTINCT alone is insufficient.
+
+### Accepted execution and evidence basis
+
+The operator confirmed that Master_ETL completed twice in Visual Studio Development, with all three tasks successful. The first-run data was captured and independently verified. The repeat-run criterion accepts operator confirmation; no second-run image, log, SQL capture, fingerprint or separate provenance is required or retained. Data after that repeat was not independently checked.
+
+The acceptance summary and workbook preserve this distinction. No additional ETL execution or capture is required to complete this handoff. For a separate future reproduction, scripts/ssis_capture.ps1 can capture a first-run state under a new label; do not overwrite retained evidence.
+
+### Runtime environment
+
+The Development project builds successfully. The installed DTExec 16 runtime rejected dimension execution outside SSDT with error 0xC000F427; this runtime requires Integration Services Standard or higher for that execution mode. The successful project executions were performed through Visual Studio/SSDT. Use that supported workflow or an appropriately installed runtime for future reproduction.
 
 ## 8. Re-execution and limitations
 

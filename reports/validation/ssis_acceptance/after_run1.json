@@ -1,0 +1,1343 @@
+{
+    "label":  "after_run1",
+    "observed_utc":  "2026-12-07T12:34:33.1415894Z",
+    "server":  ".",
+    "database":  "DataCoDW",
+    "csv_sha256":  "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+    "result_sets":  [
+                        {
+                            "columns":  [
+                                            "ResultSet",
+                                            "ObservedUTC",
+                                            "DatabaseName",
+                                            "ServerAlias"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "ResultSet":  "Execution context",
+                                             "ObservedUTC":  "2026-12-07T12:34:23.9416711",
+                                             "DatabaseName":  "DataCoDW",
+                                             "ServerAlias":  "LAPTOP-7TQ0MSKS"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Scope",
+                                            "ItemRows",
+                                            "DistinctItems",
+                                            "DistinctOrders",
+                                            "Quantity",
+                                            "GrossSales",
+                                            "Discount",
+                                            "SalesValue",
+                                            "Profit"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "Scope":  "Full Dataset",
+                                             "ItemRows":  "180519",
+                                             "DistinctItems":  "180519",
+                                             "DistinctOrders":  "65752",
+                                             "Quantity":  "384079",
+                                             "GrossSales":  "36784735.013379846",
+                                             "Discount":  "3730378.402592569",
+                                             "SalesValue":  "33054402.380216615",
+                                             "Profit":  "3966902.974050357"
+                                         },
+                                         {
+                                             "Scope":  "Main Sales Scope",
+                                             "ItemRows":  "172765",
+                                             "DistinctItems":  "172765",
+                                             "DistinctOrders":  "62897",
+                                             "Quantity":  "367591",
+                                             "GrossSales":  "35214429.653478296",
+                                             "Discount":  "3569808.322443083",
+                                             "SalesValue":  "31644665.075944044",
+                                             "Profit":  "3806420.633869131"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Scope",
+                                            "ItemRows",
+                                            "DistinctItems",
+                                            "DistinctOrders",
+                                            "Quantity",
+                                            "GrossSales",
+                                            "Discount",
+                                            "SalesValue",
+                                            "Profit"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "Scope":  "Full Dataset",
+                                             "ItemRows":  "180519",
+                                             "DistinctItems":  "180519",
+                                             "DistinctOrders":  "65752",
+                                             "Quantity":  "384079",
+                                             "GrossSales":  "36784735.013379846",
+                                             "Discount":  "3730378.402592569",
+                                             "SalesValue":  "33054402.380216615",
+                                             "Profit":  "3966902.974050357"
+                                         },
+                                         {
+                                             "Scope":  "Main Sales Scope",
+                                             "ItemRows":  "172765",
+                                             "DistinctItems":  "172765",
+                                             "DistinctOrders":  "62897",
+                                             "Quantity":  "367591",
+                                             "GrossSales":  "35214429.653478296",
+                                             "Discount":  "3569808.322443083",
+                                             "SalesValue":  "31644665.075944044",
+                                             "Profit":  "3806420.633869131"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Order Id",
+                                            "AttributeTuples"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "ShippingMode",
+                                            "TotalOrders",
+                                            "CanceledOrders",
+                                            "EligibleOrders",
+                                            "LateOrders",
+                                            "EligibleActualShippingDays",
+                                            "ActualShippingDays",
+                                            "ScheduledShippingDays",
+                                            "MissingEligibleDays",
+                                            "LateRate",
+                                            "AverageEligibleDays"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "ShippingMode":  "First Class",
+                                             "TotalOrders":  "10079",
+                                             "CanceledOrders":  "477",
+                                             "EligibleOrders":  "9602",
+                                             "LateOrders":  "9602",
+                                             "EligibleActualShippingDays":  "19204",
+                                             "ActualShippingDays":  "20158",
+                                             "ScheduledShippingDays":  "10079",
+                                             "MissingEligibleDays":  "0",
+                                             "LateRate":  "1.0000000000000000000000",
+                                             "AverageEligibleDays":  "2.0000000000000000000000"
+                                         },
+                                         {
+                                             "ShippingMode":  "Same Day",
+                                             "TotalOrders":  "3571",
+                                             "CanceledOrders":  "164",
+                                             "EligibleOrders":  "3407",
+                                             "LateOrders":  "1648",
+                                             "EligibleActualShippingDays":  "1648",
+                                             "ActualShippingDays":  "1727",
+                                             "ScheduledShippingDays":  "0",
+                                             "MissingEligibleDays":  "0",
+                                             "LateRate":  "0.4837100088054006457293",
+                                             "AverageEligibleDays":  "0.4837100088054006457293"
+                                         },
+                                         {
+                                             "ShippingMode":  "Second Class",
+                                             "TotalOrders":  "12778",
+                                             "CanceledOrders":  "522",
+                                             "EligibleOrders":  "12256",
+                                             "LateOrders":  "9803",
+                                             "EligibleActualShippingDays":  "49060",
+                                             "ActualShippingDays":  "51132",
+                                             "ScheduledShippingDays":  "25556",
+                                             "MissingEligibleDays":  "0",
+                                             "LateRate":  "0.7998531331592689295039",
+                                             "AverageEligibleDays":  "4.0029373368146214099216"
+                                         },
+                                         {
+                                             "ShippingMode":  "Standard Class",
+                                             "TotalOrders":  "39324",
+                                             "CanceledOrders":  "1692",
+                                             "EligibleOrders":  "37632",
+                                             "LateOrders":  "14995",
+                                             "EligibleActualShippingDays":  "150323",
+                                             "ActualShippingDays":  "157174",
+                                             "ScheduledShippingDays":  "157296",
+                                             "MissingEligibleDays":  "0",
+                                             "LateRate":  "0.3984640731292517006802",
+                                             "AverageEligibleDays":  "3.9945525085034013605442"
+                                         },
+                                         {
+                                             "ShippingMode":  "Total",
+                                             "TotalOrders":  "65752",
+                                             "CanceledOrders":  "2855",
+                                             "EligibleOrders":  "62897",
+                                             "LateOrders":  "36048",
+                                             "EligibleActualShippingDays":  "220235",
+                                             "ActualShippingDays":  "230191",
+                                             "ScheduledShippingDays":  "192931",
+                                             "MissingEligibleDays":  "0",
+                                             "LateRate":  "0.5731274941571140117970",
+                                             "AverageEligibleDays":  "3.5015183554064581776555"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "ShippingMode",
+                                            "FactRows",
+                                            "DistinctOrders",
+                                            "TotalOrders",
+                                            "CanceledOrders",
+                                            "EligibleOrders",
+                                            "LateOrders",
+                                            "EligibleActualShippingDays",
+                                            "ActualShippingDays",
+                                            "ScheduledShippingDays",
+                                            "LateRate",
+                                            "AverageEligibleDays"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "ShippingMode":  "First Class",
+                                             "FactRows":  "10079",
+                                             "DistinctOrders":  "10079",
+                                             "TotalOrders":  "10079",
+                                             "CanceledOrders":  "477",
+                                             "EligibleOrders":  "9602",
+                                             "LateOrders":  "9602",
+                                             "EligibleActualShippingDays":  "19204",
+                                             "ActualShippingDays":  "20158",
+                                             "ScheduledShippingDays":  "10079",
+                                             "LateRate":  "1.0000000000000000000000",
+                                             "AverageEligibleDays":  "2.0000000000000000000000"
+                                         },
+                                         {
+                                             "ShippingMode":  "Same Day",
+                                             "FactRows":  "3571",
+                                             "DistinctOrders":  "3571",
+                                             "TotalOrders":  "3571",
+                                             "CanceledOrders":  "164",
+                                             "EligibleOrders":  "3407",
+                                             "LateOrders":  "1648",
+                                             "EligibleActualShippingDays":  "1648",
+                                             "ActualShippingDays":  "1727",
+                                             "ScheduledShippingDays":  "0",
+                                             "LateRate":  "0.4837100088054006457293",
+                                             "AverageEligibleDays":  "0.4837100088054006457293"
+                                         },
+                                         {
+                                             "ShippingMode":  "Second Class",
+                                             "FactRows":  "12778",
+                                             "DistinctOrders":  "12778",
+                                             "TotalOrders":  "12778",
+                                             "CanceledOrders":  "522",
+                                             "EligibleOrders":  "12256",
+                                             "LateOrders":  "9803",
+                                             "EligibleActualShippingDays":  "49060",
+                                             "ActualShippingDays":  "51132",
+                                             "ScheduledShippingDays":  "25556",
+                                             "LateRate":  "0.7998531331592689295039",
+                                             "AverageEligibleDays":  "4.0029373368146214099216"
+                                         },
+                                         {
+                                             "ShippingMode":  "Standard Class",
+                                             "FactRows":  "39324",
+                                             "DistinctOrders":  "39324",
+                                             "TotalOrders":  "39324",
+                                             "CanceledOrders":  "1692",
+                                             "EligibleOrders":  "37632",
+                                             "LateOrders":  "14995",
+                                             "EligibleActualShippingDays":  "150323",
+                                             "ActualShippingDays":  "157174",
+                                             "ScheduledShippingDays":  "157296",
+                                             "LateRate":  "0.3984640731292517006802",
+                                             "AverageEligibleDays":  "3.9945525085034013605442"
+                                         },
+                                         {
+                                             "ShippingMode":  "Total",
+                                             "FactRows":  "65752",
+                                             "DistinctOrders":  "65752",
+                                             "TotalOrders":  "65752",
+                                             "CanceledOrders":  "2855",
+                                             "EligibleOrders":  "62897",
+                                             "LateOrders":  "36048",
+                                             "EligibleActualShippingDays":  "220235",
+                                             "ActualShippingDays":  "230191",
+                                             "ScheduledShippingDays":  "192931",
+                                             "LateRate":  "0.5731274941571140117970",
+                                             "AverageEligibleDays":  "3.5015183554064581776555"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "FactName",
+                                            "RoleName",
+                                            "Orphans"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "DimensionName",
+                                            "DuplicateBusinessKeyGroups"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "DimensionName":  "DimCustomer",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimDate",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimDeliveryStatus",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimDestination",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimOrderStatus",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimProduct",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimShippingMode",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         },
+                                         {
+                                             "DimensionName":  "DimTransactionType",
+                                             "DuplicateBusinessKeyGroups":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "TableName",
+                                            "ColumnName",
+                                            "SQLType",
+                                            "max_length",
+                                            "precision",
+                                            "scale",
+                                            "is_nullable"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "DateKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "FullDate",
+                                             "SQLType":  "date",
+                                             "max_length":  "3",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "CalendarYear",
+                                             "SQLType":  "smallint",
+                                             "max_length":  "2",
+                                             "precision":  "5",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "CalendarQuarter",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "CalendarMonth",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "DimDate",
+                                             "ColumnName":  "DayOfMonth",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "OrderId",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "OrderDateKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "ShippingDateKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "CustomerKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "DestinationKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "ShippingModeKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "TransactionTypeKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "OrderStatusKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "DeliveryStatusKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "ActualShippingDays",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "ScheduledShippingDays",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "OrderCount",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "LateOrderCount",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "CanceledOrderCount",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "EligibleOrderCount",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderDelivery",
+                                             "ColumnName":  "EligibleActualShippingDays",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "OrderItemId",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "OrderId",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "OrderDateKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "ShippingDateKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "CustomerKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "ProductKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "DestinationKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "ShippingModeKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "TransactionTypeKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "OrderStatusKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "DeliveryStatusKey",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "Quantity",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "SalesBeforeDiscount",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "DiscountAmount",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "SalesAfterDiscount",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "ProfitAmount",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "FactOrderItem",
+                                             "ColumnName":  "LineCount",
+                                             "SQLType":  "tinyint",
+                                             "max_length":  "1",
+                                             "precision":  "3",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Item Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Customer Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Customer Segment",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Customer City",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Customer State",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Customer Country",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Product Card Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "0"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Product Name",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Category Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Category Name",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Department Id",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Department Name",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "order date (DateOrders)",
+                                             "SQLType":  "datetime2",
+                                             "max_length":  "6",
+                                             "precision":  "19",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "shipping date (DateOrders)",
+                                             "SQLType":  "datetime2",
+                                             "max_length":  "6",
+                                             "precision":  "19",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Market",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Region",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Country",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order State",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order City",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Shipping Mode",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Type",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Status",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Delivery Status",
+                                             "SQLType":  "nvarchar",
+                                             "max_length":  "200",
+                                             "precision":  "0",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Days for shipping (real)",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Days for shipment (scheduled)",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Late_delivery_risk",
+                                             "SQLType":  "bit",
+                                             "max_length":  "1",
+                                             "precision":  "1",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Item Quantity",
+                                             "SQLType":  "int",
+                                             "max_length":  "4",
+                                             "precision":  "10",
+                                             "scale":  "0",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Sales",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Item Discount",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Item Total",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "1"
+                                         },
+                                         {
+                                             "TableName":  "StgDataCo",
+                                             "ColumnName":  "Order Profit Per Order",
+                                             "SQLType":  "decimal",
+                                             "max_length":  "9",
+                                             "precision":  "19",
+                                             "scale":  "9",
+                                             "is_nullable":  "1"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "name",
+                                            "is_disabled",
+                                            "is_not_trusted"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "name":  "FK_FactOrderItem_OrderDate",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_ShippingDate",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_Customer",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_Product",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_Destination",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_ShippingMode",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_TransactionType",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_OrderStatus",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderItem_DeliveryStatus",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_OrderDate",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_ShippingDate",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_Customer",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_Destination",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_ShippingMode",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_TransactionType",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_OrderStatus",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "FK_FactOrderDelivery_DeliveryStatus",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "name",
+                                            "is_disabled",
+                                            "is_not_trusted"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "name":  "CK_FactOrderItem_LineCount",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "CK_FactOrderDelivery_OrderCount",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "CK_FactOrderDelivery_Flags",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         },
+                                         {
+                                             "name":  "CK_FactOrderDelivery_EligibleDays",
+                                             "is_disabled":  "0",
+                                             "is_not_trusted":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "MissingFactItem"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "AdditionalFactItem"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "MissingFactOrder"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "AdditionalFactOrder"
+                                        ],
+                            "rows":  [
+
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Dates",
+                                            "FirstDate",
+                                            "LastDate",
+                                            "RequiredContinuousDays"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "Dates":  "1133",
+                                             "FirstDate":  "2015-01-01T00:00:00.0000000",
+                                             "LastDate":  "2018-02-06T00:00:00.0000000",
+                                             "RequiredContinuousDays":  "1133"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "CanceledRowsWithLateFlag"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "CanceledRowsWithLateFlag":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "ShippingModeKey",
+                                            "ShippingMode",
+                                            "LabelUTF16Hex",
+                                            "LabelBytes",
+                                            "LastCodePoint"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "ShippingModeKey":  "1",
+                                             "ShippingMode":  "Second Class",
+                                             "LabelUTF16Hex":  "5300650063006F006E006400200043006C00610073007300",
+                                             "LabelBytes":  "24",
+                                             "LastCodePoint":  "115"
+                                         },
+                                         {
+                                             "ShippingModeKey":  "2",
+                                             "ShippingMode":  "First Class",
+                                             "LabelUTF16Hex":  "46006900720073007400200043006C00610073007300",
+                                             "LabelBytes":  "22",
+                                             "LastCodePoint":  "115"
+                                         },
+                                         {
+                                             "ShippingModeKey":  "3",
+                                             "ShippingMode":  "Same Day",
+                                             "LabelUTF16Hex":  "530061006D0065002000440061007900",
+                                             "LabelBytes":  "16",
+                                             "LastCodePoint":  "121"
+                                         },
+                                         {
+                                             "ShippingModeKey":  "4",
+                                             "ShippingMode":  "Standard Class",
+                                             "LabelUTF16Hex":  "5300740061006E006400610072006400200043006C00610073007300",
+                                             "LabelBytes":  "28",
+                                             "LastCodePoint":  "115"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "ShippingMode",
+                                            "ItemRows",
+                                            "LabelUTF16Hex"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "ShippingMode":  "Standard Class",
+                                             "ItemRows":  "107752",
+                                             "LabelUTF16Hex":  "5300740061006E006400610072006400200043006C00610073007300"
+                                         },
+                                         {
+                                             "ShippingMode":  "First Class",
+                                             "ItemRows":  "27814",
+                                             "LabelUTF16Hex":  "46006900720073007400200043006C00610073007300"
+                                         },
+                                         {
+                                             "ShippingMode":  "Second Class",
+                                             "ItemRows":  "35216",
+                                             "LabelUTF16Hex":  "5300650063006F006E006400200043006C00610073007300"
+                                         },
+                                         {
+                                             "ShippingMode":  "Same Day",
+                                             "ItemRows":  "9737",
+                                             "LabelUTF16Hex":  "530061006D0065002000440061007900"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Scope",
+                                            "AffectedRows"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "Scope":  "Staging",
+                                             "AffectedRows":  "0"
+                                         },
+                                         {
+                                             "Scope":  "Dimension",
+                                             "AffectedRows":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "LabelFilter",
+                                            "Matches"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "LabelFilter":  "First Class exact label",
+                                             "Matches":  "27814"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "NegativeProfitRows"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "NegativeProfitRows":  "33784"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "Dimension",
+                                            "Rows"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "Dimension":  "DimDate",
+                                             "Rows":  "1133"
+                                         },
+                                         {
+                                             "Dimension":  "DimCustomer",
+                                             "Rows":  "20652"
+                                         },
+                                         {
+                                             "Dimension":  "DimProduct",
+                                             "Rows":  "118"
+                                         },
+                                         {
+                                             "Dimension":  "DimDestination",
+                                             "Rows":  "3772"
+                                         },
+                                         {
+                                             "Dimension":  "DimShippingMode",
+                                             "Rows":  "4"
+                                         },
+                                         {
+                                             "Dimension":  "DimTransactionType",
+                                             "Rows":  "4"
+                                         },
+                                         {
+                                             "Dimension":  "DimOrderStatus",
+                                             "Rows":  "9"
+                                         },
+                                         {
+                                             "Dimension":  "DimDeliveryStatus",
+                                             "Rows":  "4"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "FactSourceComparison",
+                                            "JoinedRows",
+                                            "DifferentExpectedRows",
+                                            "DifferentActualRows"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "FactSourceComparison":  "FactOrderItem",
+                                             "JoinedRows":  "180519",
+                                             "DifferentExpectedRows":  "0",
+                                             "DifferentActualRows":  "0"
+                                         }
+                                     ]
+                        },
+                        {
+                            "columns":  [
+                                            "FactSourceComparison",
+                                            "JoinedRows",
+                                            "DifferentExpectedRows",
+                                            "DifferentActualRows"
+                                        ],
+                            "rows":  [
+                                         {
+                                             "FactSourceComparison":  "FactOrderDelivery",
+                                             "JoinedRows":  "65752",
+                                             "DifferentExpectedRows":  "0",
+                                             "DifferentActualRows":  "0"
+                                         }
+                                     ]
+                        }
+                    ],
+    "shipping_fk_sha256":  {
+                               "FactOrderItem":  "692596d29da12927e2c5d57d5459966b6e1db33ed55e5ef4d1dbf8dc8e3ab044",
+                               "FactOrderDelivery":  "0e67cfb0eadac8abe24cbd2ccaa0cbd000b35cddb17f5a98f4d510c50c31c6cb"
+                           }
+}

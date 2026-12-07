@@ -98,6 +98,23 @@ def main():
           'Working CSV compared with the blob in commit d0c66bc.')
     check('Unique item IDs', d['Order Item Id'].is_unique, f'{len(d)} input rows')
     check('Required source cells present', d[fields].ne('').all().all(), 'No imputation permitted.')
+    raw_bytes = src.read_bytes()
+    check('CSV input uses CRLF only', raw_bytes.count(b'\r\n') == raw_bytes.count(b'\n') == 180520
+          and raw_bytes.count(b'\r') == 180520, 'UTF-8, 53 columns; CRLF is the SSIS input contract.')
+    source_text = [c for c in fields if c not in MONEY and c not in
+                   ['Order Item Id','Order Id','Product Card Id','Category Id','Department Id',
+                    'Customer Id','Order Item Quantity','Days for shipping (real)',
+                    'Days for shipment (scheduled)','Late_delivery_risk']]
+    check('CSV text contains no control or edge whitespace', all(
+        not d[c].str.contains(r'[\x00-\x1f\x7f]',regex=True).any() and d[c].eq(d[c].str.strip()).all()
+        for c in source_text), 'No trim is applied during validation; invisible differences fail.')
+    flat = ET.parse(ROOT/'ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx').getroot()
+    dts = '{www.microsoft.com/SqlServer/Dts}'
+    cm = next(e for e in flat.iter() if e.tag == dts+'ConnectionManager' and dts+'HeaderRowDelimiter' in e.attrib)
+    columns = cm.find(dts+'FlatFileColumns')
+    check('SSIS header and final column delimiters are CRLF',
+          cm.attrib[dts+'HeaderRowDelimiter'] == '_x000D__x000A_' and len(columns)==53 and
+          columns[-1].attrib[dts+'ColumnDelimiter']=='_x000D__x000A_', 'All mappings and source metadata retained.')
     conflicts = d.groupby('Order Id', sort=False)[ORDER_ATTRS].nunique(dropna=False).gt(1).sum()
     check('Order attribute consistency', conflicts.eq(0).all(), conflicts.to_dict())
     for key, attrs in [('Customer Id', ['Customer Segment', 'Customer City', 'Customer State', 'Customer Country']),
@@ -193,6 +210,35 @@ def main():
     for r in markdown_table('## 3. Dimensions'):
         if r[0] in dimensions: compare('Dimensions', r[0], dimensions[r[0]], r[1],
               'docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png')
+    live_dir = ROOT/'reports/validation/ssis_acceptance'
+    live_path = live_dir/'after_run1.json'
+    if live_path.exists():
+        live = json.loads(live_path.read_text(encoding='utf-8'))
+        check('Live capture uses the current CSV hash', live.get('csv_sha256') == digest(src), str(live_path))
+        def sets(first):
+            return [s['rows'] for s in live['result_sets'] if s['columns'][0] == first]
+        finances = [t for t in sets('Scope') if t and 'GrossSales' in t[0]]
+        shipping_total = next(r for t in sets('ShippingMode') for r in t if r.get('ShippingMode')=='Total' and 'TotalOrders' in r)
+        dims = {r['Dimension']:r['Rows'] for t in sets('Dimension') for r in t}
+        metric_columns = dict(zip(labels,['GrossSales','Discount','SalesValue','Profit']))
+        metric_columns.update({'Rows':'ItemRows','Distinct order item IDs':'DistinctItems','Distinct order IDs':'DistinctOrders','Quantity':'Quantity'})
+        ship_columns = {'Rows':'TotalOrders','Shipping-canceled orders':'CanceledOrders','Eligible orders':'EligibleOrders','Late orders':'LateOrders',
+                        'Actual shipping days':'ActualShippingDays','Scheduled shipping days':'ScheduledShippingDays','Eligible actual shipping days':'EligibleActualShippingDays'}
+        for record in records:
+            scope=record['scope'];metric=record['metric']
+            if scope=='Dimensions':observed=Decimal(dims[metric])
+            elif scope in ['Staging order grain','FactOrderDelivery all orders']:observed=Decimal(shipping_total[ship_columns[metric]])
+            else:
+                table=finances[1 if scope=='FactOrderItem full dataset' else 0]
+                row=next(r for r in table if r['Scope']==('Main Sales Scope' if scope=='Staging main sales' else 'Full Dataset'))
+                observed=Decimal(row[metric_columns[metric]])
+            difference=observed-Decimal(str(record['csv']))
+            record.update(sql=scalar(observed),difference=scalar(difference),status='PASS (live capture)' if difference==0 else 'FAIL',
+                          evidence=live_path.relative_to(ROOT).as_posix(),note='Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL.')
+        labels_live = [r for t in sets('ShippingModeKey') for r in t]
+        check('SQL shipping labels match exact source UTF-16 bytes', len(labels_live)==4 and
+              {r['ShippingMode']:r['LabelUTF16Hex'] for r in labels_live} ==
+              {m:m.encode('utf-16-le').hex().upper() for m in d['Shipping Mode'].unique()}, 'Binary comparison detects CR/LF and trailing spaces.')
     check('Recorded SQL comparisons agree', all(r['status'] != 'FAIL' for r in records),
           'Only same-scope recorded aggregates are compared. Missing output remains PENDING.')
     text_lengths = {c: int(d[c].map(lambda s: len(s.encode('utf-16-le'))//2).max())
@@ -244,7 +290,7 @@ def main():
               'shipping': {k: list(map(scalar, v)) for k, v in {**modes, 'Total': total}.items()},
               'dimensions': dimensions, 'text_utf16_max_lengths': text_lengths,
               'checks': checks, 'comparisons': records, 'package_inventory': package_inventory,
-              'execution_basis': 'CSV executed locally; SQL values transcribed from recorded repository evidence, not live SQL.',
+              'execution_basis': 'CSV executed locally; SQL uses dated live post-repair captures when present, otherwise historic recorded evidence. This script does not connect to SQL.',
               'recorded_evidence_sha256': {p.relative_to(ROOT).as_posix(): digest(p) for p in
                   [ROOT/'docs/SSIS_Validation_Results.md', *sorted((ROOT/'docs/images').glob('SSIS_*.png'))]}}
     (OUT/'baseline.json').write_text(json.dumps(result, indent=2, ensure_ascii=True), encoding='utf-8')

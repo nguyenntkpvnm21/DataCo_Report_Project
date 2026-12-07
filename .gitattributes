@@ -1,0 +1,2 @@
+# SSIS input contract: UTF-8 CSV with CRLF in every working tree.
+/data/processed/DataCoSupplyChainDataset_clean.csv text eol=crlf

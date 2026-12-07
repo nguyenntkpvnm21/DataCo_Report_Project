@@ -2,6 +2,9 @@ check,passed,detail
 Agreed Git blob identity,True,Working CSV compared with the blob in commit d0c66bc.
 Unique item IDs,True,180519 input rows
 Required source cells present,True,No imputation permitted.
+CSV input uses CRLF only,True,"UTF-8, 53 columns; CRLF is the SSIS input contract."
+CSV text contains no control or edge whitespace,True,No trim is applied during validation; invisible differences fail.
+SSIS header and final column delimiters are CRLF,True,All mappings and source metadata retained.
 Order attribute consistency,True,"{'Customer Id': 0, 'order date (DateOrders)': 0, 'shipping date (DateOrders)': 0, 'Shipping Mode': 0, 'Type': 0, 'Order Status': 0, 'Delivery Status': 0, 'Days for shipping (real)': 0, 'Days for shipment (scheduled)': 0, 'Late_delivery_risk': 0, 'Market': 0, 'Order Region': 0, 'Order Country': 0, 'Order State': 0, 'Order City': 0}"
 Customer Id attribute consistency,True,"{'Customer Segment': 0, 'Customer City': 0, 'Customer State': 0, 'Customer Country': 0}"
 Product Card Id attribute consistency,True,"{'Product Name': 0, 'Category Id': 0, 'Category Name': 0, 'Department Id': 0, 'Department Name': 0}"
@@ -67,5 +70,7 @@ Existing shipping baseline Total column 5,True,36048
 Existing shipping baseline Total column 6,True,0.5731274941571140117970650428
 Existing shipping baseline Total column 7,True,3.501518355406458177655532060
 Recorded percentage display,True,"57.31% is rounded to two percentage decimals, not an exact source ratio."
+Live capture uses the current CSV hash,True,D:\DataCo_Report_Project\reports\validation\ssis_acceptance\after_run1.json
+SQL shipping labels match exact source UTF-16 bytes,True,Binary comparison detects CR/LF and trailing spaces.
 Recorded SQL comparisons agree,True,Only same-scope recorded aggregates are compared. Missing output remains PENDING.
 Staging text fits NVARCHAR(100),True,"{'Customer Segment': 11, 'Customer City': 20, 'Customer State': 5, 'Customer Country': 11, 'Product Name': 45, 'Category Name': 20, 'Department Name': 17, 'Market': 12, 'Order Region': 15, 'Order Country': 31, 'Order State': 36, 'Order City': 35, 'Shipping Mode': 14, 'Type': 8, 'Order Status': 15, 'Delivery Status': 17}"

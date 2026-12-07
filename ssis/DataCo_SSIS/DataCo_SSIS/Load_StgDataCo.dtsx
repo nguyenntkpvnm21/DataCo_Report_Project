@@ -1,0 +1,3209 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 2:31:13 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-7TQ0MSKS"
+  DTS:CreatorName="LAPTOP-7TQ0MSKS\USER"
+  DTS:DTSID="{575D2E0D-5EE4-4EA8-8749-73B982A4E12F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_StgDataCo"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{1335FAED-FCB9-4F67-83D6-264A3854650D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_DataCoCleanCSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{98D8BC62-B753-40BF-8A81-5280BF692809}"
+      DTS:ObjectName="CM_DataCoCleanCSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="D:\DataCo_Report_Project\data\processed\DataCoSupplyChainDataset_clean.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Type"
+              DTS:DTSID="{C6F55B89-C9B2-49DE-A8A6-8E6A57D351E8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Days for shipping (real)"
+              DTS:DTSID="{833B68BE-208F-4822-A3B5-C2ED21FCE3BE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Days for shipment (scheduled)"
+              DTS:DTSID="{08036B32-B83A-46B0-8113-80B6669887FD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Benefit per order"
+              DTS:DTSID="{B1E03251-845E-4E52-BCCA-4152B65E01C7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Sales per customer"
+              DTS:DTSID="{C0FF23EE-0C14-4D7D-B590-F2316FF5E14A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Delivery Status"
+              DTS:DTSID="{0BBFB063-82E4-42A0-AB2A-0C5A2B2F387E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Late_delivery_risk"
+              DTS:DTSID="{90C9DAA1-7341-424F-82E1-B82DD5704484}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Category Id"
+              DTS:DTSID="{4DEF84C5-F91D-4DB7-9E1D-B7EB5CC9CC49}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Category Name"
+              DTS:DTSID="{4FD0BE15-E294-4046-A891-F678148FDA47}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer City"
+              DTS:DTSID="{19945527-142E-410B-B19B-086551E3123E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Country"
+              DTS:DTSID="{4FE5CA11-B39B-4E25-AB41-D10534FB18D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Email"
+              DTS:DTSID="{7A57C288-6356-4BF3-8496-ADCF502E5D54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Fname"
+              DTS:DTSID="{A2402909-07BA-4C79-AAA2-31CEB164B89C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Id"
+              DTS:DTSID="{3C6A75B2-D65F-4A36-A458-8D51D1681400}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Lname"
+              DTS:DTSID="{E28F81B0-3CBC-4C70-B60A-D86076E22D73}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Password"
+              DTS:DTSID="{E2D46F31-6C29-4A28-8620-4108CDDC65DD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Segment"
+              DTS:DTSID="{220EED47-9C3E-4554-A565-EA8E3A261C30}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer State"
+              DTS:DTSID="{8C5B85D4-C2B7-4696-BF73-991EBBF9823A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Street"
+              DTS:DTSID="{B52AA72A-B9B0-4181-B631-567795CE0D15}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Customer Zipcode"
+              DTS:DTSID="{F27BD1E7-4014-4F32-95DF-3BD31F6CA660}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Department Id"
+              DTS:DTSID="{4B415D48-5624-4408-ABDB-1F1E67CC10A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Department Name"
+              DTS:DTSID="{F2FC2D5B-1963-4149-B9F9-F585BC1238C0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Latitude"
+              DTS:DTSID="{1B707ADB-BAAD-4CD5-8130-23598200F180}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Longitude"
+              DTS:DTSID="{CDD5FC5A-4A2B-4A19-8886-C3BE19D9358D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Market"
+              DTS:DTSID="{161602CC-127E-458A-9BA3-C701E7BC75A9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order City"
+              DTS:DTSID="{A984223A-12D7-481F-B7CD-6627386D64EF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Country"
+              DTS:DTSID="{A76C64B5-39FD-4079-A791-79D4F4CB35C4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Customer Id"
+              DTS:DTSID="{1D08B4E9-C9B0-4EA7-B6D9-D0C427B77E69}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order date (DateOrders)"
+              DTS:DTSID="{335624C7-7477-40E8-B894-08E500392216}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Id"
+              DTS:DTSID="{B748D67D-BAD4-499A-BAEE-EF3E33827F2B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Cardprod Id"
+              DTS:DTSID="{41A02EA3-4FA4-43AC-B330-EC7DF63A4ADF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Discount"
+              DTS:DTSID="{AC9D58AB-211D-4B6B-8CFA-35F6D27E1544}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Discount Rate"
+              DTS:DTSID="{12461BBF-8B87-4D37-9D7C-003F4CE4CCE0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Id"
+              DTS:DTSID="{5049D08E-D8BA-4AD2-B9E9-DFA0FCCC9179}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Product Price"
+              DTS:DTSID="{6EDDD005-FA95-460F-A47F-71F56A1BEEB9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Profit Ratio"
+              DTS:DTSID="{6D4590BB-3EC6-445B-93C7-FAE3490DDB5F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Quantity"
+              DTS:DTSID="{6E7AED6D-5BF0-4DD6-A748-5ED50E4CC149}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Sales"
+              DTS:DTSID="{09E8230F-6104-4A6B-BE42-43860B12CBFA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Item Total"
+              DTS:DTSID="{0811F100-FCA6-4C98-9998-3C6EFD836494}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Profit Per Order"
+              DTS:DTSID="{C36550B0-7278-4E5D-9904-77175CF17606}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Region"
+              DTS:DTSID="{CF3E0F67-00C4-485B-9CB0-7CEDB0C35228}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order State"
+              DTS:DTSID="{F3346871-1DC9-4B33-84A0-CE3F65400314}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Status"
+              DTS:DTSID="{47ACCC3A-B605-4E65-BE18-9D6CD9CCCD77}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Order Zipcode"
+              DTS:DTSID="{3F5592A9-45E7-42AA-AAA8-8BFED4E44C62}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Card Id"
+              DTS:DTSID="{E2FDD285-7E24-4313-B2E8-AE8CDE46799D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Category Id"
+              DTS:DTSID="{B929E730-FEBC-4CA3-A6BD-E49CAC350C82}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Description"
+              DTS:DTSID="{9F424216-8829-4D54-B255-2C3699159D6D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Image"
+              DTS:DTSID="{4ABF0EB0-CB93-4C9A-96DF-3AC2311130EC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Name"
+              DTS:DTSID="{2C5299DB-468A-4CBB-AC2A-0CEF5E1A87E7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Price"
+              DTS:DTSID="{E1F4A332-A785-4F78-A1E4-6FEB76D15958}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product Status"
+              DTS:DTSID="{1305B591-54E2-414C-A99C-7900FD9F6590}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="shipping date (DateOrders)"
+              DTS:DTSID="{57CADE7A-23B7-4330-9516-6A21DFEB3395}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Shipping Mode "
+              DTS:DTSID="{BD935367-105B-4659-A956-FB705C17D876}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear DataCo Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5C65244F-7EAC-4675-BA5F-89C18BC23F27}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear DataCo Staging"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D6E6D7D2-F4F9-4178-B752-E0A1BC72C06D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.StgDataCo;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DataCo Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5C955899-535B-453E-B04E-A05A3E2BB545}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DataCo Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DataCo Staging\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Type]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Type"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Type]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Days for shipping (real)]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Days for shipping (real)"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipping (real)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Days for shipment (scheduled)]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Days for shipment (scheduled)"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipment (scheduled)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Delivery Status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Delivery Status"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Delivery Status]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Late_delivery_risk]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Late_delivery_risk"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Late_delivery_risk]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Category Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Category Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Category Name]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Category Name"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Customer City]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Customer City"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer City]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Customer Country]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Customer Country"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Country]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Customer Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Customer Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Customer Segment]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Customer Segment"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Segment]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Customer State]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Customer State"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer State]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Department Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Department Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Department Name]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Department Name"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Market]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Market"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Market]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order City]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order City"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order City]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Country]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Country"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Country]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[order date (DateOrders)]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="order date (DateOrders)"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[order date (DateOrders)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Item Discount]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Item Discount"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Discount]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Item Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Item Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Item Quantity]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Item Quantity"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Quantity]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Sales]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Sales"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Sales]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Item Total]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Item Total"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Total]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Profit Per Order]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Profit Per Order"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Profit Per Order]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Region]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Region"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Region]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order State]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order State"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order State]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Order Status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Order Status"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Status]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Product Card Id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Product Card Id"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Card Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Product Name]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Product Name"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[shipping date (DateOrders)]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="shipping date (DateOrders)"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[shipping date (DateOrders)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input].Columns[Shipping Mode ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Shipping Mode "
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Shipping Mode ]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Type]"
+                      name="Copy of Type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Type]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipping (real)]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipping (real)]"
+                      name="Copy of Days for shipping (real)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipping (real)]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipment (scheduled)]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipment (scheduled)]"
+                      name="Copy of Days for shipment (scheduled)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipment (scheduled)]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Delivery Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Delivery Status]"
+                      name="Copy of Delivery Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Delivery Status]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Late_delivery_risk]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Late_delivery_risk]"
+                      name="Copy of Late_delivery_risk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Late_delivery_risk]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Id]"
+                      name="Copy of Category Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Name]"
+                      name="Copy of Category Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer City]"
+                      name="Copy of Customer City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer City]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Country]"
+                      name="Copy of Customer Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Id]"
+                      name="Copy of Customer Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Segment]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Segment]"
+                      name="Copy of Customer Segment"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Segment]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer State]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer State]"
+                      name="Copy of Customer State"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer State]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Id]"
+                      name="Copy of Department Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Name]"
+                      name="Copy of Department Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Market]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Market]"
+                      name="Copy of Market"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Market]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order City]"
+                      name="Copy of Order City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order City]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Country]"
+                      name="Copy of Order Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of order date (DateOrders)]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of order date (DateOrders)]"
+                      name="Copy of order date (DateOrders)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[order date (DateOrders)]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Id]"
+                      name="Copy of Order Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]"
+                      name="Copy of Order Item Discount"
+                      precision="19"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Discount]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Id]"
+                      name="Copy of Order Item Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Quantity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Quantity]"
+                      name="Copy of Order Item Quantity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Quantity]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]"
+                      name="Copy of Sales"
+                      precision="19"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Sales]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]"
+                      name="Copy of Order Item Total"
+                      precision="19"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Total]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]"
+                      name="Copy of Order Profit Per Order"
+                      precision="19"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Profit Per Order]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Region]"
+                      name="Copy of Order Region"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Region]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order State]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order State]"
+                      name="Copy of Order State"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order State]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Status]"
+                      name="Copy of Order Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Status]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Card Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Card Id]"
+                      name="Copy of Product Card Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Card Id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Name]"
+                      name="Copy of Product Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of shipping date (DateOrders)]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of shipping date (DateOrders)]"
+                      name="Copy of shipping date (DateOrders)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[shipping date (DateOrders)]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Shipping Mode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Shipping Mode]"
+                      name="Copy of Shipping Mode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Shipping Mode ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DataCo Staging\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DataCo Staging\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_DataCoCleanCSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_DataCoCleanCSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Type]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Type]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Type]"
+                      name="Type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipping (real)]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Days for shipping (real)]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipping (real)]"
+                      name="Days for shipping (real)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipment (scheduled)]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Days for shipment (scheduled)]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Days for shipment (scheduled)]"
+                      name="Days for shipment (scheduled)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Delivery Status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Delivery Status]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Delivery Status]"
+                      name="Delivery Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Late_delivery_risk]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Late_delivery_risk]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Late_delivery_risk]"
+                      name="Late_delivery_risk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Category Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Id]"
+                      name="Category Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Name]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Category Name]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Category Name]"
+                      name="Category Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer City]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer City]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer City]"
+                      name="Customer City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Country]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Country]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Country]"
+                      name="Customer Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Id]"
+                      name="Customer Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Segment]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Segment]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer Segment]"
+                      name="Customer Segment"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer State]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer State]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Customer State]"
+                      name="Customer State"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Department Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Id]"
+                      name="Department Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Name]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Department Name]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Department Name]"
+                      name="Department Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Market]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Market]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Market]"
+                      name="Market"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order City]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order City]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order City]"
+                      name="Order City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Country]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Country]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Country]"
+                      name="Order Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[order date (DateOrders)]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order date (DateOrders)]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[order date (DateOrders)]"
+                      name="order date (DateOrders)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Id]"
+                      name="Order Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Discount]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Discount]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Discount]"
+                      name="Order Item Discount"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Id]"
+                      name="Order Item Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Quantity]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Quantity]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Quantity]"
+                      name="Order Item Quantity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Sales]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Sales]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Sales]"
+                      name="Sales"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Total]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Total]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Item Total]"
+                      name="Order Item Total"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Profit Per Order]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Profit Per Order]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Profit Per Order]"
+                      name="Order Profit Per Order"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Region]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Region]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Region]"
+                      name="Order Region"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order State]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order State]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order State]"
+                      name="Order State"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Status]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Order Status]"
+                      name="Order Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Card Id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Card Id]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Card Id]"
+                      name="Product Card Id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Name]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Name]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Product Name]"
+                      name="Product Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[shipping date (DateOrders)]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shipping date (DateOrders)]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[shipping date (DateOrders)]"
+                      name="shipping date (DateOrders)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Shipping Mode ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Shipping Mode ]"
+                      length="200"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].Columns[Shipping Mode ]"
+                      name="Shipping Mode "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Type]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Type" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Days for shipping (real)]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Days for shipping (real)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Days for shipment (scheduled)]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Days for shipment (scheduled)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Benefit per order]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Benefit per order" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Sales per customer]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Sales per customer" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Delivery Status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Delivery Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Late_delivery_risk]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Late_delivery_risk" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Category Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Category Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Category Name]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Category Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer City]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer City" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Country]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Email]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Email" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Fname]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Fname" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Lname]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Lname" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Password]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Password" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Segment]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer State]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer State" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Street]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Street" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Customer Zipcode]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Customer Zipcode" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Department Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Department Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Department Name]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Department Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Latitude]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Longitude]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Market]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order City]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order City" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Country]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Customer Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Customer Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order date (DateOrders)]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="order date (DateOrders)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Cardprod Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Cardprod Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Discount]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Discount" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Discount Rate]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Discount Rate" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Product Price]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Product Price" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Profit Ratio]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Profit Ratio" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Quantity]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Sales]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Sales" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Item Total]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Item Total" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Profit Per Order]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Profit Per Order" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Region]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order State]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order State" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Order Zipcode]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Order Zipcode" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Card Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Card Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Category Id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Category Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Description]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Description" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Image]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Image" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Name]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Price]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Price" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product Status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Product Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shipping date (DateOrders)]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="shipping date (DateOrders)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Shipping Mode ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Shipping Mode " />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DataCo Staging\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgDataCo]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DataCo Staging\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{D6E6D7D2-F4F9-4178-B752-E0A1BC72C06D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DataCoDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Item Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Order Item Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Order Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Customer Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Customer Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Customer Segment]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Customer Segment"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Segment]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Segment]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Customer City]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Customer City"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer City]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer City]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Customer State]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Customer State"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer State]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer State]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Customer Country]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Customer Country"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Country]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Customer Country]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Product Card Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Product Card Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Product Card Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Card Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Product Name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Product Name"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Product Name]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Product Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Category Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Category Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Category Name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Category Name"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category Name]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Category Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Department Id]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Department Id"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Department Id]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Id]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Department Name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Department Name"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Department Name]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Department Name]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of order date (DateOrders)]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="Copy of order date (DateOrders)"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order date (DateOrders)]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of order date (DateOrders)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of shipping date (DateOrders)]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="Copy of shipping date (DateOrders)"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shipping date (DateOrders)]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of shipping date (DateOrders)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Market]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Market"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Market]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Market]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Region]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Order Region"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Region]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Region]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Country]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Order Country"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Country]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Country]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order State]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Order State"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order State]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order State]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order City]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Order City"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order City]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order City]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Shipping Mode]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Shipping Mode"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Shipping Mode]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Shipping Mode]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Type]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Type"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Type]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Type]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Status]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Order Status"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Status]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Status]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Delivery Status]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Delivery Status"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Delivery Status]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Delivery Status]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Days for shipping (real)]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Days for shipping (real)"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Days for shipping (real)]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipping (real)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Days for shipment (scheduled)]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Days for shipment (scheduled)"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Days for shipment (scheduled)]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Days for shipment (scheduled)]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Late_delivery_risk]"
+                      cachedDataType="bool"
+                      cachedName="Copy of Late_delivery_risk"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Late_delivery_risk]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Late_delivery_risk]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Item Quantity]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Order Item Quantity"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Quantity]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Quantity]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Sales]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of Sales"
+                      cachedPrecision="19"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Item Discount]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of Order Item Discount"
+                      cachedPrecision="19"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Discount]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Item Total]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of Order Item Total"
+                      cachedPrecision="19"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Total]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]" />
+                    <inputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Order Profit Per Order]"
+                      cachedDataType="numeric"
+                      cachedName="Copy of Order Profit Per Order"
+                      cachedPrecision="19"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Profit Per Order]"
+                      lineageId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Id]"
+                      dataType="i4"
+                      name="Order Item Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Id]"
+                      dataType="i4"
+                      name="Order Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Id]"
+                      dataType="i4"
+                      name="Customer Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Segment]"
+                      dataType="wstr"
+                      length="100"
+                      name="Customer Segment" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer City]"
+                      dataType="wstr"
+                      length="100"
+                      name="Customer City" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer State]"
+                      dataType="wstr"
+                      length="100"
+                      name="Customer State" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer Country]"
+                      dataType="wstr"
+                      length="100"
+                      name="Customer Country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Product Card Id]"
+                      dataType="i4"
+                      name="Product Card Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Product Name]"
+                      dataType="wstr"
+                      length="100"
+                      name="Product Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category Id]"
+                      dataType="i4"
+                      name="Category Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category Name]"
+                      dataType="wstr"
+                      length="100"
+                      name="Category Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Department Id]"
+                      dataType="i4"
+                      name="Department Id" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Department Name]"
+                      dataType="wstr"
+                      length="100"
+                      name="Department Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order date (DateOrders)]"
+                      dataType="wstr"
+                      length="19"
+                      name="order date (DateOrders)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shipping date (DateOrders)]"
+                      dataType="wstr"
+                      length="19"
+                      name="shipping date (DateOrders)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Market]"
+                      dataType="wstr"
+                      length="100"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Region]"
+                      dataType="wstr"
+                      length="100"
+                      name="Order Region" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Country]"
+                      dataType="wstr"
+                      length="100"
+                      name="Order Country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order State]"
+                      dataType="wstr"
+                      length="100"
+                      name="Order State" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order City]"
+                      dataType="wstr"
+                      length="100"
+                      name="Order City" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Shipping Mode]"
+                      dataType="wstr"
+                      length="100"
+                      name="Shipping Mode" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Type]"
+                      dataType="wstr"
+                      length="100"
+                      name="Type" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Status]"
+                      dataType="wstr"
+                      length="100"
+                      name="Order Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Delivery Status]"
+                      dataType="wstr"
+                      length="100"
+                      name="Delivery Status" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Days for shipping (real)]"
+                      dataType="i4"
+                      name="Days for shipping (real)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Days for shipment (scheduled)]"
+                      dataType="i4"
+                      name="Days for shipment (scheduled)" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Late_delivery_risk]"
+                      dataType="bool"
+                      name="Late_delivery_risk" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Quantity]"
+                      dataType="i4"
+                      name="Order Item Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
+                      dataType="numeric"
+                      name="Sales"
+                      precision="19"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Discount]"
+                      dataType="numeric"
+                      name="Order Item Discount"
+                      precision="19"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Item Total]"
+                      dataType="numeric"
+                      name="Order Item Total"
+                      precision="19"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Order Profit Per Order]"
+                      dataType="numeric"
+                      name="Order Profit Per Order"
+                      precision="19"
+                      scale="9" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DataCo Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DataCo Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DataCo Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DataCo Staging.Paths[Data Conversion Output]"
+              endId="Package\Load DataCo Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load DataCo Staging\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load DataCo Staging.Paths[Flat File Source Output]"
+              endId="Package\Load DataCo Staging\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Load DataCo Staging\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0240BF16-D7BD-436A-A885-E5A75BEFC78D}"
+      DTS:From="Package\Clear DataCo Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load DataCo Staging" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\Load DataCo Staging"
+          TopLeft="169.374992428348,170.949991848469" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Clear DataCo Staging"
+          TopLeft="163.124992707744,85.7999959087373" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="255.916659234713,128.466662575404">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.4833292730654"
+              Start="0,0"
+              End="0,34.9833292730654">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9833292730654" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load DataCo Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Load DataCo Staging\Flat File Source"
+          TopLeft="43.7499980442227,40.9499980473519" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\Load DataCo Staging\Data Conversion"
+          TopLeft="37.4999983236195,160.54999234438" />
+        <EdgeLayout
+          Id="Package\Load DataCo Staging.Paths[Flat File Source Output]"
+          TopLeft="117.958331517254,83.6166647140186">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76.9333276303611"
+              Start="0,0"
+              End="0,69.4333276303611">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,69.4333276303611" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Load DataCo Staging\OLE DB Destination"
+          TopLeft="289.37498706393,207.549991724491" />
+        <EdgeLayout
+          Id="Package\Load DataCo Staging.Paths[Data Conversion Output]"
+          TopLeft="194.833331656953,181.883325677713">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="94.5416554069771,46.9999993801117"
+              Start="0,0"
+              End="87.0416554069771,46.9999993801117">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="43.2708277034886,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="43.2708277034886,0"
+                    Point2="47.2708277034886,0"
+                    Point3="47.2708277034886,4" />
+                  <mssgle:LineSegment
+                    End="47.2708277034886,42.9999993801117" />
+                  <mssgle:CubicBezierSegment
+                    Point1="47.2708277034886,42.9999993801117"
+                    Point2="47.2708277034886,46.9999993801117"
+                    Point3="51.2708277034886,46.9999993801117" />
+                  <mssgle:LineSegment
+                    End="87.0416554069771,46.9999993801117" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DataCo Staging\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

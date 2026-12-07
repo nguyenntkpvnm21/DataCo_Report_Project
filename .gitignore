@@ -1,7 +1,17 @@
-@(
-    ".venv/"
-    "__pycache__/"
-    ".ipynb_checkpoints/"
-    "taskdecompositon.md"
-    "tongquan.md"
-) | Set-Content .gitignore
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Local notes
+taskdecompositon.md
+tongquan.md
+
+# Visual Studio and SSIS build output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.ispac

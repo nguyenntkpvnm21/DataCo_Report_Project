@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_DataCoDW"
+  DTS:DTSID="{D6E6D7D2-F4F9-4178-B752-E0A1BC72C06D}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=LAPTOP-7TQ0MSKS;Initial Catalog=DataCoDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Load_StgDataCo-{D6E6D7D2-F4F9-4178-B752-E0A1BC72C06D}LAPTOP-7TQ0MSKS.DataCoDW;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

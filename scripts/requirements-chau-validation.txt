@@ -1,4 +1,4 @@
-# Versions observed in BI/.venv. No installation was required.
-pandas==3.1.2
+# Acceptance tested with pandas 3.0.6 and openpyxl 3.1.5.
+pandas>=3.0,<4
 openpyxl==3.1.5
 ipython>=8,<10

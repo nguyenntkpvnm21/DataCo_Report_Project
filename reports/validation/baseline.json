@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-07T08:08:35.637114+00:00",
-  "git_head": "78bc3e61ac13714272cb6c858400ad2f178e99cc",
+  "generated_utc": "2026-12-07T13:21:50.548541+00:00",
+  "git_head": "85585c59ffd6c88aa30d6099583d1572770a9a33",
   "csv_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
   "csv_git_blob": "e4810fec59e99bb42976c857c683bf5243154939",
   "agreed_blob": "e4810fec59e99bb42976c857c683bf5243154939",
@@ -133,6 +133,21 @@
       "check": "Required source cells present",
       "passed": true,
       "detail": "No imputation permitted."
+    },
+    {
+      "check": "CSV input uses CRLF only",
+      "passed": true,
+      "detail": "UTF-8, 53 columns; CRLF is the SSIS input contract."
+    },
+    {
+      "check": "CSV text contains no control or edge whitespace",
+      "passed": true,
+      "detail": "No trim is applied during validation; invisible differences fail."
+    },
+    {
+      "check": "SSIS header and final column delimiters are CRLF",
+      "passed": true,
+      "detail": "All mappings and source metadata retained."
     },
     {
       "check": "Order attribute consistency",
@@ -487,6 +502,16 @@
       "detail": "57.31% is rounded to two percentage decimals, not an exact source ratio."
     },
     {
+      "check": "Live capture uses the current CSV hash",
+      "passed": true,
+      "detail": "D:\\DataCo_Report_Project\\reports\\validation\\ssis_acceptance\\after_run1.json"
+    },
+    {
+      "check": "SQL shipping labels match exact source UTF-16 bytes",
+      "passed": true,
+      "detail": "Binary comparison detects CR/LF and trailing spaces."
+    },
+    {
       "check": "Recorded SQL comparisons agree",
       "passed": true,
       "detail": "Only same-scope recorded aggregates are compared. Missing output remains PENDING."
@@ -521,9 +546,9 @@
       "csv": 180519,
       "sql": "180519",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -531,9 +556,9 @@
       "csv": 180519,
       "sql": "180519",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -541,9 +566,9 @@
       "csv": 65752,
       "sql": "65752",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -551,9 +576,9 @@
       "csv": 384079,
       "sql": "384079",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -561,9 +586,9 @@
       "csv": "36784735.013379846",
       "sql": "36784735.013379846",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -571,9 +596,9 @@
       "csv": "3730378.402592569",
       "sql": "3730378.402592569",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -581,9 +606,9 @@
       "csv": "33054402.380216615",
       "sql": "33054402.380216615",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging full dataset",
@@ -591,9 +616,9 @@
       "csv": "3966902.974050357",
       "sql": "3966902.974050357",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -601,9 +626,9 @@
       "csv": 384079,
       "sql": "384079",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -611,9 +636,9 @@
       "csv": "36784735.013379846",
       "sql": "36784735.013379846",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -621,9 +646,9 @@
       "csv": "3730378.402592569",
       "sql": "3730378.402592569",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -631,9 +656,9 @@
       "csv": "33054402.380216615",
       "sql": "33054402.380216615",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -641,9 +666,9 @@
       "csv": "3966902.974050357",
       "sql": "3966902.974050357",
       "difference": "0.000000000",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -651,9 +676,9 @@
       "csv": 180519,
       "sql": "180519",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": "Also visible in fact validation screenshot."
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -661,9 +686,9 @@
       "csv": 180519,
       "sql": "180519",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": "Also visible in fact validation screenshot."
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderItem full dataset",
@@ -671,9 +696,9 @@
       "csv": 65752,
       "sql": "65752",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": "Also visible in fact validation screenshot."
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -681,9 +706,9 @@
       "csv": 65752,
       "sql": "65752",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -691,9 +716,9 @@
       "csv": 2855,
       "sql": "2855",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -701,9 +726,9 @@
       "csv": 62897,
       "sql": "62897",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -711,9 +736,9 @@
       "csv": 36048,
       "sql": "36048",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging order grain",
@@ -721,9 +746,9 @@
       "csv": 230191,
       "sql": "230191",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -731,9 +756,9 @@
       "csv": 230191,
       "sql": "230191",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging order grain",
@@ -741,9 +766,9 @@
       "csv": 192931,
       "sql": "192931",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -751,9 +776,9 @@
       "csv": 192931,
       "sql": "192931",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging order grain",
@@ -761,9 +786,9 @@
       "csv": 220235,
       "sql": "220235",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "FactOrderDelivery all orders",
@@ -771,79 +796,79 @@
       "csv": 220235,
       "sql": "220235",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Rows",
       "csv": 172765,
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "172765",
+      "difference": "0",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Distinct order item IDs",
       "csv": 172765,
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "172765",
+      "difference": "0",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Distinct order IDs",
       "csv": 62897,
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "62897",
+      "difference": "0",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Sales before discount",
       "csv": "35214429.653478296",
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "35214429.653478296",
+      "difference": "0.000000000",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Discount amount",
       "csv": "3569808.322443083",
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "3569808.322443083",
+      "difference": "0.000000000",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Sales after discount",
       "csv": "31644665.075944044",
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "31644665.075944044",
+      "difference": "0.000000000",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Staging main sales",
       "metric": "Recorded profit",
       "csv": "3806420.633869131",
-      "sql": null,
-      "difference": null,
-      "status": "PENDING",
-      "evidence": "",
-      "note": "No recorded SQL output for this filtered scope."
+      "sql": "3806420.633869131",
+      "difference": "0.000000000",
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -851,9 +876,9 @@
       "csv": 1133,
       "sql": "1133",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -861,9 +886,9 @@
       "csv": 20652,
       "sql": "20652",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -871,9 +896,9 @@
       "csv": 118,
       "sql": "118",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -881,9 +906,9 @@
       "csv": 3772,
       "sql": "3772",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -891,9 +916,9 @@
       "csv": 4,
       "sql": "4",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -901,9 +926,9 @@
       "csv": 4,
       "sql": "4",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -911,9 +936,9 @@
       "csv": 9,
       "sql": "9",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     },
     {
       "scope": "Dimensions",
@@ -921,9 +946,9 @@
       "csv": 4,
       "sql": "4",
       "difference": "0",
-      "status": "PASS (recorded)",
-      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
-      "note": ""
+      "status": "PASS (live capture)",
+      "evidence": "reports/validation/ssis_acceptance/after_run1.json",
+      "note": "Actual SQL captured after CRLF repair. Complete Master_ETL execution status is separate; this CSV script does not execute SQL."
     }
   ],
   "package_inventory": [
@@ -1431,7 +1456,7 @@
     },
     {
       "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx",
-      "sha256": "04a3407e2bfcb4c7ef930cfb17909b656ab95526b54bd7c37f3ad5d281693fed",
+      "sha256": "12764b2c7c5b3ec4b27a3428d05a2c05caca2eefd4305e4eb1f279d6da343f31",
       "tasks": [
         {
           "ExecutableType": "Microsoft.Package",
@@ -1560,11 +1585,645 @@
       "components": [],
       "paths": [],
       "monetary_output_columns": []
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/obj/Development/Load_Dimensions.dtsx",
+      "sha256": "e06b9f53b544a349ef1a657f9aa5f90588ba8c3503bb6571a48c0426f5a160f6",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_Dimensions"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimCustomer"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecuteSQLTask",
+          "ObjectName": "Load DimDate"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimDeliveryStatus"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimDestination"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimOrderStatus"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimProduct"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimShippingMode"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimTransactionType"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load DimCustomer\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimCustomer\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimCustomer\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load DimCustomer.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimCustomer\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimCustomer\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimCustomer.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimCustomer\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimCustomer\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimDeliveryStatus\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimDeliveryStatus\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimDeliveryStatus\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimDeliveryStatus\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimDestination.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimDestination\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimDestination\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimDestination.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimDestination\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimDestination\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimOrderStatus\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimOrderStatus\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimOrderStatus\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimOrderStatus\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimProduct.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimProduct\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimProduct\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimProduct.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimProduct\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimProduct\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimShippingMode\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimShippingMode\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimShippingMode\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimShippingMode\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimTransactionType\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimTransactionType\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimTransactionType\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimTransactionType\\OLE DB Source.Outputs[OLE DB Source Output]"
+        }
+      ],
+      "monetary_output_columns": []
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/obj/Development/Load_Facts.dtsx",
+      "sha256": "4144f2b8682ced7d1ee85f97f9398e76ca3fee6f4a0f0d01941ddf1011b98a0f",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_Facts"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load FactOrderDelivery"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load FactOrderItem"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load FactOrderDelivery\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load FactOrderDelivery.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load FactOrderDelivery\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load FactOrderDelivery\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load FactOrderDelivery\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load FactOrderDelivery\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load FactOrderItem\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load FactOrderItem\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load FactOrderItem\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output]"
+        }
+      ],
+      "monetary_output_columns": [
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesBeforeDiscount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SalesBeforeDiscount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesBeforeDiscount]",
+          "name": "SalesBeforeDiscount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiscountAmount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiscountAmount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiscountAmount]",
+          "name": "DiscountAmount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesAfterDiscount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SalesAfterDiscount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesAfterDiscount]",
+          "name": "SalesAfterDiscount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[ProfitAmount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ProfitAmount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[ProfitAmount]",
+          "name": "ProfitAmount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesBeforeDiscount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesBeforeDiscount]",
+          "name": "SalesBeforeDiscount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]",
+          "name": "DiscountAmount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesAfterDiscount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesAfterDiscount]",
+          "name": "SalesAfterDiscount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ProfitAmount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ProfitAmount]",
+          "name": "ProfitAmount",
+          "precision": "19",
+          "scale": "9"
+        }
+      ]
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/obj/Development/Load_StgDataCo.dtsx",
+      "sha256": "be79b59e3f733e3322f6ee7d14d919afd39b2fcfbb97c086384a3334642bb8fd",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_StgDataCo"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecuteSQLTask",
+          "ObjectName": "Clear DataCo Staging"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DataCo Staging"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion",
+          "componentClassID": "Microsoft.DataConvert",
+          "contactInfo": "Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0",
+          "description": "Data Conversion",
+          "name": "Data Conversion",
+          "usesDispositions": "true"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Flat File Source",
+          "componentClassID": "Microsoft.FlatFileSource",
+          "contactInfo": "Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1",
+          "description": "Flat File Source",
+          "localeId": "1033",
+          "name": "Flat File Source",
+          "usesDispositions": "true",
+          "version": "1"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load DataCo Staging.Paths[Data Conversion Output]",
+          "endId": "Package\\Load DataCo Staging\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Data Conversion Output",
+          "startId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output]"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging.Paths[Flat File Source Output]",
+          "endId": "Package\\Load DataCo Staging\\Data Conversion.Inputs[Data Conversion Input]",
+          "name": "Flat File Source Output",
+          "startId": "Package\\Load DataCo Staging\\Flat File Source.Outputs[Flat File Source Output]"
+        }
+      ],
+      "monetary_output_columns": [
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]",
+          "name": "Copy of Order Item Discount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]",
+          "name": "Copy of Sales",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]",
+          "name": "Copy of Order Item Total",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]",
+          "name": "Copy of Order Profit Per Order",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        }
+      ]
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/obj/Development/Master_ETL.dtsx",
+      "sha256": "f97f4af7eab02e340f7ccfa7ae6f5857c377ebf1e5ac21a50739af4ba5174abf",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Master_ETL"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Dimensions"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Facts"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Staging"
+        }
+      ],
+      "components": [],
+      "paths": [],
+      "monetary_output_columns": []
     }
   ],
-  "execution_basis": "CSV executed locally; SQL values transcribed from recorded repository evidence, not live SQL.",
+  "execution_basis": "CSV executed locally; SQL uses dated live post-repair captures when present, otherwise historic recorded evidence. This script does not connect to SQL.",
   "recorded_evidence_sha256": {
-    "docs/SSIS_Validation_Results.md": "a380e1de401430e3e8994a12bffa85f202fa379a3929cae395078f2e4f4471b7",
+    "docs/SSIS_Validation_Results.md": "cb6f477ff5e3840f3c397a5a90207dd3426244e394bfa74a45ae9944324f17f7",
     "docs/images/SSIS_Dimensions_Validation.png": "a0e028c7200bd10ef52de634650595cb85c709be260c1b95ca0a484d9bd60ba7",
     "docs/images/SSIS_Facts_Validation.png": "c75e56e7189a28c4990aae31afe77e94153049c9d3b06f1ab7197a66dd5a63fc",
     "docs/images/SSIS_Master_ETL_Success.png": "f95ef752834547a98f58393885d81472ae4c8cdb81d8d78aa367832ebb9194ef",

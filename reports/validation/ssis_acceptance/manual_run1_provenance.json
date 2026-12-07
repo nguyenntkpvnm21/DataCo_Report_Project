@@ -1,0 +1,11 @@
+{
+  "run_number": 1,
+  "operator": "project member",
+  "execution_environment": "Visual Studio / SSDT",
+  "configuration": "Development",
+  "execution_basis": "Operator attestation that all three Master_ETL tasks succeeded. SQL and fingerprints were captured and verified separately after this execution.",
+  "operator_confirmed_success": true,
+  "execution_log_retained": false,
+  "sql_capture": "after_run1.json",
+  "sql_capture_observed_utc": "2026-12-07T12:34:33.1415894Z"
+}

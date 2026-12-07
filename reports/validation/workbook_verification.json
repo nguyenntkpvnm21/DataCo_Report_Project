@@ -1,8 +1,6 @@
 {
-  "changed_cells": 714,
-  "last_row": 107,
-  "q01_q10_xml_byte_identical": true,
-  "all_unrelated_package_parts_byte_identical": true,
-  "exact_money_strings_verified": true,
-  "two_sheets_preserved": true
+  "q02_q03_q04_specification_applied": true,
+  "two_original_sheets_preserved": true,
+  "styles_comments_and_all_unrelated_package_parts_byte_identical": true,
+  "money_stored_as_exact_nine_place_decimal_strings": true
 }

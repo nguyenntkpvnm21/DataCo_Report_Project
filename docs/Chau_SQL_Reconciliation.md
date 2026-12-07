@@ -1,16 +1,16 @@
-# Chau CSV-SQL Reconciliation
+# DataCo CSV-SQL Reconciliation
 
-## Execution basis
+## Evidence basis
 
-Date: 2026-12-07, Asia/Ho_Chi_Minh. CSV controls were executed locally using `scripts/chau_validate.py`. Exact Decimal arithmetic reads all four monetary columns as strings. The input SHA-256 is `9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652`, identical to agreed Git blob `e4810fec59e99bb42976c857c683bf5243154939` at `d0c66bc`.
+The clean input SHA-256 is 9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652. Exact monetary controls are recomputed from source strings with Decimal arithmetic.
 
-SQL observations come from Nguyen's `docs/SSIS_Validation_Results.md` dated 2026-12-07 and the four saved screenshots. Staging, dimension and fact screenshots were visually checked against the document. The captured database is DataCoDW on Nguyen's saved workstation endpoint (not the current local workstation). The evidence does not provide exact capture times, a query-run identifier or a runtime CSV hash. The review therefore establishes agreement with recorded output, not a new SQL execution or conclusive chain of custody for that earlier run. File hashes are saved in `reports/validation/baseline.json`.
+All SQL data claims below refer to reports/validation/ssis_acceptance/after_run1.json, observed at 2026-12-07T12:34:33.1415894Z. Its companion fingerprints compare all 32 selected staging fields with the CSV, by Order Item Id. No new database query is performed when reproducing the offline checks.
 
-Read-only local SQL probe: `sqlcmd -S . -E -d master -l 5` failed with Named Pipes error 2 / login timeout. No local Database Engine service was found by the probe. No attempt was made to reach Nguyen's workstation remotely, install an engine, create a database or load packages. Local SSAS is reachable but its catalog inventory has no identified DataCo catalog. Full environment output and timestamps are in `reports/validation/environment.json`.
+Both complete Master_ETL executions were confirmed successful by the operator in Visual Studio Development. Only first-run data evidence is retained. The repeat is accepted from operator confirmation; no second-run capture, fingerprint, image, log or separate provenance is required or retained. Data after the repeat was not independently verified.
 
 ## Exact controls
 
-| Metric | Full CSV | Main sales CSV (exclude Shipping canceled) | Recorded SQL full staging / item fact | Difference SQL minus CSV |
+| Metric | Full CSV | Main sales CSV (exclude Shipping canceled) | Live SQL full staging / item fact | Difference SQL minus CSV |
 | --- | ---: | ---: | ---: | ---: |
 | Item rows | 180519 | 172765 | 180519 | 0 |
 | Distinct item IDs | 180519 | 172765 | 180519 | 0 |
@@ -21,9 +21,9 @@ Read-only local SQL probe: `sqlcmd -S . -E -d master -l 5` failed with Named Pip
 | Sales Value | 33054402.380216615 | 31644665.075944044 | 33054402.380216615 | 0.000000000 |
 | Profit | 3966902.974050357 | 3806420.633869131 | 3966902.974050357 | 0.000000000 |
 
-Full monetary values are corroborated by staging and fact screenshots. Full quantity appears in the fact screenshot's staging and item-fact rows. Main-sales SQL output has not been captured. Its SQL cells and differences remain blank/PENDING.
+Both full and main-sales controls match first-run staging and FactOrderItem exactly. Main sales has 172765 item rows, 62897 distinct orders, quantity 367591 and four amounts shown above, with zero differences at nine fractional places. The workbook contains the corresponding actual first-run SQL values. These observations are separate from successful-ETL evidence.
 
-| Order control | CSV | Recorded staging / delivery fact | Difference |
+| Order control | CSV | Live staging / delivery fact | Difference |
 | --- | ---: | ---: | ---: |
 | Total orders | 65752 | 65752 | 0 |
 | Shipping-canceled orders | 2855 | 2855 | 0 |
@@ -33,7 +33,7 @@ Full monetary values are corroborated by staging and fact screenshots. Full quan
 | Scheduled shipping days (all orders) | 192931 | 192931 | 0 |
 | Eligible actual shipping days | 220235 | 220235 | 0 |
 
-Late rate is exactly the rational value 36048/62897, approximately 0.5731274941571141. The screenshot reports 57.31% after rounding to two percentage decimals. Compare the counts first; the displayed 57.31% is not an exact ratio. Average actual days is 220235/62897, approximately 3.501518355406458. That average can be derived from recorded aggregates, but no directly observed SQL average is available, so its actual-SQL baseline cell remains blank.
+Late rate is the rational value 36048/62897; the historical 57.31% is rounded display, not an exact ratio. Actual average days is 220235/62897. Both ratios are directly observed in first-run SQL and agree with the Decimal baseline within SQL's returned scale (tolerance 1e-20). Money uses exact Decimal equality, not a floating-point tolerance. Workbook ratio cells retain ordinary display precision; raw captures retain the SQL strings.
 
 ## Independently verified shipping breakdown
 
@@ -45,23 +45,20 @@ Late rate is exactly the rational value 36048/62897, approximately 0.57312749415
 | Standard Class | 39324 | 1692 | 37632 | 14995 | 150323 | 39.85% | 3.9946 |
 | Total | 65752 | 2855 | 62897 | 36048 | 220235 | 57.31% | 3.5015 |
 
-The mode counts, eligible-day numerators and weighted totals were recomputed independently and checked against the existing Task 2 workbook. These are CSV results. No saved per-mode SQL table exists. First Class's 100% late rate is an observed dataset result; no causal or operational conclusion follows from it.
+The mode counts, eligible-day numerators and weighted totals match independently recomputed CSV, first-run staging and first-run FactOrderDelivery. Every label now matches the source exactly in UTF-16 bytes, including terminal characters. First Class's 100% late rate is an observed dataset result; no causal or operational conclusion follows from it.
 
-Eight dimension counts also match recorded output: Date 1,133; Customer 20,652; Product 118; Destination 3,772; Shipping Mode 4; Transaction Type 4; Order Status 9; Delivery Status 4. Source required fields are complete, item IDs unique, and selected order/customer/product attributes have no conflicts. Current selected text fits NVARCHAR(100) measured in UTF-16 code units.
+Eight dimension counts match recorded output and the retained first-run SQL. All 17 fact FK roles have zero orphans; all eight dimension business keys are unique; the 17 FK and four CHECK constraints are enabled and trusted. Source/fact ID differences are empty. Complete fact source SELECTs and actual fact rows agree by symmetric EXCEPT, including foreign keys and measures. Fact ShippingModeKey hashes are unchanged from before repair.
 
-## Artifacts and preservation
+All 32 selected CSV-staging fields were compared for every Order Item Id: 180519 rows, zero mismatches. Integer/bit, decimal(19,9) and datetime2(0) values are canonicalized by type; strings are not trimmed. Length-prefixed UTF-16LE hashing detects controls and trailing spaces, distinguishes NULL from empty, and avoids separator ambiguity. The fingerprint query and capture script are reproducible. The original review's aggregate-only checks did not establish this property.
 
-- `reports/validation/csv_sql_reconciliation.csv`: every same-scope comparison with exact values, difference, evidence and pending status.
-- `reports/validation/shipping_baseline.csv`: exact CSV numerators and ratios by mode.
-- `reports/validation/csv_checks.csv` and `baseline.json`: checks, provenance and package metadata.
-- `reports/validation/Q08_regions_csv.csv`, `Q08_countries_csv.csv`, `Q09_monthly_csv.csv`, `Q10_cancellations_csv.csv`: independent future cube controls, explicitly CSV results. Country eligibility is evaluated at Market/Region/Country path with >=100 eligible orders. No global-country reinterpretation is applied.
-- Existing two-sheet workbook: Task 1 is preserved. Task 2 CSV cells and mode breakdown are retained. Recorded SQL observations are added with explicit historical provenance. Missing SQL is never replaced with zero.
-- Notebook rerun refreshes CSV controls without overwriting reconciliation evidence. Its execution is verified separately from a live SQL run.
+## Artifacts and acceptance
 
-## Pending tests and handoff
+- reports/validation/csv_sql_reconciliation.csv contains the exact first-run comparisons and evidence references.
+- reports/validation/shipping_baseline.csv contains the source numerators and ratios by mode.
+- baseline.json and csv_checks.csv contain reproducible source controls and package metadata.
+- reports/validation/ssis_acceptance/ contains the retained first-run SQL, fingerprints, data validation and acceptance summary.
+- The two-sheet workbook holds Q01-Q10, the agreed Q02/Q03/Q04 rules and first-run CSV-SQL reconciliation. Repeat execution is explicitly labeled ACCEPTED (operator confirmation), not a SQL comparison.
 
-Task 5 remains BLOCKED for full acceptance. Run `sql/10_Chau_Validation_ReadOnly.sql` against the authorized DataCoDW endpoint with Windows authentication and save complete output. It includes exact full/main-sales financial scopes, per-mode shipping numerators, order-conflict checks, all 17 FK roles, business-key uniqueness, deployed types, constraint trust, source/fact ID differences and date coverage. The script contains only SELECT/CTE queries and is static-reviewed, not SQL Server execution-tested in this environment.
+The earlier aggregate review missed terminal CR in the four Shipping Mode labels. The CRLF configuration and transactional in-place repair corrected it without changing surrogate keys or fact references. First-run binary text comparisons detect hidden controls and trailing spaces; the full typed comparison reports zero differences.
 
-Capture paired pre/post outputs during the next separately authorized ETL rerun; this review does not rerun a data-loading package. The existing document asserts re-execution, but the repository lacks independently timestamped before/after logs. Do not convert that assertion into a newly verified rerun.
-
-If any mismatch appears: confirm identical CSV hash, cancellation scope and Order Date; inspect selected IDs and FK joins; compare exact line values before aggregation; check source-change limitations of insert-only lookups. Preserve the first differing output and do not mark PASS until resolved. Nguyen owns SQL/SSIS implementation and report section 3.5. This file and aggregate tables supply technical handoff material; report prose remains deferred.
+Acceptance is complete under the recorded criteria. First-run data checks passed and repeat execution was confirmed by the operator. The limitation is explicit: no independent comparison of database contents after the second execution was performed. Reproduction instructions are in Chau_Validation_Run_Guide.md and SSIS_Run_Guide.md.

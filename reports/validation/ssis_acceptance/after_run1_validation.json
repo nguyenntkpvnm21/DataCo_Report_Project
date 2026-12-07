@@ -1,0 +1,473 @@
+{
+  "run_number": 1,
+  "capture": "after_run1.json",
+  "observed_utc": "2026-12-07T12:34:33.1415894Z",
+  "validated_utc": "2026-12-07T12:35:42.425899+00:00",
+  "csv_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "checks": [
+    {
+      "check": "Live capture uses the unchanged input CSV",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact financial scope Full Dataset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Quantity Full Dataset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact financial scope Main Sales Scope",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Quantity Main Sales Scope",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact financial scope Full Dataset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Quantity Full Dataset",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact financial scope Main Sales Scope",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Quantity Main Sales Scope",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Both staging and item fact financial result sets captured",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'First Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Same Day'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Second Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Standard Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Total'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'First Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays First Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Same Day'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Same Day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Second Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Second Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Standard Class'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Standard Class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exact Shipping Mode label 'Total'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Shipping numerators Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "LateRate Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AverageEligibleDays Total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: Order Id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: FactName",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: MissingFactItem",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: AdditionalFactItem",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: MissingFactOrder",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No rows: AdditionalFactOrder",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Unique dimension business keys",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "17 FK and 4 CHECK constraints captured",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All FK/CHECK enabled and trusted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 32 deployed staging names and types preserved",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Fact monetary precision preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 17 deployed fact FK columns are nonnullable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Continuous 1133-day date coverage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exactly four approved binary dimension labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Exactly four approved binary staging labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "No hidden or edge characters in shipping labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "First Class exact filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Negative profit preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Fact source EXCEPT both ways FactOrderItem",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Fact source EXCEPT both ways FactOrderDelivery",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "All 32 typed CSV-staging fields exact",
+      "passed": true,
+      "detail": {
+        "rows": 180519,
+        "mismatched_rows": 0,
+        "first_item_ids": [],
+        "fields": 32,
+        "method": "SHA256 of length-prefixed UTF-16LE; no text trimming, NULL distinct from empty"
+      }
+    },
+    {
+      "check": "Every original fact ShippingModeKey reference unchanged",
+      "passed": true,
+      "detail": {
+        "FactOrderItem": "692596d29da12927e2c5d57d5459966b6e1db33ed55e5ef4d1dbf8dc8e3ab044",
+        "FactOrderDelivery": "0e67cfb0eadac8abe24cbd2ccaa0cbd000b35cddb17f5a98f4d510c50c31c6cb"
+      }
+    },
+    {
+      "check": "Original four dimension surrogate keys preserved",
+      "passed": true,
+      "detail": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "checks_passed": 73,
+  "data_checks_passed": true,
+  "execution_provenance": "manual_run1_provenance.json",
+  "artifacts_sha256": {
+    "after_run1.json": "9a28cfb867483025565b4ca5421efee9e82deba08b15246b0bd86db553bf774c",
+    "after_run1_staging_hashes.csv": "76260a255b1f512bc8b08ef13025b34a3369e4873c79f607381dd1e721fe5ea7"
+  },
+  "financial_full": [
+    180519,
+    180519,
+    65752,
+    "36784735.013379846",
+    "3730378.402592569",
+    "33054402.380216615",
+    "3966902.974050357"
+  ],
+  "financial_main_sales": [
+    172765,
+    172765,
+    62897,
+    "35214429.653478296",
+    "3569808.322443083",
+    "31644665.075944044",
+    "3806420.633869131"
+  ],
+  "quantity_full": 384079,
+  "quantity_main_sales": 367591,
+  "shipping": {
+    "First Class": [
+      10079,
+      477,
+      9602,
+      9602,
+      "1",
+      "2",
+      19204,
+      20158,
+      10079
+    ],
+    "Same Day": [
+      3571,
+      164,
+      3407,
+      1648,
+      "0.4837100088054006457293806868",
+      "0.4837100088054006457293806868",
+      1648,
+      1727,
+      0
+    ],
+    "Second Class": [
+      12778,
+      522,
+      12256,
+      9803,
+      "0.7998531331592689295039164491",
+      "4.002937336814621409921671018",
+      49060,
+      51132,
+      25556
+    ],
+    "Standard Class": [
+      39324,
+      1692,
+      37632,
+      14995,
+      "0.3984640731292517006802721088",
+      "3.994552508503401360544217687",
+      150323,
+      157174,
+      157296
+    ],
+    "Total": [
+      65752,
+      2855,
+      62897,
+      36048,
+      "0.5731274941571140117970650428",
+      "3.501518355406458177655532060",
+      220235,
+      230191,
+      192931
+    ]
+  },
+  "scope": "Validation of the retained first-run SQL capture and 32-field fingerprints; overall acceptance is recorded in acceptance_summary.json."
+}

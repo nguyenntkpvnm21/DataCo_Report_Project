@@ -1,0 +1,21 @@
+{
+  "ssas_rows": 90,
+  "ssas_results_supplied": 0,
+  "ssas_passed": 0,
+  "existing_sheet_parts_byte_identical": true,
+  "existing_styles_comments_and_unrelated_parts_preserved": true,
+  "reference_revision": "a9a1c95cc2189e6eb3df68014296bdce8e37ce85",
+  "workbook_sha256": "114655c0b56ddfa9dd643252c5c4b373919c9c7e67205fba7421a15ad47cf14f",
+  "preserved_input_parts_sha256": {
+    "docProps/app.xml": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
+    "docProps/core.xml": "58cb5ab13072e379e0fc79fda1acdb47e2306eda48b700d3f7765d61c5a15b99",
+    "xl/theme/theme1.xml": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9",
+    "xl/worksheets/sheet1.xml": "1d3628410d0643ac3ba85e766a29cbc79cdcfb691d7e41f01470397510a1d957",
+    "xl/worksheets/sheet2.xml": "4a882794d96145e8a0547b8260e28230d89fc69723ee058a5052b50683bfd843",
+    "xl/comments/comment1.xml": "636903b300da93bc4adf3f3b7631581aa50c8fed9555505324a477ba5d7a889b",
+    "xl/drawings/commentsDrawing1.vml": "974b52c635d66f7e369e9437e015d1d2e29ffc16b21ae5427b3ca886374517a6",
+    "xl/worksheets/_rels/sheet2.xml.rels": "db77ef498349ac6132404e585db96dcdb9e265386c32fd4eed7d59fa08cfe55a",
+    "xl/styles.xml": "46aac67c376fa3b22d7a3d9cc54ab2768b30675dae487e9a8e2f76f187bc113d",
+    "_rels/.rels": "ec869ae44fc833c25e58afa6ae766147aa72a99147522f6070e511475222827d"
+  }
+}

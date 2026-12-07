@@ -1,0 +1,149 @@
+[
+  {
+    "relationship": "ProductId -> category/department/name",
+    "child_key_columns": [
+      "Product Card Id"
+    ],
+    "parent_columns": [
+      "Product Name",
+      "Category Id",
+      "Department Id"
+    ],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "CategoryId -> department/name",
+    "child_key_columns": [
+      "Category Id"
+    ],
+    "parent_columns": [
+      "Department Id",
+      "Category Name"
+    ],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "DepartmentId -> label",
+    "child_key_columns": [
+      "Department Id"
+    ],
+    "parent_columns": [
+      "Department Name"
+    ],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "CustomerId -> segment/geography",
+    "child_key_columns": [
+      "Customer Id"
+    ],
+    "parent_columns": [
+      "Customer Segment",
+      "Customer City",
+      "Customer State",
+      "Customer Country"
+    ],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "Region name -> market",
+    "child_key_columns": [
+      "Order Region"
+    ],
+    "parent_columns": [
+      "Market"
+    ],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "Country name -> region/market",
+    "child_key_columns": [
+      "Order Country"
+    ],
+    "parent_columns": [
+      "Order Region",
+      "Market"
+    ],
+    "child_nodes_with_multiple_parents": 1,
+    "result": "ANCESTOR CONTEXT REQUIRED",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "Country path -> region/market",
+    "child_key_columns": [
+      "Market",
+      "Order Region",
+      "Order Country"
+    ],
+    "parent_columns": [],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "State name -> country path",
+    "child_key_columns": [
+      "Order State"
+    ],
+    "parent_columns": [
+      "Market",
+      "Order Region",
+      "Order Country"
+    ],
+    "child_nodes_with_multiple_parents": 19,
+    "result": "ANCESTOR CONTEXT REQUIRED",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "State path -> country path",
+    "child_key_columns": [
+      "Market",
+      "Order Region",
+      "Order Country",
+      "Order State"
+    ],
+    "parent_columns": [],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "City name -> state/country path",
+    "child_key_columns": [
+      "Order City"
+    ],
+    "parent_columns": [
+      "Market",
+      "Order Region",
+      "Order Country",
+      "Order State"
+    ],
+    "child_nodes_with_multiple_parents": 145,
+    "result": "ANCESTOR CONTEXT REQUIRED",
+    "cube_attribute_relationship_verified": false
+  },
+  {
+    "relationship": "City path -> state/country path",
+    "child_key_columns": [
+      "Market",
+      "Order Region",
+      "Order Country",
+      "Order State",
+      "Order City"
+    ],
+    "parent_columns": [],
+    "child_nodes_with_multiple_parents": 0,
+    "result": "VALID SOURCE DEPENDENCY",
+    "cube_attribute_relationship_verified": false
+  }
+]

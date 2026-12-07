@@ -1,6 +1,32 @@
 # Chau Task Status
 
-Report writing is deferred by Chau. Task 1 and Task 2 are existing work. No SQL/SSIS/SSAS source owned by Nguyen may be changed without agreement. Chau subsequently authorized staging, committing and pushing the reviewed new deliverables. Git pull and configuration changes remain unauthorized. `taskdecomposition.md` and machine-local environment diagnostics remain local and must not be staged.
+## Active assignment: Chau SSAS validation and data report (C1-C3)
+
+The latest local `taskdecomposition_ssas_chau.md` supersedes the older task decomposition for this stage. C1 report sections 1.3-1.5 are now authorized. The destination is Google Docs **ĐỒ ÁN BI**, existing **PHÂN CHIA REPORT** tab; no repository report DOCX/PDF is authorized. C2/C3 review Nguyen's cube and do not take over creation, deployment, processing or Chapter 4. Final Chapter 5 analysis, dashboards and mining are outside this stage.
+
+Chau explicitly authorized committing and pushing the current deliverables on December 8, 2026. This approval supersedes the earlier restriction for this publication only. Both decomposition files remain local. Nguyen's accepted implementation must be preserved when integrating the newer remote revision. No pull, checkout, switch, reset, clean or Git configuration change is needed.
+
+| Current task | Content/preparation status | Actual acceptance status | Evidence | Next action |
+| --- | --- | --- | --- | --- |
+| C1.1 Evidence inspection | DONE | Source facts verified | Existing preparation notebook/workbook/report; reports/ssas_validation/c1_cleaning_evidence.json | Reuse verified counts |
+| C1.2-C1.4 English sections 1.3-1.5 | DONE, complete paste-ready text delivered in the response | Google Docs publication BLOCKED | Google Docs browser host and native pipe are unavailable; no matching Docs connector is available | Paste into designated existing tab or publish after access returns; do not overwrite another member's text |
+| C1.5 Publication and warehouse-input review | Prepared; descriptive table captions and review request included | BLOCKED/PENDING; not published, Nguyen review not obtained | reports/ssas_validation/workflow_status.json | Nguyen reviews source version, retained fields and measure preservation; actual publication must be verified |
+| C2 Readiness | Source checks and Q01-Q10 matrix DONE | Actual SSAS structural/runtime review BLOCKED | docs/DataCo_SSAS_Review.md; source_hierarchy_checks.json; approved_question_specification.json | Inspect Nguyen's actual project and processed cube metadata; review Chapter 4 when accessible |
+| C3 Reference/workbook preparation | DONE, 90 references across all 7 groups | Runtime reconciliation BLOCKED; 0 SSAS tests executed/passed | Existing workbook, SSAS Validation; reference_tests.json; workbook_preservation.json | Bind actual object names, execute reviewed queries and record matched observations |
+
+### Updated prerequisite findings
+
+- Approved reference `a9a1c95` is available in local Git objects and is newer than working HEAD `85585c5`. Read through `git show`; no revision switched or files from Nguyen replaced.
+- SSIS is accepted under that reference's criteria. Rechecked **71 first-run data conditions**, including **180519 x 32** typed staging fields. Successful repeat is accepted from operator confirmation; no post-repeat data verification claimed. Older missing-main-sales/per-mode/integrity statements below are historical and superseded.
+- Q02 selected-set share, Q03 ProductId tie-break and Q04 dynamic median rules are DECIDED in the reference workbook. Old local sheet notes are preserved but do not govern current C2/C3 controls.
+- Fresh local SQL connection failed. SSAS responds but no cube rows are exposed in its two visible catalogs; no DataCo SSAS project is present in working/reference trees. These are blockers, not confirmed cube defects.
+- C1 independently verified **24251 trimmed cells across 22293 distinct rows**; both dates parsed on 180519 rows with zero value changes; identifiers, quantity and four exact money totals retained.
+- C3 preserves both pre-existing worksheet XML and unrelated workbook parts byte-for-byte, adds only SSAS Validation, retains exact money strings, and leaves all SSAS results/differences blank. The workbook is now intentionally three sheets.
+- The 15 comparator/preservation tests passed. Counts are exact; missing observations cannot pass; observed undefined ratios differ from missing data; changed monetary representation requires approved tolerance.
+
+## Historical task decomposition snapshot (superseded for current scope)
+
+The table and notes below record the earlier work. They are retained for history, not active C1-C3 acceptance or a current request to resume mining/dashboard/report compilation.
 
 | Task | Status | Evidence path | Validation result | Dependency | Next action |
 | --- | --- | --- | --- | --- | --- |
@@ -31,3 +57,7 @@ Report writing is deferred by Chau. Task 1 and Task 2 are existing work. No SQL/
 - No Git add, commit, push, pull or configuration change was performed. Report writing is still deferred.
 
 Reproduction and dependency instructions: `docs/Chau_Validation_Run_Guide.md`. Current-session changes: `docs/Chau_Change_Log.md`.
+
+## Results compilation requested by Chau
+
+`docs/DataCo_Report_Results_Pack.md` collects detailed results, report-section mapping, exact controls, preparation tables, Q06-Q10 CSV tables and evidence locations. It was generated by `scripts/chau_compile_results.py`. Source hash, raw/clean Decimal money totals, quantity and monthly/cancellation rollups were checked during compilation. The pack is reference material for Chau to write, not report prose. Tasks 3/13 remain deferred and blocked technical tasks are unchanged. No Git staging, commit or push was performed for this new compilation.

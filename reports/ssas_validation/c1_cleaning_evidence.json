@@ -1,0 +1,72 @@
+{
+  "text_trim_cells": 24251,
+  "text_trim_unique_rows": 22293,
+  "by_column": {
+    "Category Name": 1475,
+    "Customer Street": 1829,
+    "Department Name": 362,
+    "Order Region": 17925,
+    "Product Image": 886,
+    "Product Name": 1774
+  },
+  "rows_raw": 180519,
+  "rows_clean": 180519,
+  "identifiers": {
+    "Order Item Id": {
+      "raw_distinct": 180519,
+      "clean_distinct": 180519
+    },
+    "Order Id": {
+      "raw_distinct": 65752,
+      "clean_distinct": 65752
+    },
+    "Customer Id": {
+      "raw_distinct": 20652,
+      "clean_distinct": 20652
+    },
+    "Product Card Id": {
+      "raw_distinct": 118,
+      "clean_distinct": 118
+    }
+  },
+  "money": {
+    "Sales": {
+      "raw": "36784735.013379846",
+      "clean": "36784735.013379846",
+      "difference": "0.000000000"
+    },
+    "Order Item Discount": {
+      "raw": "3730378.402592569",
+      "clean": "3730378.402592569",
+      "difference": "0.000000000"
+    },
+    "Order Item Total": {
+      "raw": "33054402.380216615",
+      "clean": "33054402.380216615",
+      "difference": "0.000000000"
+    },
+    "Order Profit Per Order": {
+      "raw": "3966902.974050357",
+      "clean": "3966902.974050357",
+      "difference": "0.000000000"
+    }
+  },
+  "dates": {
+    "order date (DateOrders)": {
+      "parse_failures": 0,
+      "raw_clean_mismatch": 0,
+      "rows_parsed": 180519
+    },
+    "shipping date (DateOrders)": {
+      "parse_failures": 0,
+      "raw_clean_mismatch": 0,
+      "rows_parsed": 180519
+    }
+  },
+  "quantity": {
+    "raw": 384079,
+    "clean": 384079,
+    "difference": 0
+  },
+  "no_personal_source_examples_exported": true
+}

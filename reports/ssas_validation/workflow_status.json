@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-12-07T17:09:32.803812+00:00",
+  "assignment": "C1-C3 (latest local SSAS assignment)",
+  "working_head": "85585c59ffd6c88aa30d6099583d1572770a9a33",
+  "approved_reference_revision": "a9a1c95cc2189e6eb3df68014296bdce8e37ce85",
+  "C1": {
+    "english_text_ready": true,
+    "publication": "BLOCKED",
+    "nguyen_review": "PENDING",
+    "google_docs_target": "Existing project document, existing report-allocation tab",
+    "blockers": [
+      "No callable Google Docs connector found.",
+      "Browser access host unavailable.",
+      "Native computer pipe unavailable."
+    ],
+    "fallback": "Complete English sections 1.3-1.5 provided in response; not published."
+  },
+  "C2": {
+    "source_checks": "DONE",
+    "actual_project_review": "BLOCKED",
+    "cube_runtime": "BLOCKED",
+    "source_hierarchy_checks": 11
+  },
+  "C3": {
+    "reference_tests": 90,
+    "groups": 7,
+    "ssas_executed": 0,
+    "ssas_passed": 0,
+    "runtime": "BLOCKED"
+  },
+  "runtime_probe": {
+    "observed_utc": "2026-12-07T16:53:14.0182941Z",
+    "local_sql_connect_succeeded": false,
+    "ssas_catalog_count": 2,
+    "exposed_cube_count": 0
+  },
+  "unit_and_artifact_tests": {
+    "run": 15,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "git_mutations_performed": false,
+  "nguyen_implementation_changed": false,
+  "repository_report_docx_pdf_created": false
+}

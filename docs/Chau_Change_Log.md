@@ -1,5 +1,15 @@
 # Chau Technical Work Changelog
 
+## Latest assignment: C1-C3 SSAS validation and data report
+
+- Read the entire new local decomposition and inspected both working HEAD 85585c5 and approved newer revision a9a1c95 without changing checkout or pulling.
+- Reverified 71 retained first-run acceptance checks, including all 180519 typed fingerprints for 32 selected fields. Confirmed Git LF normalization explains the capture/fingerprint file hashes: CRLF reconstruction alone matches recorded hashes exactly. Accepted completed SSIS prerequisites under the existing team policy; no ETL/repair rerun.
+- Applied the approved Q02/Q03/Q04 decisions to the current readiness review. Preserved the older local specification and staging sheets without silently merging Nguyen's newer workbook values.
+- Added 90 independent C3 references across all seven groups, concrete separate Order/Shipping Date slices, ProductId 403, four duplicate-country hierarchy branches, all shipping modes and zero-denominator controls. Added SSAS Validation to the existing workbook; all cube results remain blank/Blocked.
+- Updated the existing DataCo_SSAS_Review.md and added SSAS_Validation_Notes.md, reproducible source/reference/workbook/capture/comparison scripts and 15 passing boundary/preservation tests. No cube was built or modified.
+- Rechecked C1 affected counts: 24251 trimmed cells in 22293 distinct rows; date values, IDs, quantity and exact money preserved. Complete English sections 1.3-1.5 are provided in the response for pasting because the Google Docs browser/native hosts are unavailable. Publication and Nguyen review remain pending.
+- No repository report DOCX/PDF, final dashboards, mining work or final Chapter 5 analysis was created for this stage. New decomposition is ignored locally. No prohibited Git command or configuration change was executed.
+
 ## 2026-12-07
 
 ### Completed
@@ -58,3 +68,10 @@ reports/validation/Q08_countries_csv.csv
 reports/validation/Q09_monthly_csv.csv
 reports/validation/Q10_cancellations_csv.csv
 ```
+
+### Later request: detailed results for Chau's own writing
+
+- Added `docs/DataCo_Report_Results_Pack.md` and reproducible compiler `scripts/chau_compile_results.py`.
+- Collected dataset/preparation facts, all recorded quality and standardization tables, raw/clean exact money controls, warehouse counts, recorded SQL controls, detailed Q06-Q10 CSV results and evidence paths by report section.
+- Rechecked source SHA-256, all four raw/clean monetary sums using Decimal, quantity, multi-item order/profit counts and monthly/cancellation rollups. No report chapter was drafted and no blocked task was marked complete.
+- These new changes have not been staged, committed or pushed. Nguyen's implementation, datasets and existing workbooks remain unchanged.

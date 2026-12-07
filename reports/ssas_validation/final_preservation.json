@@ -1,0 +1,16 @@
+{
+  "protected_existing_changes_only": [
+    ".gitignore",
+    "docs/Chau_Change_Log.md",
+    "docs/Chau_Task_Status.md",
+    "docs/DataCo_Report_Results_Pack.md",
+    "docs/DataCo_SSAS_Review.md",
+    "reports/DataCo_Analysis_Validation.xlsx"
+  ],
+  "nguyen_sources_and_datasets_unchanged": true,
+  "new_decomposition_unchanged": true,
+  "git_head_unchanged": true,
+  "index_empty": true,
+  "new_repository_docx_pdf": [],
+  "workbook_new_sheet": "SSAS Validation"
+}

@@ -1,0 +1,4 @@
+# Versions observed in BI/.venv. No installation was required.
+pandas==3.1.2
+openpyxl==3.1.5
+ipython>=8,<10

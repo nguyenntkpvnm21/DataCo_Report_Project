@@ -1,0 +1,60 @@
+# Chau Technical Work Changelog
+
+## 2026-12-07
+
+### Completed
+
+- Read the complete local decomposition and reconciled it with actual repository implementation, planning PDF updates and source provenance.
+- Completed Task 4's Q01-Q10 warehouse traceability, physical schema/SSIS review and evidence-qualified findings. No redesign or Nguyen-owned implementation changes made.
+- Recomputed all existing CSV financial/order baselines using Decimal. Independently checked shipping modes, day numerators, weighted totals, dimension source counts and selected-attribute consistency.
+- Compared 34 same-scope recorded SQL observations with CSV controls. Kept seven missing filtered SQL comparisons, per-mode output and runtime integrity checks pending. No unexplained discrepancy marked PASS.
+- Updated only Staging Validation in the two-sheet workbook. Task 1 XML and unrelated XLSX parts preserved byte-for-byte. Missing SQL cells remain blank and the rounded percentage comparison is identified explicitly.
+- Made the existing baseline notebook safe to rerun after SQL evidence is added. Executed all six code cells twice successfully, capturing real outputs without altering the workbook's SQL observations.
+- Prepared read-only SQL queries, environment inventory, repeatable scripts and runtime dependencies. Opened saved workbook read-only in native Excel, checked exact displayed monetary strings and inspected temporary native PDF previews.
+- Prepared Task 6 measure/test contracts, Task 7 logical MDX contracts, Task 8 native Pivot guide, Task 9 dashboard mapping and Task 10 shared mining review contract. These preparations do not complete blocked execution tasks.
+
+### Blockers and decisions
+
+- Local Database Engine connection fails; no local DataCoDW output. SQL client exists, but this does not provide a running database.
+- Local SSAS exists, but cube discovery returns no cube rows and no DataCo SSAS source/deployment is supplied.
+- No shared mining feature pipeline, split manifest or Logistic Regression outputs. Random Forest and comparison must await shared cohort agreement; scikit-learn/matplotlib were not installed unnecessarily.
+- Q02 share denominator, Q04 high/low threshold and ranking details remain explicit open decisions.
+- Two robustness proposals are recorded for Nguyen: mapping/code eligibility guard difference and lack of automated order-conflict preflight. No current-data aggregate discrepancy was found.
+- Report sections and compilation remain deferred. No external message, upload, publication or Git mutation was performed.
+
+### Reviewable paths for a future explicitly approved staging action
+
+The list was prepared before staging authorization. Chau subsequently authorized committing and pushing reviewed new deliverables. Exclude `taskdecomposition.md`, datasets, environment folders, machine-local environment diagnostics, temporary previews/backups and credentials. Existing Task 1/2 files were already untracked when work began. The ignore file now explicitly excludes the correctly spelled local decomposition filename and `reports/validation/environment.json`.
+
+```text
+docs/Chau_Task_Status.md
+docs/Chau_Change_Log.md
+docs/Chau_SQL_Reconciliation.md
+docs/Chau_Validation_Run_Guide.md
+docs/DataCo_DW_Review.md
+docs/DataCo_SSAS_Review.md
+docs/DataCo_Excel_Pivot_Guide.md
+docs/DataCo_Dashboard_Mapping.md
+docs/DataCo_Mining_Review.md
+analysis/mdx/README.md
+scripts/chau_validate.py
+scripts/chau_update_workbook.py
+scripts/chau_workbook.mjs
+scripts/chau_run_notebook.py
+scripts/chau_verify.py
+scripts/chau_environment_check.ps1
+scripts/requirements-chau-validation.txt
+sql/10_Chau_Validation_ReadOnly.sql
+notebooks/DataCo_Analysis_Validation.ipynb
+reports/DataCo_Analysis_Validation.xlsx
+reports/validation/baseline.json
+reports/validation/csv_checks.csv
+reports/validation/csv_sql_reconciliation.csv
+reports/validation/final_checks.json
+reports/validation/workbook_verification.json
+reports/validation/shipping_baseline.csv
+reports/validation/Q08_regions_csv.csv
+reports/validation/Q08_countries_csv.csv
+reports/validation/Q09_monthly_csv.csv
+reports/validation/Q10_cancellations_csv.csv
+```

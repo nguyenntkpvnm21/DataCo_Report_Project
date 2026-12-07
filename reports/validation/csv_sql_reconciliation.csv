@@ -1,0 +1,42 @@
+scope,metric,csv,sql,difference,status,evidence,note
+Staging full dataset,Rows,180519,180519,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png,
+Staging full dataset,Distinct order item IDs,180519,180519,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png,
+Staging full dataset,Distinct order IDs,65752,65752,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png,
+Staging full dataset,Quantity,384079,384079,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging full dataset,Sales before discount,36784735.013379846,36784735.013379846,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging full dataset,Discount amount,3730378.402592569,3730378.402592569,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging full dataset,Sales after discount,33054402.380216615,33054402.380216615,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging full dataset,Recorded profit,3966902.974050357,3966902.974050357,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Quantity,384079,384079,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Sales before discount,36784735.013379846,36784735.013379846,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Discount amount,3730378.402592569,3730378.402592569,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Sales after discount,33054402.380216615,33054402.380216615,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Recorded profit,3966902.974050357,3966902.974050357,0.000000000,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderItem full dataset,Rows,180519,180519,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,Also visible in fact validation screenshot.
+FactOrderItem full dataset,Distinct order item IDs,180519,180519,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,Also visible in fact validation screenshot.
+FactOrderItem full dataset,Distinct order IDs,65752,65752,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,Also visible in fact validation screenshot.
+FactOrderDelivery all orders,Rows,65752,65752,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Shipping-canceled orders,2855,2855,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Eligible orders,62897,62897,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Late orders,36048,36048,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging order grain,Actual shipping days,230191,230191,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Actual shipping days,230191,230191,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging order grain,Scheduled shipping days,192931,192931,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Scheduled shipping days,192931,192931,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging order grain,Eligible actual shipping days,220235,220235,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+FactOrderDelivery all orders,Eligible actual shipping days,220235,220235,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png,
+Staging main sales,Rows,172765,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Distinct order item IDs,172765,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Distinct order IDs,62897,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Sales before discount,35214429.653478296,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Discount amount,3569808.322443083,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Sales after discount,31644665.075944044,,,PENDING,,No recorded SQL output for this filtered scope.
+Staging main sales,Recorded profit,3806420.633869131,,,PENDING,,No recorded SQL output for this filtered scope.
+Dimensions,DimDate,1133,1133,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimCustomer,20652,20652,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimProduct,118,118,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimDestination,3772,3772,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimShippingMode,4,4,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimTransactionType,4,4,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimOrderStatus,9,9,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,
+Dimensions,DimDeliveryStatus,4,4,0,PASS (recorded),docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png,

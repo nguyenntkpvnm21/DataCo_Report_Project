@@ -1,0 +1,71 @@
+check,passed,detail
+Agreed Git blob identity,True,Working CSV compared with the blob in commit d0c66bc.
+Unique item IDs,True,180519 input rows
+Required source cells present,True,No imputation permitted.
+Order attribute consistency,True,"{'Customer Id': 0, 'order date (DateOrders)': 0, 'shipping date (DateOrders)': 0, 'Shipping Mode': 0, 'Type': 0, 'Order Status': 0, 'Delivery Status': 0, 'Days for shipping (real)': 0, 'Days for shipment (scheduled)': 0, 'Late_delivery_risk': 0, 'Market': 0, 'Order Region': 0, 'Order Country': 0, 'Order State': 0, 'Order City': 0}"
+Customer Id attribute consistency,True,"{'Customer Segment': 0, 'Customer City': 0, 'Customer State': 0, 'Customer Country': 0}"
+Product Card Id attribute consistency,True,"{'Product Name': 0, 'Category Id': 0, 'Category Name': 0, 'Department Id': 0, 'Department Name': 0}"
+"Sales decimal(19,9) compatibility",True,No precision loss allowed.
+"Order Item Discount decimal(19,9) compatibility",True,No precision loss allowed.
+"Order Item Total decimal(19,9) compatibility",True,No precision loss allowed.
+"Order Profit Per Order decimal(19,9) compatibility",True,No precision loss allowed.
+Order Item Quantity integer domain,True,Observed integer values.
+Days for shipping (real) integer domain,True,Observed integer values.
+Days for shipment (scheduled) integer domain,True,Observed integer values.
+Late flag agrees with delivery status,True,Includes checking that canceled shipments have a zero late flag.
+Risk domain,True,Binary source flag.
+Shipping subgroup counts and numerators reconcile,True,"Totals recomputed from counts and eligible day numerators, not averages of ratios."
+Eligible orders match main-sales distinct orders,True,62897
+Existing CSV baseline D5,True,Independent recomputation: 180519
+Existing CSV baseline D6,True,Independent recomputation: 180519
+Existing CSV baseline D7,True,Independent recomputation: 65752
+Existing CSV baseline D8,True,Independent recomputation: 36784735.013379846
+Existing CSV baseline D9,True,Independent recomputation: 3730378.402592569
+Existing CSV baseline D10,True,Independent recomputation: 33054402.380216615
+Existing CSV baseline D11,True,Independent recomputation: 3966902.974050357
+Existing CSV baseline D12,True,Independent recomputation: 172765
+Existing CSV baseline D13,True,Independent recomputation: 172765
+Existing CSV baseline D14,True,Independent recomputation: 62897
+Existing CSV baseline D15,True,Independent recomputation: 35214429.653478296
+Existing CSV baseline D16,True,Independent recomputation: 3569808.322443083
+Existing CSV baseline D17,True,Independent recomputation: 31644665.075944044
+Existing CSV baseline D18,True,Independent recomputation: 3806420.633869131
+Existing CSV baseline D19,True,Independent recomputation: 65752
+Existing CSV baseline D20,True,Independent recomputation: 2855
+Existing CSV baseline D21,True,Independent recomputation: 62897
+Existing CSV baseline D22,True,Independent recomputation: 36048
+Existing CSV baseline D23,True,Independent recomputation: 0.5731274941571140117970650428
+Existing CSV baseline D24,True,Independent recomputation: 3.501518355406458177655532060
+Existing shipping baseline First Class column 2,True,10079
+Existing shipping baseline First Class column 3,True,477
+Existing shipping baseline First Class column 4,True,9602
+Existing shipping baseline First Class column 5,True,9602
+Existing shipping baseline First Class column 6,True,1
+Existing shipping baseline First Class column 7,True,2
+Existing shipping baseline Same Day column 2,True,3571
+Existing shipping baseline Same Day column 3,True,164
+Existing shipping baseline Same Day column 4,True,3407
+Existing shipping baseline Same Day column 5,True,1648
+Existing shipping baseline Same Day column 6,True,0.4837100088054006457293806868
+Existing shipping baseline Same Day column 7,True,0.4837100088054006457293806868
+Existing shipping baseline Second Class column 2,True,12778
+Existing shipping baseline Second Class column 3,True,522
+Existing shipping baseline Second Class column 4,True,12256
+Existing shipping baseline Second Class column 5,True,9803
+Existing shipping baseline Second Class column 6,True,0.7998531331592689295039164491
+Existing shipping baseline Second Class column 7,True,4.002937336814621409921671018
+Existing shipping baseline Standard Class column 2,True,39324
+Existing shipping baseline Standard Class column 3,True,1692
+Existing shipping baseline Standard Class column 4,True,37632
+Existing shipping baseline Standard Class column 5,True,14995
+Existing shipping baseline Standard Class column 6,True,0.3984640731292517006802721088
+Existing shipping baseline Standard Class column 7,True,3.994552508503401360544217687
+Existing shipping baseline Total column 2,True,65752
+Existing shipping baseline Total column 3,True,2855
+Existing shipping baseline Total column 4,True,62897
+Existing shipping baseline Total column 5,True,36048
+Existing shipping baseline Total column 6,True,0.5731274941571140117970650428
+Existing shipping baseline Total column 7,True,3.501518355406458177655532060
+Recorded percentage display,True,"57.31% is rounded to two percentage decimals, not an exact source ratio."
+Recorded SQL comparisons agree,True,Only same-scope recorded aggregates are compared. Missing output remains PENDING.
+Staging text fits NVARCHAR(100),True,"{'Customer Segment': 11, 'Customer City': 20, 'Customer State': 5, 'Customer Country': 11, 'Product Name': 45, 'Category Name': 20, 'Department Name': 17, 'Market': 12, 'Order Region': 15, 'Order Country': 31, 'Order State': 36, 'Order City': 35, 'Shipping Mode': 14, 'Type': 8, 'Order Status': 15, 'Delivery Status': 17}"

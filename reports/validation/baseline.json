@@ -1,0 +1,1573 @@
+{
+  "generated_utc": "2026-12-07T08:08:35.637114+00:00",
+  "git_head": "78bc3e61ac13714272cb6c858400ad2f178e99cc",
+  "csv_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "csv_git_blob": "e4810fec59e99bb42976c857c683bf5243154939",
+  "agreed_blob": "e4810fec59e99bb42976c857c683bf5243154939",
+  "financial_full": [
+    180519,
+    180519,
+    65752,
+    "36784735.013379846",
+    "3730378.402592569",
+    "33054402.380216615",
+    "3966902.974050357"
+  ],
+  "financial_main_sales": [
+    172765,
+    172765,
+    62897,
+    "35214429.653478296",
+    "3569808.322443083",
+    "31644665.075944044",
+    "3806420.633869131"
+  ],
+  "quantity_full": 384079,
+  "quantity_main_sales": 367591,
+  "shipping": {
+    "First Class": [
+      10079,
+      477,
+      9602,
+      9602,
+      "1",
+      "2",
+      19204,
+      20158,
+      10079
+    ],
+    "Same Day": [
+      3571,
+      164,
+      3407,
+      1648,
+      "0.4837100088054006457293806868",
+      "0.4837100088054006457293806868",
+      1648,
+      1727,
+      0
+    ],
+    "Second Class": [
+      12778,
+      522,
+      12256,
+      9803,
+      "0.7998531331592689295039164491",
+      "4.002937336814621409921671018",
+      49060,
+      51132,
+      25556
+    ],
+    "Standard Class": [
+      39324,
+      1692,
+      37632,
+      14995,
+      "0.3984640731292517006802721088",
+      "3.994552508503401360544217687",
+      150323,
+      157174,
+      157296
+    ],
+    "Total": [
+      65752,
+      2855,
+      62897,
+      36048,
+      "0.5731274941571140117970650428",
+      "3.501518355406458177655532060",
+      220235,
+      230191,
+      192931
+    ]
+  },
+  "dimensions": {
+    "DimDate": 1133,
+    "DimCustomer": 20652,
+    "DimProduct": 118,
+    "DimDestination": 3772,
+    "DimShippingMode": 4,
+    "DimTransactionType": 4,
+    "DimOrderStatus": 9,
+    "DimDeliveryStatus": 4
+  },
+  "text_utf16_max_lengths": {
+    "Order Item Id": 6,
+    "Order Id": 5,
+    "Product Card Id": 4,
+    "Product Name": 45,
+    "Category Id": 2,
+    "Category Name": 20,
+    "Department Id": 2,
+    "Department Name": 17,
+    "Customer Segment": 11,
+    "Customer City": 20,
+    "Customer State": 5,
+    "Customer Country": 11,
+    "Customer Id": 5,
+    "order date (DateOrders)": 19,
+    "shipping date (DateOrders)": 19,
+    "Shipping Mode": 14,
+    "Type": 8,
+    "Order Status": 15,
+    "Delivery Status": 17,
+    "Late_delivery_risk": 1,
+    "Market": 12,
+    "Order Region": 15,
+    "Order Country": 31,
+    "Order State": 36,
+    "Order City": 35
+  },
+  "checks": [
+    {
+      "check": "Agreed Git blob identity",
+      "passed": true,
+      "detail": "Working CSV compared with the blob in commit d0c66bc."
+    },
+    {
+      "check": "Unique item IDs",
+      "passed": true,
+      "detail": "180519 input rows"
+    },
+    {
+      "check": "Required source cells present",
+      "passed": true,
+      "detail": "No imputation permitted."
+    },
+    {
+      "check": "Order attribute consistency",
+      "passed": true,
+      "detail": {
+        "Customer Id": 0,
+        "order date (DateOrders)": 0,
+        "shipping date (DateOrders)": 0,
+        "Shipping Mode": 0,
+        "Type": 0,
+        "Order Status": 0,
+        "Delivery Status": 0,
+        "Days for shipping (real)": 0,
+        "Days for shipment (scheduled)": 0,
+        "Late_delivery_risk": 0,
+        "Market": 0,
+        "Order Region": 0,
+        "Order Country": 0,
+        "Order State": 0,
+        "Order City": 0
+      }
+    },
+    {
+      "check": "Customer Id attribute consistency",
+      "passed": true,
+      "detail": {
+        "Customer Segment": 0,
+        "Customer City": 0,
+        "Customer State": 0,
+        "Customer Country": 0
+      }
+    },
+    {
+      "check": "Product Card Id attribute consistency",
+      "passed": true,
+      "detail": {
+        "Product Name": 0,
+        "Category Id": 0,
+        "Category Name": 0,
+        "Department Id": 0,
+        "Department Name": 0
+      }
+    },
+    {
+      "check": "Sales decimal(19,9) compatibility",
+      "passed": true,
+      "detail": "No precision loss allowed."
+    },
+    {
+      "check": "Order Item Discount decimal(19,9) compatibility",
+      "passed": true,
+      "detail": "No precision loss allowed."
+    },
+    {
+      "check": "Order Item Total decimal(19,9) compatibility",
+      "passed": true,
+      "detail": "No precision loss allowed."
+    },
+    {
+      "check": "Order Profit Per Order decimal(19,9) compatibility",
+      "passed": true,
+      "detail": "No precision loss allowed."
+    },
+    {
+      "check": "Order Item Quantity integer domain",
+      "passed": true,
+      "detail": "Observed integer values."
+    },
+    {
+      "check": "Days for shipping (real) integer domain",
+      "passed": true,
+      "detail": "Observed integer values."
+    },
+    {
+      "check": "Days for shipment (scheduled) integer domain",
+      "passed": true,
+      "detail": "Observed integer values."
+    },
+    {
+      "check": "Late flag agrees with delivery status",
+      "passed": true,
+      "detail": "Includes checking that canceled shipments have a zero late flag."
+    },
+    {
+      "check": "Risk domain",
+      "passed": true,
+      "detail": "Binary source flag."
+    },
+    {
+      "check": "Shipping subgroup counts and numerators reconcile",
+      "passed": true,
+      "detail": "Totals recomputed from counts and eligible day numerators, not averages of ratios."
+    },
+    {
+      "check": "Eligible orders match main-sales distinct orders",
+      "passed": true,
+      "detail": "62897"
+    },
+    {
+      "check": "Existing CSV baseline D5",
+      "passed": true,
+      "detail": "Independent recomputation: 180519"
+    },
+    {
+      "check": "Existing CSV baseline D6",
+      "passed": true,
+      "detail": "Independent recomputation: 180519"
+    },
+    {
+      "check": "Existing CSV baseline D7",
+      "passed": true,
+      "detail": "Independent recomputation: 65752"
+    },
+    {
+      "check": "Existing CSV baseline D8",
+      "passed": true,
+      "detail": "Independent recomputation: 36784735.013379846"
+    },
+    {
+      "check": "Existing CSV baseline D9",
+      "passed": true,
+      "detail": "Independent recomputation: 3730378.402592569"
+    },
+    {
+      "check": "Existing CSV baseline D10",
+      "passed": true,
+      "detail": "Independent recomputation: 33054402.380216615"
+    },
+    {
+      "check": "Existing CSV baseline D11",
+      "passed": true,
+      "detail": "Independent recomputation: 3966902.974050357"
+    },
+    {
+      "check": "Existing CSV baseline D12",
+      "passed": true,
+      "detail": "Independent recomputation: 172765"
+    },
+    {
+      "check": "Existing CSV baseline D13",
+      "passed": true,
+      "detail": "Independent recomputation: 172765"
+    },
+    {
+      "check": "Existing CSV baseline D14",
+      "passed": true,
+      "detail": "Independent recomputation: 62897"
+    },
+    {
+      "check": "Existing CSV baseline D15",
+      "passed": true,
+      "detail": "Independent recomputation: 35214429.653478296"
+    },
+    {
+      "check": "Existing CSV baseline D16",
+      "passed": true,
+      "detail": "Independent recomputation: 3569808.322443083"
+    },
+    {
+      "check": "Existing CSV baseline D17",
+      "passed": true,
+      "detail": "Independent recomputation: 31644665.075944044"
+    },
+    {
+      "check": "Existing CSV baseline D18",
+      "passed": true,
+      "detail": "Independent recomputation: 3806420.633869131"
+    },
+    {
+      "check": "Existing CSV baseline D19",
+      "passed": true,
+      "detail": "Independent recomputation: 65752"
+    },
+    {
+      "check": "Existing CSV baseline D20",
+      "passed": true,
+      "detail": "Independent recomputation: 2855"
+    },
+    {
+      "check": "Existing CSV baseline D21",
+      "passed": true,
+      "detail": "Independent recomputation: 62897"
+    },
+    {
+      "check": "Existing CSV baseline D22",
+      "passed": true,
+      "detail": "Independent recomputation: 36048"
+    },
+    {
+      "check": "Existing CSV baseline D23",
+      "passed": true,
+      "detail": "Independent recomputation: 0.5731274941571140117970650428"
+    },
+    {
+      "check": "Existing CSV baseline D24",
+      "passed": true,
+      "detail": "Independent recomputation: 3.501518355406458177655532060"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 2",
+      "passed": true,
+      "detail": "10079"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 3",
+      "passed": true,
+      "detail": "477"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 4",
+      "passed": true,
+      "detail": "9602"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 5",
+      "passed": true,
+      "detail": "9602"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 6",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "check": "Existing shipping baseline First Class column 7",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 2",
+      "passed": true,
+      "detail": "3571"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 3",
+      "passed": true,
+      "detail": "164"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 4",
+      "passed": true,
+      "detail": "3407"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 5",
+      "passed": true,
+      "detail": "1648"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 6",
+      "passed": true,
+      "detail": "0.4837100088054006457293806868"
+    },
+    {
+      "check": "Existing shipping baseline Same Day column 7",
+      "passed": true,
+      "detail": "0.4837100088054006457293806868"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 2",
+      "passed": true,
+      "detail": "12778"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 3",
+      "passed": true,
+      "detail": "522"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 4",
+      "passed": true,
+      "detail": "12256"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 5",
+      "passed": true,
+      "detail": "9803"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 6",
+      "passed": true,
+      "detail": "0.7998531331592689295039164491"
+    },
+    {
+      "check": "Existing shipping baseline Second Class column 7",
+      "passed": true,
+      "detail": "4.002937336814621409921671018"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 2",
+      "passed": true,
+      "detail": "39324"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 3",
+      "passed": true,
+      "detail": "1692"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 4",
+      "passed": true,
+      "detail": "37632"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 5",
+      "passed": true,
+      "detail": "14995"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 6",
+      "passed": true,
+      "detail": "0.3984640731292517006802721088"
+    },
+    {
+      "check": "Existing shipping baseline Standard Class column 7",
+      "passed": true,
+      "detail": "3.994552508503401360544217687"
+    },
+    {
+      "check": "Existing shipping baseline Total column 2",
+      "passed": true,
+      "detail": "65752"
+    },
+    {
+      "check": "Existing shipping baseline Total column 3",
+      "passed": true,
+      "detail": "2855"
+    },
+    {
+      "check": "Existing shipping baseline Total column 4",
+      "passed": true,
+      "detail": "62897"
+    },
+    {
+      "check": "Existing shipping baseline Total column 5",
+      "passed": true,
+      "detail": "36048"
+    },
+    {
+      "check": "Existing shipping baseline Total column 6",
+      "passed": true,
+      "detail": "0.5731274941571140117970650428"
+    },
+    {
+      "check": "Existing shipping baseline Total column 7",
+      "passed": true,
+      "detail": "3.501518355406458177655532060"
+    },
+    {
+      "check": "Recorded percentage display",
+      "passed": true,
+      "detail": "57.31% is rounded to two percentage decimals, not an exact source ratio."
+    },
+    {
+      "check": "Recorded SQL comparisons agree",
+      "passed": true,
+      "detail": "Only same-scope recorded aggregates are compared. Missing output remains PENDING."
+    },
+    {
+      "check": "Staging text fits NVARCHAR(100)",
+      "passed": true,
+      "detail": {
+        "Customer Segment": 11,
+        "Customer City": 20,
+        "Customer State": 5,
+        "Customer Country": 11,
+        "Product Name": 45,
+        "Category Name": 20,
+        "Department Name": 17,
+        "Market": 12,
+        "Order Region": 15,
+        "Order Country": 31,
+        "Order State": 36,
+        "Order City": 35,
+        "Shipping Mode": 14,
+        "Type": 8,
+        "Order Status": 15,
+        "Delivery Status": 17
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "Staging full dataset",
+      "metric": "Rows",
+      "csv": 180519,
+      "sql": "180519",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Distinct order item IDs",
+      "csv": 180519,
+      "sql": "180519",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Distinct order IDs",
+      "csv": 65752,
+      "sql": "65752",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Staging_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Quantity",
+      "csv": 384079,
+      "sql": "384079",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Sales before discount",
+      "csv": "36784735.013379846",
+      "sql": "36784735.013379846",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Discount amount",
+      "csv": "3730378.402592569",
+      "sql": "3730378.402592569",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Sales after discount",
+      "csv": "33054402.380216615",
+      "sql": "33054402.380216615",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging full dataset",
+      "metric": "Recorded profit",
+      "csv": "3966902.974050357",
+      "sql": "3966902.974050357",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Quantity",
+      "csv": 384079,
+      "sql": "384079",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Sales before discount",
+      "csv": "36784735.013379846",
+      "sql": "36784735.013379846",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Discount amount",
+      "csv": "3730378.402592569",
+      "sql": "3730378.402592569",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Sales after discount",
+      "csv": "33054402.380216615",
+      "sql": "33054402.380216615",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Recorded profit",
+      "csv": "3966902.974050357",
+      "sql": "3966902.974050357",
+      "difference": "0.000000000",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Rows",
+      "csv": 180519,
+      "sql": "180519",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": "Also visible in fact validation screenshot."
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Distinct order item IDs",
+      "csv": 180519,
+      "sql": "180519",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": "Also visible in fact validation screenshot."
+    },
+    {
+      "scope": "FactOrderItem full dataset",
+      "metric": "Distinct order IDs",
+      "csv": 65752,
+      "sql": "65752",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": "Also visible in fact validation screenshot."
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Rows",
+      "csv": 65752,
+      "sql": "65752",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Shipping-canceled orders",
+      "csv": 2855,
+      "sql": "2855",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Eligible orders",
+      "csv": 62897,
+      "sql": "62897",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Late orders",
+      "csv": 36048,
+      "sql": "36048",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging order grain",
+      "metric": "Actual shipping days",
+      "csv": 230191,
+      "sql": "230191",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Actual shipping days",
+      "csv": 230191,
+      "sql": "230191",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging order grain",
+      "metric": "Scheduled shipping days",
+      "csv": 192931,
+      "sql": "192931",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Scheduled shipping days",
+      "csv": 192931,
+      "sql": "192931",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging order grain",
+      "metric": "Eligible actual shipping days",
+      "csv": 220235,
+      "sql": "220235",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "FactOrderDelivery all orders",
+      "metric": "Eligible actual shipping days",
+      "csv": 220235,
+      "sql": "220235",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Facts_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Rows",
+      "csv": 172765,
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Distinct order item IDs",
+      "csv": 172765,
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Distinct order IDs",
+      "csv": 62897,
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Sales before discount",
+      "csv": "35214429.653478296",
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Discount amount",
+      "csv": "3569808.322443083",
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Sales after discount",
+      "csv": "31644665.075944044",
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Staging main sales",
+      "metric": "Recorded profit",
+      "csv": "3806420.633869131",
+      "sql": null,
+      "difference": null,
+      "status": "PENDING",
+      "evidence": "",
+      "note": "No recorded SQL output for this filtered scope."
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimDate",
+      "csv": 1133,
+      "sql": "1133",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimCustomer",
+      "csv": 20652,
+      "sql": "20652",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimProduct",
+      "csv": 118,
+      "sql": "118",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimDestination",
+      "csv": 3772,
+      "sql": "3772",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimShippingMode",
+      "csv": 4,
+      "sql": "4",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimTransactionType",
+      "csv": 4,
+      "sql": "4",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimOrderStatus",
+      "csv": 9,
+      "sql": "9",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    },
+    {
+      "scope": "Dimensions",
+      "metric": "DimDeliveryStatus",
+      "csv": 4,
+      "sql": "4",
+      "difference": "0",
+      "status": "PASS (recorded)",
+      "evidence": "docs/SSIS_Validation_Results.md; docs/images/SSIS_Dimensions_Validation.png",
+      "note": ""
+    }
+  ],
+  "package_inventory": [
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_Dimensions.dtsx",
+      "sha256": "55780cc5e25e65c1f8963b43c30389fc469faf026f1be7cf2258490cb87d9ce5",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_Dimensions"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimCustomer"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecuteSQLTask",
+          "ObjectName": "Load DimDate"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimDeliveryStatus"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimDestination"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimOrderStatus"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimProduct"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimShippingMode"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DimTransactionType"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load DimCustomer\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimCustomer\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimCustomer\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimDestination\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimProduct\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load DimCustomer.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimCustomer\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimCustomer\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimCustomer.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimCustomer\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimCustomer\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimDeliveryStatus\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimDeliveryStatus\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimDeliveryStatus.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimDeliveryStatus\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimDeliveryStatus\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimDestination.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimDestination\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimDestination\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimDestination.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimDestination\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimDestination\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimOrderStatus\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimOrderStatus\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimOrderStatus.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimOrderStatus\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimOrderStatus\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimProduct.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimProduct\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimProduct\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimProduct.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimProduct\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimProduct\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimShippingMode\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimShippingMode\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimShippingMode.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimShippingMode\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimShippingMode\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load DimTransactionType\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load DimTransactionType\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load DimTransactionType.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load DimTransactionType\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load DimTransactionType\\OLE DB Source.Outputs[OLE DB Source Output]"
+        }
+      ],
+      "monetary_output_columns": []
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_Facts.dtsx",
+      "sha256": "48287f281b5318ed87dacd30490cbc02412fccb607d8293070db2db630f35b38",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_Facts"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load FactOrderDelivery"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load FactOrderItem"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load FactOrderDelivery\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\Lookup",
+          "componentClassID": "Microsoft.Lookup",
+          "contactInfo": "Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6",
+          "description": "Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory.",
+          "name": "Lookup",
+          "usesDispositions": "true",
+          "version": "6"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source",
+          "componentClassID": "Microsoft.OLEDBSource",
+          "contactInfo": "OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7",
+          "description": "OLE DB Source",
+          "name": "OLE DB Source",
+          "usesDispositions": "true",
+          "version": "7"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load FactOrderDelivery.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load FactOrderDelivery\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load FactOrderDelivery\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderDelivery.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load FactOrderDelivery\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load FactOrderDelivery\\OLE DB Source.Outputs[OLE DB Source Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem.Paths[Lookup No Match Output]",
+          "endId": "Package\\Load FactOrderItem\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Lookup No Match Output",
+          "startId": "Package\\Load FactOrderItem\\Lookup.Outputs[Lookup No Match Output]"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem.Paths[OLE DB Source Output]",
+          "endId": "Package\\Load FactOrderItem\\Lookup.Inputs[Lookup Input]",
+          "name": "OLE DB Source Output",
+          "startId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output]"
+        }
+      ],
+      "monetary_output_columns": [
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesBeforeDiscount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SalesBeforeDiscount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesBeforeDiscount]",
+          "name": "SalesBeforeDiscount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiscountAmount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiscountAmount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiscountAmount]",
+          "name": "DiscountAmount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesAfterDiscount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SalesAfterDiscount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[SalesAfterDiscount]",
+          "name": "SalesAfterDiscount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[ProfitAmount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "externalMetadataColumnId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ProfitAmount]",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Output].Columns[ProfitAmount]",
+          "name": "ProfitAmount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesBeforeDiscount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesBeforeDiscount]",
+          "name": "SalesBeforeDiscount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]",
+          "name": "DiscountAmount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesAfterDiscount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SalesAfterDiscount]",
+          "name": "SalesAfterDiscount",
+          "precision": "19",
+          "scale": "9"
+        },
+        {
+          "refId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ProfitAmount]",
+          "dataType": "numeric",
+          "lineageId": "Package\\Load FactOrderItem\\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ProfitAmount]",
+          "name": "ProfitAmount",
+          "precision": "19",
+          "scale": "9"
+        }
+      ]
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx",
+      "sha256": "04a3407e2bfcb4c7ef930cfb17909b656ab95526b54bd7c37f3ad5d281693fed",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Load_StgDataCo"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecuteSQLTask",
+          "ObjectName": "Clear DataCo Staging"
+        },
+        {
+          "ExecutableType": "Microsoft.Pipeline",
+          "ObjectName": "Load DataCo Staging"
+        }
+      ],
+      "components": [
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion",
+          "componentClassID": "Microsoft.DataConvert",
+          "contactInfo": "Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0",
+          "description": "Data Conversion",
+          "name": "Data Conversion",
+          "usesDispositions": "true"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Flat File Source",
+          "componentClassID": "Microsoft.FlatFileSource",
+          "contactInfo": "Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1",
+          "description": "Flat File Source",
+          "localeId": "1033",
+          "name": "Flat File Source",
+          "usesDispositions": "true",
+          "version": "1"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\OLE DB Destination",
+          "componentClassID": "Microsoft.OLEDBDestination",
+          "contactInfo": "OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4",
+          "description": "OLE DB Destination",
+          "name": "OLE DB Destination",
+          "usesDispositions": "true",
+          "version": "4"
+        }
+      ],
+      "paths": [
+        {
+          "refId": "Package\\Load DataCo Staging.Paths[Data Conversion Output]",
+          "endId": "Package\\Load DataCo Staging\\OLE DB Destination.Inputs[OLE DB Destination Input]",
+          "name": "Data Conversion Output",
+          "startId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output]"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging.Paths[Flat File Source Output]",
+          "endId": "Package\\Load DataCo Staging\\Data Conversion.Inputs[Data Conversion Input]",
+          "name": "Flat File Source Output",
+          "startId": "Package\\Load DataCo Staging\\Flat File Source.Outputs[Flat File Source Output]"
+        }
+      ],
+      "monetary_output_columns": [
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Discount]",
+          "name": "Copy of Order Item Discount",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Sales]",
+          "name": "Copy of Sales",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Item Total]",
+          "name": "Copy of Order Item Total",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        },
+        {
+          "refId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]",
+          "dataType": "numeric",
+          "errorOrTruncationOperation": "Conversion",
+          "errorRowDisposition": "FailComponent",
+          "lineageId": "Package\\Load DataCo Staging\\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Order Profit Per Order]",
+          "name": "Copy of Order Profit Per Order",
+          "precision": "19",
+          "scale": "9",
+          "truncationRowDisposition": "FailComponent"
+        }
+      ]
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Master_ETL.dtsx",
+      "sha256": "cc7ed6c7fbfb5cb39bc08ddf846026bd8e8b70f1600b1dc02da1ea7b0f79b751",
+      "tasks": [
+        {
+          "ExecutableType": "Microsoft.Package",
+          "ObjectName": "Master_ETL"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Dimensions"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Facts"
+        },
+        {
+          "ExecutableType": "Microsoft.ExecutePackageTask",
+          "ObjectName": "Run Staging"
+        }
+      ],
+      "components": [],
+      "paths": [],
+      "monetary_output_columns": []
+    }
+  ],
+  "execution_basis": "CSV executed locally; SQL values transcribed from recorded repository evidence, not live SQL.",
+  "recorded_evidence_sha256": {
+    "docs/SSIS_Validation_Results.md": "a380e1de401430e3e8994a12bffa85f202fa379a3929cae395078f2e4f4471b7",
+    "docs/images/SSIS_Dimensions_Validation.png": "a0e028c7200bd10ef52de634650595cb85c709be260c1b95ca0a484d9bd60ba7",
+    "docs/images/SSIS_Facts_Validation.png": "c75e56e7189a28c4990aae31afe77e94153049c9d3b06f1ab7197a66dd5a63fc",
+    "docs/images/SSIS_Master_ETL_Success.png": "f95ef752834547a98f58393885d81472ae4c8cdb81d8d78aa367832ebb9194ef",
+    "docs/images/SSIS_Staging_Validation.png": "b14133423b7318d9c8f772751d83347c20caf189db6e5354da4bdfd3e06cb734"
+  }
+}

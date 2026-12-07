@@ -6,7 +6,11 @@ __pycache__/
 
 # Local notes
 taskdecompositon.md
+taskdecomposition.md
 tongquan.md
+
+# Machine-local validation diagnostics
+reports/validation/environment.json
 
 # Visual Studio and SSIS build output
 .vs/

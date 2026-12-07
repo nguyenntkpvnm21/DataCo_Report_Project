@@ -1,0 +1,86 @@
+[
+  {
+    "check": "Nguyen source, raw/clean CSVs and local decomposition unchanged",
+    "passed": true
+  },
+  {
+    "check": "Q01-Q10 XML byte-identical to original",
+    "passed": true
+  },
+  {
+    "check": "All unrelated workbook parts preserved",
+    "passed": true
+  },
+  {
+    "check": "Two original sheets preserved",
+    "passed": true
+  },
+  {
+    "check": "Missing main-sales SQL and differences are blank",
+    "passed": true
+  },
+  {
+    "check": "Unobserved SQL average remains blank",
+    "passed": true
+  },
+  {
+    "check": "SQL display rounding is visible and qualified",
+    "passed": true
+  },
+  {
+    "check": "Exact monetary strings retain nine fractional places",
+    "passed": true
+  },
+  {
+    "check": "No workbook formula error values",
+    "passed": true
+  },
+  {
+    "check": "All source/baseline checks passed",
+    "passed": true
+  },
+  {
+    "check": "All observed SQL comparisons agree",
+    "passed": true
+  },
+  {
+    "check": "Eight dimensions independently reconciled",
+    "passed": true
+  },
+  {
+    "check": "Stage/fact numeric output metadata retains 19,9",
+    "passed": true
+  },
+  {
+    "check": "Canceled risk flag excluded from late numerator and eligible days",
+    "passed": true
+  },
+  {
+    "check": "Zero eligible denominator remains undefined",
+    "passed": true
+  },
+  {
+    "check": "Zero late numerator over positive eligible count is valid zero",
+    "passed": true
+  },
+  {
+    "check": "Package query matches 07_Load_FactOrderItem_Source.sql",
+    "passed": true
+  },
+  {
+    "check": "Package query matches 09_Load_FactOrderDelivery_Source.sql",
+    "passed": true
+  },
+  {
+    "check": "Added SQL is SELECT/CTE only with no write statements",
+    "passed": true
+  },
+  {
+    "check": "Notebook has actual successful execution metadata",
+    "passed": true
+  },
+  {
+    "check": "Source CSV hash retained after notebook and workbook reruns",
+    "passed": true
+  }
+]

@@ -1,0 +1,55 @@
+SELECT
+{
+    [Measures].[Line Count],
+    [Measures].[Distinct Orders],
+    [Measures].[Order Count],
+    [Measures].[Sales After Discount],
+    [Measures].[Late Delivery Rate],
+    [Measures].[Average Actual Shipping Days]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT
+{
+    [Measures].[Order Count],
+    [Measures].[Canceled Order Count],
+    [Measures].[Eligible Order Count],
+    [Measures].[Late Order Count],
+    [Measures].[Late Delivery Rate],
+    [Measures].[Average Actual Shipping Days]
+} ON COLUMNS,
+[DimShippingMode].[Shipping Mode Key].DefaultMember.Children ON ROWS
+FROM [DataCo]
+
+WITH
+MEMBER [Measures].[Orders Placed in Feb 2018] AS
+    CoalesceEmpty(
+        ([Measures].[Order Count], [Order Date].[Calendar Month].&[2018]&[2]),
+        0
+    )
+MEMBER [Measures].[Orders Shipped in Feb 2018] AS
+    CoalesceEmpty(
+        ([Measures].[Order Count], [Shipping Date].[Calendar Month].&[2018]&[2]),
+        0
+    )
+SELECT {
+    [Measures].[Orders Placed in Feb 2018],
+    [Measures].[Orders Shipped in Feb 2018]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Sales After Discount],
+    [Measures].[Distinct Orders],
+    [Measures].[Average Order Value],
+    [Measures].[Order Count],
+    [Measures].[Late Delivery Rate]
+} ON COLUMNS,
+HEAD(
+    NONEMPTY(
+        [DimProduct].[Product Hierarchy].[Product].MEMBERS,
+        {[Measures].[Line Count]}
+    ),
+    3
+) ON ROWS
+FROM [DataCo]

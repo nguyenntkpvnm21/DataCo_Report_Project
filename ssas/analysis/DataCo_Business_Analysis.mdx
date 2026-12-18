@@ -1,0 +1,210 @@
+SELECT
+    NON EMPTY {
+        [Measures].[Sales After Discount],
+        [Measures].[Distinct Orders]
+    } ON COLUMNS,
+
+    NON EMPTY (
+        [Order Date].[Calendar Year].[Calendar Year].MEMBERS
+        *
+        [Order Date].[Calendar Month].[Calendar Month].MEMBERS
+    ) ON ROWS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+WITH
+MEMBER [Measures].[Sales Contribution] AS
+    IIF(
+        (
+            [Measures].[Sales After Discount],
+            [DimDestination].[Destination Hierarchy].DefaultMember
+        ) = 0,
+        NULL,
+        [Measures].[Sales After Discount]
+        /
+        (
+            [Measures].[Sales After Discount],
+            [DimDestination].[Destination Hierarchy].DefaultMember
+        )
+    ),
+    FORMAT_STRING = "0.00%"
+
+SELECT
+    NON EMPTY {
+        [Measures].[Sales After Discount],
+        [Measures].[Sales Contribution]
+    } ON COLUMNS,
+
+    NON EMPTY
+    DRILLDOWNLEVEL(
+        [DimDestination].[Destination Hierarchy].[Market].MEMBERS
+    ) ON ROWS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+SELECT
+    {[Measures].[Sales After Discount]} ON COLUMNS,
+
+    TOPCOUNT(
+        NONEMPTY(
+            [DimProduct].[Product Hierarchy].[Product].MEMBERS,
+            [Measures].[Sales After Discount]
+        ),
+        10,
+        [Measures].[Sales After Discount]
+    ) ON ROWS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+SELECT
+    NON EMPTY {
+        [Measures].[Sales After Discount],
+        [Measures].[Profit Amount],
+        [Measures].[Profit Margin]
+    } ON COLUMNS,
+
+    ORDER(
+        NONEMPTY(
+            [DimProduct].[Product Hierarchy].[Category].MEMBERS,
+            [Measures].[Sales After Discount]
+        ),
+        [Measures].[Sales After Discount],
+        BDESC
+    ) ON ROWS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+
+-- Q05: Average Order Value by Customer Segment
+SELECT
+    NON EMPTY {
+        [Measures].[Sales After Discount],
+        [Measures].[Distinct Orders],
+        [Measures].[Average Order Value]
+    } ON COLUMNS,
+
+    NON EMPTY
+    [DimCustomer].[Customer Segment].[Customer Segment].MEMBERS
+    ON ROWS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+-- Q06: Shipping Volume and Delivery Time by Shipping Mode
+SELECT
+    NON EMPTY {
+        [Measures].[Order Count],
+        [Measures].[Eligible Order Count],
+        [Measures].[Average Actual Shipping Days]
+    } ON COLUMNS,
+
+    NON EMPTY
+    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS
+    ON ROWS
+
+FROM [DataCo]
+
+-- Q07: Late Delivery Rate by Shipping Mode
+SELECT
+    NON EMPTY {
+        [Measures].[Eligible Order Count],
+        [Measures].[Late Order Count],
+        [Measures].[Late Delivery Rate]
+    } ON COLUMNS,
+
+    ORDER(
+        NONEMPTY(
+            [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS,
+            [Measures].[Eligible Order Count]
+        ),
+        [Measures].[Late Delivery Rate],
+        BDESC
+    ) ON ROWS
+
+FROM [DataCo]
+
+-- Q08: Late Delivery Rate by Region
+WITH
+MEMBER [Measures].[Market Name] AS
+    ANCESTOR(
+        [DimDestination].[Destination Hierarchy].CURRENTMEMBER,
+        [DimDestination].[Destination Hierarchy].[Market]
+    ).NAME
+
+SELECT
+    {
+        [Measures].[Market Name],
+        [Measures].[Eligible Order Count],
+        [Measures].[Late Order Count],
+        [Measures].[Late Delivery Rate]
+    } ON COLUMNS,
+
+    ORDER(
+        FILTER(
+            NONEMPTY(
+                [DimDestination].[Destination Hierarchy].[Region].MEMBERS,
+                [Measures].[Eligible Order Count]
+            ),
+            [Measures].[Eligible Order Count] >= 100
+        ),
+        [Measures].[Late Delivery Rate],
+        BDESC
+    ) ON ROWS
+
+FROM [DataCo]
+
+-- Q09: Monthly Late Delivery Trend
+SELECT
+    NON EMPTY {
+        [Measures].[Eligible Order Count],
+        [Measures].[Late Order Count],
+        [Measures].[Late Delivery Rate]
+    } ON COLUMNS,
+
+    NON EMPTY (
+        [Order Date].[Calendar Year].[Calendar Year].MEMBERS
+        *
+        [Order Date].[Calendar Month].[Calendar Month].MEMBERS
+    ) ON ROWS
+
+FROM [DataCo]
+
+-- Q10: Shipping Cancellation Rate by Market and Transaction Type
+SELECT
+    NON EMPTY {
+        [Measures].[Order Count],
+        [Measures].[Canceled Order Count],
+        [Measures].[Shipping Cancellation Rate]
+    } ON COLUMNS,
+
+    NON EMPTY (
+        [DimDestination].[Market].[Market].MEMBERS
+        *
+        [DimTransactionType].[Transaction Type].[Transaction Type].MEMBERS
+    ) ON ROWS
+
+FROM [DataCo]

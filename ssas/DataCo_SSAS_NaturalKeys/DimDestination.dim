@@ -1,0 +1,375 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="07776932-a337-4035-bcdb-b5d610b8f8b3" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimDestination</ID>
+  <Name>DimDestination</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2237" scrolltop="-6094" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7902" y="14781" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900180380100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimDestination" left="-1179" top="-5680" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="2593" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000210a0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DimDestination" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-2237</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-6094</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>-1179</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>-5680</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="115">
+            <Shape Id="Order City" Expanded="true">
+              <Attributes>
+                <Attribute Id="Order City" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Order State" Expanded="true">
+              <Attributes>
+                <Attribute Id="Order State" />
+              </Attributes>
+              <Position x="168" y="20" />
+            </Shape>
+            <Shape Id="Order Country" Expanded="true">
+              <Attributes>
+                <Attribute Id="Order Country" />
+              </Attributes>
+              <Position x="317" y="20" />
+            </Shape>
+            <Shape Id="Order Region" Expanded="true">
+              <Attributes>
+                <Attribute Id="Order Region" />
+                <Attribute Id="Market" />
+              </Attributes>
+              <Position x="466" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="374c0599-611b-4e93-b3d6-6e7fc81d0c5a">
+    <DataSourceViewID>DSV_DataCoDW_NaturalKeys</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="6c61e14a-f739-4656-b911-b03ad876ea8a">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="24a744c5-92be-4a78-8ace-6fa44f86794d">
+      <ID>Market</ID>
+      <Name>Market</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="42c40bb1-a0ed-4749-8baa-f1d85b26c4b7">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e24083a1-43b4-47e1-9896-88044b73421a">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>Market</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="b415b08a-3df3-497e-a479-1b32030e78b0">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="90d646ba-3948-4767-ad8e-34c8d4ece8db">
+          <TableID>dbo_DimDestination</TableID>
+          <ColumnID>Market</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="762b94bf-6b97-4054-b15d-f7df307580f3">
+      <ID>Order Region</ID>
+      <Name>Region</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6a1e4be8-21c2-4113-b0b2-07e50980f14d">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a4a384de-5dea-4c6e-86de-b903f702efd4">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>Market</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="305e6eef-b2e8-46b0-8195-e87433754b56">
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="af5c1f87-1673-4ef9-92cf-ec12f035c523">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderRegion</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="379c4d46-3a70-4dca-9d3f-ce1692c5006b">
+        <DataType>WChar</DataType>
+        <DataSize>60</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="acae1b99-b9d8-4ffb-82f1-251e2ef273f1">
+          <TableID>dbo_DimDestination</TableID>
+          <ColumnID>OrderRegion</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="295704e4-d480-48ec-96e7-a860dc77b125">
+          <AttributeID>Market</AttributeID>
+          <Name>Market</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="98b93cac-72d6-4455-92ec-2208fc6f1326">
+      <ID>Order Country</ID>
+      <Name>Country</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b2773801-aeb3-422f-9566-9be1010c6b83">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="8c745d05-ee1e-46bf-81ac-e750fc4f7085">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>Market</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="c3a8e981-8532-4c17-ba11-a07a059f3267">
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6dfe8f9c-e461-406f-bc20-52c8f42c7585">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderRegion</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="8226455f-bb6f-4f21-9d02-97acef2adcb7">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="26483cf5-1b6f-4c4f-9ca9-a5b56c3670f4">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderCountry</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="180f8a08-9ca8-45c4-a9b0-1242d1838c97">
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="17dc2a01-8e51-4951-9a42-4882d72d2f98">
+          <TableID>dbo_DimDestination</TableID>
+          <ColumnID>OrderCountry</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="05d6c48b-a905-447c-a171-36c6aeedfa53">
+          <AttributeID>Order Region</AttributeID>
+          <Name>Region</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="89f25cd4-d197-4502-a252-0e78d6cb1790">
+      <ID>Order State</ID>
+      <Name>State</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="642e20f3-71ec-4977-a1e7-4eec03f0c649">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="96e2cdf5-8667-4f61-8b4d-96c70a1afe68">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>Market</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="20d67492-b84c-422a-acba-99d63484c28e">
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="28b79170-bfbd-46fe-aa83-f59668a14b5b">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderRegion</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="07baa0b8-5be1-4139-a9c2-5a30aceea9fd">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="04461941-44ae-4f7b-809b-fe2309b5f63d">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderCountry</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="92e0eeaa-62b7-4b71-b9f2-8d7479400ef3">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0445b734-4c02-4d19-8b48-4e979ff6885a">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderState</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="c3db22a6-c598-4bc8-826a-f98a53763bd5">
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="6c909785-cf89-4c18-9a31-d5a7265070a3">
+          <TableID>dbo_DimDestination</TableID>
+          <ColumnID>OrderState</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="582cc3c4-8052-4331-8648-947a92e3731d">
+          <AttributeID>Order Country</AttributeID>
+          <Name>Country</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="fda7a736-fa34-4ad7-8578-e0498720d845">
+      <ID>Order City</ID>
+      <Name>City</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="28a56218-b0a4-49cb-a000-b5c6cb24f790">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="546a4336-af62-4af3-b7fb-9f2259c2225c">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>Market</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="70b21cb9-1e63-434d-b783-0699fec94164">
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d784bee0-ea42-40a0-981c-15c8725db943">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderRegion</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="e74b405f-b208-44ae-8e40-540a77a2625e">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="cc850512-72af-4af1-ac55-ecf92b55fdd2">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderCountry</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="eb0881fc-50a2-4030-883d-188819fd1588">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5a3b9a5a-1fe4-4d2c-be5d-86d4c0cc5026">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderState</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="49835832-01b7-44ed-a433-127471747b9b">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="57f97feb-2303-456f-ae8d-59243e572da2">
+            <TableID>dbo_DimDestination</TableID>
+            <ColumnID>OrderCity</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="6c233349-5a2f-49ab-b0a7-f64a0e8f5a5f">
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="96aaf36e-6509-4414-9cbb-58267d073a9f">
+          <TableID>dbo_DimDestination</TableID>
+          <ColumnID>OrderCity</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="43c85170-28d1-4320-9c02-c259d1f4806b">
+          <AttributeID>Order State</AttributeID>
+          <Name>State</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="1c75dbc5-6f6c-4f22-8f89-0112a01ed6d2">
+      <ID>Hierarchy</ID>
+      <Name>Destination Hierarchy</Name>
+      <Levels>
+        <Level dwd:design-time-name="b16aef0a-07b4-4348-9a24-ffd73e54c1f0">
+          <ID>Market</ID>
+          <Name>Market</Name>
+          <SourceAttributeID>Market</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="5dcceeef-4697-4c65-898a-fc9f999604f1">
+          <ID>Region</ID>
+          <Name>Region</Name>
+          <SourceAttributeID>Order Region</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="317447a9-b0c1-4a8f-b741-b39b1e8c34c0">
+          <ID>Country</ID>
+          <Name>Country</Name>
+          <SourceAttributeID>Order Country</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="ef35342f-c8d0-48c6-9046-50284c6958c3">
+          <ID>State</ID>
+          <Name>State</Name>
+          <SourceAttributeID>Order State</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="efd27579-534e-4242-b5b5-3cef85b5638b">
+          <ID>City</ID>
+          <Name>City</Name>
+          <SourceAttributeID>Order City</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

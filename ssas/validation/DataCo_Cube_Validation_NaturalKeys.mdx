@@ -1,0 +1,157 @@
+SELECT {
+    [Measures].[Line Count],
+    [Measures].[Distinct Orders],
+    [Measures].[Quantity],
+    [Measures].[Sales Before Discount],
+    [Measures].[Discount Amount],
+    [Measures].[Sales After Discount],
+    [Measures].[Profit Amount]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Order Count],
+    [Measures].[Canceled Order Count],
+    [Measures].[Eligible Order Count],
+    [Measures].[Late Order Count],
+    [Measures].[Actual Shipping Days],
+    [Measures].[Scheduled Shipping Days],
+    [Measures].[Eligible Actual Shipping Days]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Average Order Value],
+    [Measures].[Profit Margin],
+    [Measures].[Late Delivery Rate],
+    [Measures].[Average Actual Shipping Days],
+    [Measures].[Shipping Cancellation Rate]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Order Count],
+    [Measures].[Canceled Order Count],
+    [Measures].[Eligible Order Count],
+    [Measures].[Late Order Count],
+    [Measures].[Late Delivery Rate],
+    [Measures].[Average Actual Shipping Days]
+} ON COLUMNS,
+
+NON EMPTY
+    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS
+ON ROWS
+
+FROM [DataCo]
+
+WITH
+MEMBER [Measures].[Orders Placed in Feb 2018] AS
+    CoalesceEmpty(
+        ([Measures].[Order Count],
+         [Order Date].[Calendar Month].&[2018]&[2]),
+        0
+    )
+
+MEMBER [Measures].[Orders Shipped in Feb 2018] AS
+    CoalesceEmpty(
+        ([Measures].[Order Count],
+         [Shipping Date].[Calendar Month].&[2018]&[2]),
+        0
+    )
+
+SELECT {
+    [Measures].[Orders Placed in Feb 2018],
+    [Measures].[Orders Shipped in Feb 2018]
+} ON COLUMNS
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Sales After Discount],
+    [Measures].[Distinct Orders],
+    [Measures].[Average Order Value],
+    [Measures].[Order Count],
+    [Measures].[Late Delivery Rate]
+} ON COLUMNS,
+
+TOPCOUNT(
+    [DimProduct].[Product Hierarchy].[Product].MEMBERS,
+    3,
+    [Measures].[Sales After Discount]
+) ON ROWS
+
+FROM [DataCo]
+
+WITH
+MEMBER [Measures].[Department Name] AS
+    ANCESTOR(
+        [DimProduct].[Product Hierarchy].CURRENTMEMBER,
+        [DimProduct].[Product Hierarchy].[Department]
+    ).NAME
+
+SELECT {
+    [Measures].[Department Name],
+    [Measures].[Sales After Discount]
+} ON COLUMNS,
+
+GENERATE(
+    [DimProduct].[Product Hierarchy].[Department].MEMBERS,
+
+    TOPCOUNT(
+        NONEMPTY(
+            DESCENDANTS(
+                [DimProduct].[Product Hierarchy].CURRENTMEMBER,
+                [DimProduct].[Product Hierarchy].[Product]
+            ),
+            {[Measures].[Sales After Discount]}
+        ),
+        2,
+        [Measures].[Sales After Discount]
+    )
+) ON ROWS
+
+FROM [DataCo]
+
+SELECT {
+    [Measures].[Distinct Orders],
+    [Measures].[Sales Before Discount],
+    [Measures].[Discount Amount],
+    [Measures].[Sales After Discount],
+    [Measures].[Profit Amount]
+} ON COLUMNS
+
+FROM [DataCo]
+
+WHERE EXCEPT(
+    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,
+    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}
+)
+
+SELECT
+    NON EMPTY {
+        [Measures].[Line Count],
+        [Measures].[Distinct Orders],
+        [Measures].[Sales After Discount]
+    } ON COLUMNS,
+
+    NON EMPTY {
+        [Order Date].[Calendar Year].[Calendar Year].MEMBERS
+        *
+        [Order Date].[Calendar Month].[Calendar Month].MEMBERS
+    } ON ROWS
+
+FROM [DataCo]
+
+SELECT
+    NON EMPTY
+    {[Measures].[Sales After Discount]}
+    *
+    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS
+    ON COLUMNS,
+
+    NON EMPTY
+    DRILLDOWNLEVEL(
+        [DimDestination].[Destination Hierarchy].[Market].MEMBERS
+    )
+    ON ROWS
+
+FROM [DataCo]

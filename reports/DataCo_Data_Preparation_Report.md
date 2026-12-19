@@ -22,6 +22,9 @@ Phase 5 có **16/16** kiểm tra PASS. Tổng missing trước/sau đều là **
 
 ## 4. Đề xuất cho kho dữ liệu và giới hạn
 
+> Historical preparation proposal: the two-fact recommendation below predates the implemented Natural Keys model. The active warehouse has ten dimensions and one physical FactOrderItem; SSAS uses OrderDelivery as a DSV Named Query. Use docs/Source_to_Warehouse_Mapping.md for the current contract.
+
+
 Đề xuất hai fact có grain khác nhau: **FactOrderItem** (một dòng/Order Item Id) cho lượng, giá trị bán, chiết khấu và sản phẩm; **FactOrderDelivery** (một dòng/Order Id) cho trạng thái, thời gian và nguy cơ giao trễ. Dimension có thể gồm Date (hai vai trò đặt/gửi hàng), Customer, Product, Destination, Shipping Mode, Transaction Type, Order Status và Delivery Status. Không nối hai fact hoặc phân bổ giao hàng theo sản phẩm nếu chưa có quy tắc để tránh nhân bản số liệu.
 
 Không đưa email, password, tên và địa chỉ đường vào analytical DW. Product Description không có dữ liệu; Order Zipcode thiếu nhiều; Product Status chỉ có giá trị 0; ý nghĩa của Latitude/Longitude cần xác minh. Profit fields cần xác nhận grain trước khi cộng; rate/ratio không được cộng trực tiếp. Kết quả mô tả hoạt động lịch sử chỉ áp dụng trong giai đoạn dữ liệu quan sát và không chứng minh quan hệ nhân quả.

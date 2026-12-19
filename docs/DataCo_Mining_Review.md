@@ -2,9 +2,9 @@
 
 **Governing task:** December 18, 2026 — Business Analysis & Data Mining  
 **Owner:** Châu  
-**Scope:** Investigate two prediction directions and officially compare two algorithms within the selected direction.
+**Scope:** Official early late-delivery classification using Logistic Regression and Random Forest Classifier; both models and Chapter 6 are owned by Châu.
 
-This is the agreed experimental plan, not a record of completed model training. Final target selection, model settings, performance and conclusions are documented in the experiment artifacts and Chapter 6. The plan does not require revision each time a training result changes.
+Classification and the two official algorithms are decided. This document records the experimental requirements and clearly distinguishes member-reported exploration from independently reproducible final training/evaluation artifacts, which are still pending.
 
 ## 1. Purpose and Responsibilities
 
@@ -13,7 +13,7 @@ The mining component investigates whether information available at the intended 
 ### Châu
 
 - Own the entire data mining workflow for both algorithms: dataset preparation, exploratory analysis, feature selection, leakage checks, preliminary experiments, official model training, evaluation and interpretation.
-- Investigate classification and regression, then agree with Nguyên on the final direction and two official algorithms.
+- Complete the selected classification experiment using Logistic Regression and Random Forest Classifier; document exploration of both directions as selection background.
 - Prepare the Python source, notebook(s), experimental outputs, tables and figures.
 - Write all of Chapter 6 and provide the selected results and limitations for Chapter 7.
 - Complete the remaining assigned Chapter 1 content/evidence and contribute to final report compilation.
@@ -56,16 +56,18 @@ The BI counts are reconciliation references, not proof that a final model-ready 
 
 The expected eligible population before additional mining-specific validation is 62,897 orders. Any further exclusion must be documented and justified. The BI reference uses OrderDelivery as a Named Query in the SSAS DSV; this experiment recreates the necessary order-level preparation directly from the cleaned CSV and does not require the live cube.
 
-## 3. Two Agreed Prediction Directions
+## 3. Exploratory Alternatives and Official Classification Decision
 
-The December 18 task specifies exactly these two exploratory directions:
+The exploratory stage considered the following alternatives; only the classification pair is official:
 
 | Direction | Prediction task | Candidate algorithms |
 | --- | --- | --- |
 | Classification | Predict whether an eligible order is late | Logistic Regression and Random Forest Classifier |
 | Regression | Predict the number of days an eligible order is delayed | Linear Regression and Random Forest Regressor |
 
-Investigate both directions before deciding which one is most appropriate. The exploratory comparison is a decision step, not a requirement to deliver four final models. The official submission compares the two algorithms in the selected direction.
+The team selected Classification for early operational warning, with Logistic Regression and Random Forest Classifier. Regression is exploratory background only; four final models are not required.
+
+Châu reports preliminary exploration on 62,897 eligible orders: Random Forest Classification Balanced Accuracy 74.39%, ROC-AUC 0.769; Random Forest Regression MAE 0.665 days, R-squared 0.279. These are member-reported preliminary results. The corresponding code, split and experiment artifacts have not yet been supplied for independent reproduction; do not describe these as final test results. Task selection is justified by operational usefulness and feasibility, not by directly comparing ROC-AUC with R-squared.
 
 ### 3.1. Classification: late-delivery occurrence
 
@@ -102,17 +104,11 @@ Review:
 
 Keep the population and target definition explicit. Do not silently train only on historically late orders and then present that result as a prediction of delay duration for all eligible orders.
 
-### 3.3. Decision gate before official model comparison
+### 3.3. Confirmed decision and remaining experimental specification
 
-Châu performs exploratory analysis and preliminary experiments on both directions and agrees with Nguyên on the following:
+Official target: binary Late_delivery_risk for eligible orders. Intended use: early warning using information available at the documented prediction time. Algorithms: Logistic Regression and Random Forest Classifier. Châu owns the complete workflow and Chapter 6; Nguyên reviews integration and supplies BI controls.
 
-- Final problem and target definition.
-- Intended prediction time and eligible population.
-- Reasons for choosing the direction, considering feasibility, data distribution, operational usefulness and complexity.
-- The two algorithms to compare within that direction.
-- Appropriate evaluation metrics and common data partitions.
-
-The initial classifier and regressor pairs above remain the agreed candidates. Do not add a third prediction formulation or a third official algorithm without a new team decision. Classification and regression metrics measure different tasks; do not compare their raw numerical values directly to select the problem. Do not use final test performance to select the task, tune models or choose an evaluation threshold.
+Keep the exploratory classification/regression rationale, target construction, common eligible population and fair comparison protocol. Final feature availability, split, model settings, threshold, held-out results and limitations must be evidenced by actual artifacts. Do not select models or tune thresholds on final test labels. Classification and regression metrics are not directly comparable measures of task quality.
 
 ## 4. Feature Availability and Leakage Review
 
@@ -135,7 +131,7 @@ Avoid assuming a field is available solely because it appears in the historical 
 
 ### Exclude target leakage and unsuitable identifiers
 
-Exclude these from input features unless an explicitly different prediction-time definition justifies availability; target-derived inputs must always be excluded:
+Exclude the following outcomes, target-derived fields and post-delivery information from early-prediction input features:
 
 - Actual shipping duration.
 - Actual shipping date or other post-order timestamps.
@@ -147,11 +143,11 @@ Exclude these from input features unless an explicitly different prediction-time
 
 Outcome fields may be used only for constructing labels, historical eligibility, and post-hoc evaluation; they must not enter the prediction input matrix.
 
-The BI analysis reports a strong association between Shipping Mode and delivery risk, including 100% late among eligible First Class orders in the observed dataset. Shipping mode and scheduled duration are not inherently leakage if known when predicting, but Châu should examine possible data-specific patterns, compare a simple operational baseline, and interpret unusually strong performance cautiously. An additional feature-ablation check is optional if helpful and does not change the two-algorithm requirement.
+The BI analysis reports a strong association between Shipping Mode and delivery risk, including 100% late among eligible First Class orders in the observed dataset. Shipping mode and scheduled duration are not inherently leakage if known when predicting, but Châu should examine possible data-specific patterns, compare a simple operational baseline, and interpret unusually strong performance cautiously. A Shipping Mode-only baseline and feature-ablation/incremental-value analysis are required to assess the contribution of other features. A baseline does not count as a third official algorithm.
 
 ## 5. Exploratory Data Analysis
 
-Document the following before choosing the official target and models:
+Document the exploration and the evidence supporting the already selected classification task:
 
 | Review | Evidence |
 | --- | --- |
@@ -178,27 +174,21 @@ A baseline is a reference for evaluating models and does not count as a third of
 - Check the actual class distributions after splitting. If classification needs imbalance treatment, apply class weighting or suitable resampling only within the training procedure; do not rebalance the test set.
 - Use validation data or appropriate training-only cross-validation for model tuning and threshold selection.
 
-## 7. Evaluation According to the Selected Direction
+## 7. Official Classification Evaluation
 
-### If Classification is selected
+### Logistic Regression and Random Forest Classifier
 
-Official comparison: Logistic Regression and Random Forest Classifier, subject to the team's final confirmation.
+Official comparison: Logistic Regression and Random Forest Classifier, already selected by the team.
 
-- Include a majority-class baseline and an appropriate simple operational baseline when useful.
-- Report a confusion matrix, accuracy, precision, recall and F1-score.
+- Include a majority-class baseline and the required Shipping Mode-only baseline; quantify the incremental value of other features.
+- Report a confusion matrix, accuracy, balanced accuracy, precision, recall and F1-score.
 - Report ROC-AUC and, where relevant, precision-recall AUC/average precision.
-- Explain the classification threshold and the implications of false positives and false negatives.
+- Tune the decision threshold on the validation set only, then evaluate once on held-out test orders; explain false positives and false negatives.
 - Use an evaluation procedure that does not allow access to test labels during tuning.
 
-### If Regression is selected
+### Exploratory regression background
 
-Official comparison: Linear Regression and Random Forest Regressor, subject to the team's final confirmation.
-
-- Include a simple baseline such as a training-set median delay.
-- Report MAE, RMSE, and R² where appropriate, with clear units and interpretation.
-- Show the actual-vs-predicted relationship and error/residual distribution.
-- Examine whether errors differ between zero-delay and positive-delay orders or among longer delays, where useful.
-- Explain performance in days and how the predictions may support operational planning.
+The preliminary regression findings may explain task selection. They are not the official model comparison or evidence of a completed final regression pipeline. Do not compare numerical ROC-AUC and R-squared values directly.
 
 Report both official algorithms under the same selected task. Include the actual result even if a model performs poorly or fails to improve on the baseline. Do not predefine a performance target or claim that one algorithm wins before the experiment.
 
@@ -221,11 +211,11 @@ Chapter 6 follows the agreed report structure:
 | 6.1. Prediction Problem and Target Definition | Target exploration, preliminary classification/regression investigation, selection rationale and eligibility |
 | 6.2. Order-level Dataset Preparation | Aggregation, validation, preprocessing, feature availability and leakage prevention |
 | 6.3. Experimental Setup and Evaluation Metrics | Split, baseline, preprocessing protocol and metrics for the chosen direction |
-| 6.4. First Machine Learning Algorithm | Actual selected model, configuration, training and evaluation |
-| 6.5. Second Machine Learning Algorithm | Actual selected model, configuration, training and evaluation |
+| 6.4. Logistic Regression | Configuration, preprocessing, training and held-out evaluation |
+| 6.5. Random Forest Classifier | Configuration, training and held-out evaluation |
 | 6.6. Model Comparison and Practical Implications | Fair comparison, interpretation, business implications and limitations |
 
-Use the actual selected algorithms as the headings of Sections 6.4 and 6.5 once the decision has been made. Save the source and experimental evidence in the repository and provide the findings to Nguyên for Chapter 7.
+Use Logistic Regression and Random Forest Classifier as the headings of Sections 6.4 and 6.5. Save the source and experimental evidence in the repository and provide the findings to Nguyên for Chapter 7.
 
 ## 9. Interpretation and Limitations
 
@@ -240,7 +230,7 @@ Discuss the observed target and feature distributions, data quality and possible
 - [ ] Binary-class distribution and delay-day distribution investigated.
 - [ ] Prediction time, features, and target leakage reviewed.
 - [ ] Both agreed directions considered through exploratory analysis and preliminary experiments.
-- [ ] Final direction and two algorithms selected and agreed by Châu and Nguyên.
+- [x] Team decision confirmed: Classification with Logistic Regression and Random Forest Classifier; final experiments remain pending.
 - [ ] Fair, reproducible comparison with a baseline and held-out evaluation.
 - [ ] Actual metrics, plots, results, interpretation and limitations supplied.
 - [ ] Runnable Python source and supporting experiment artifacts available for submission.

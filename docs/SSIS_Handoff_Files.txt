@@ -1,45 +1,43 @@
-DataCo SSIS handoff - commit contents
+DataCo Natural Keys technical handoff
 
-A = added, M = modified, D = removed.
-Local review notes, diagnostics, temporary files, build binaries and caches are excluded.
-First-run data evidence is retained; repeat execution is accepted from operator confirmation without separate second-run artifacts.
+Scope: active and historical artifacts are classified in docs/Repository_Artifacts.md.
 
-A  .gitattributes
-M  .gitignore
-M  README.md
-D  docs/Chau_Change_Log.md
-M  docs/Chau_SQL_Reconciliation.md
-D  docs/Chau_Task_Status.md
-M  docs/Chau_Validation_Run_Guide.md
-M  docs/DataCo_DW_Review.md
-A  docs/SSIS_Handoff_Files.txt
-M  docs/SSIS_Run_Guide.md
-M  docs/SSIS_Validation_Results.md
-M  notebooks/DataCo_Analysis_Validation.ipynb
-M  reports/DataCo_Analysis_Validation.xlsx
-M  reports/validation/baseline.json
-M  reports/validation/csv_checks.csv
-M  reports/validation/csv_sql_reconciliation.csv
-M  reports/validation/final_checks.json
-A  reports/validation/ssis_acceptance/acceptance_summary.json
-A  reports/validation/ssis_acceptance/after_run1.json
-A  reports/validation/ssis_acceptance/after_run1_staging_hashes.csv
-A  reports/validation/ssis_acceptance/after_run1_validation.json
-A  reports/validation/ssis_acceptance/before_repair.json
-A  reports/validation/ssis_acceptance/build.log
-A  reports/validation/ssis_acceptance/manual_run1_provenance.json
-A  reports/validation/ssis_acceptance/repair.log
-A  reports/validation/ssis_acceptance/repair_repeat_final.log
-A  reports/validation/workbook_structure_sha256.json
-M  reports/validation/workbook_verification.json
-D  scripts/chau_environment_check.ps1
-M  scripts/chau_update_workbook.py
-M  scripts/chau_validate.py
-M  scripts/chau_verify.py
-D  scripts/chau_workbook.mjs
-M  scripts/requirements-chau-validation.txt
-A  scripts/ssis_acceptance.py
-A  scripts/ssis_capture.ps1
-A  sql/11_Repair_ShippingMode_CRLF.sql
-A  sql/12_Staging_32Field_Hashes.sql
-M  ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx
+ACTIVE
+sql/14_Export_DW_NaturalKeys.sql
+sql/15_Validate_NaturalKeys_ReadOnly.sql
+ssis/DataCo_SSIS/DataCo_SSIS.slnx
+ssis/DataCo_SSIS/DataCo_SSIS/Load_Dimensions_NaturalKeys.dtsx
+ssis/DataCo_SSIS/DataCo_SSIS/Load_FactOrderItem_NaturalKeys.dtsx
+ssis/DataCo_SSIS/DataCo_SSIS/Master_ETL_NaturalKeys.dtsx
+ssis/DataCo_SSIS/DataCo_SSIS/LAPTOP-7TQ0MSKS.DataCoDW_NaturalKeys.conmgr
+docs/SSIS_Run_Guide.md
+docs/SSIS_Validation_Results.md
+docs/Source_to_Warehouse_Mapping.md
+docs/DataCo_DW_Review.md
+docs/Chau_Validation_Run_Guide.md
+analysis/business_questions.json
+reports/DataCo_Analysis_Validation.xlsx
+reports/naturalkeys_validation/baseline.json
+scripts/chau_validate.py
+scripts/chau_ssas_reference.py
+scripts/chau_update_workbook.py
+scripts/chau_verify.py
+scripts/dataco_contract.py
+scripts/naturalkeys_sql.py
+scripts/validation_evidence.py
+scripts/xlsx_parts.py
+scripts/requirements-chau-validation.txt
+
+LEGACY (retained with original scope; not Natural Keys runtime acceptance)
+docs/legacy/SSIS_Validation_Results_Staging.md
+docs/Chau_SQL_Reconciliation.md
+reports/validation/ssis_acceptance/acceptance_summary.json
+reports/validation/ssis_acceptance/after_run1.json
+reports/validation/ssis_acceptance/after_run1_staging_hashes.csv
+
+IN-PROGRESS AND PROTECTED
+excel/DataCo_OLAP_Analysis.xlsx
+docs/images/Q01_Excel.png
+docs/images/Q02_Excel.png
+
+Internal coordination, local review files, temporary files, caches and build outputs are excluded. Current Natural Keys execution evidence is identified by the images listed in SSIS_Validation_Results.md. The old staging repeat was accepted from operator confirmation, with no second-run artifact or independent post-repeat data verification. That history is not attributed to the Natural Keys packages.

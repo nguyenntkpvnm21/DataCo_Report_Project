@@ -1,0 +1,653 @@
+{
+  "basis": "Offline artifact/content checks only",
+  "checks": [
+    {
+      "check": "Three required validation sheets",
+      "passed": true
+    },
+    {
+      "check": "Question sheet headers",
+      "passed": true
+    },
+    {
+      "check": "Q01 / 5.2.1 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q02 / 5.2.2 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q03 / 5.2.3 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q04 / 5.2.4 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q05 / 5.2.5 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q06 / 5.2.6 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q07 / 5.2.7 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q08 / 5.2.8 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q09 / 5.2.9 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Q10 / 5.2.10 complete official specification",
+      "passed": true
+    },
+    {
+      "check": "Historical staging scope is explicit",
+      "passed": true
+    },
+    {
+      "check": "Historical staging headers retained",
+      "passed": true
+    },
+    {
+      "check": "Historical repeat confirmation scope retained",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text D8",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text D9",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text D10",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text D11",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text E8",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text E9",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text E10",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text E11",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text F8",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text F9",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text F10",
+      "passed": true
+    },
+    {
+      "check": "Exact historical money text F11",
+      "passed": true
+    },
+    {
+      "check": "All original workbook ZIP parts retained",
+      "passed": true
+    },
+    {
+      "check": "Styles comments formulas and unrelated parts preserved",
+      "passed": true
+    },
+    {
+      "check": "Every retained staging observation preserved",
+      "passed": true
+    },
+    {
+      "check": "Ninety unique contexts across seven groups",
+      "passed": true
+    },
+    {
+      "check": "SSAS headers retained",
+      "passed": true
+    },
+    {
+      "check": "SV-01-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-07 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-01-08 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-02-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-07 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-08 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-09 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-10 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-11 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-12 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-13 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-03-14 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-04-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-07 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-08 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-09 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-10 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-11 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-12 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-13 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-14 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-15 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-05-16 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-07 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-08 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-09 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-10 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-11 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-12 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-13 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-14 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-15 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-16 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-17 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-18 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-19 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-20 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-21 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-22 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-23 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-24 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-25 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-26 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-27 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-28 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-29 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-06-30 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-01 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-02 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-03 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-04 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-05 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-06 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-07 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-08 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-09 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "SV-07-10 reference and evidenced status",
+      "passed": true
+    },
+    {
+      "check": "No unmatched or failed saved comparisons",
+      "passed": true
+    },
+    {
+      "check": "Source hash and official revision",
+      "passed": true
+    },
+    {
+      "check": "Ten dimension baselines",
+      "passed": true
+    },
+    {
+      "check": "All offline source checks passed",
+      "passed": true
+    },
+    {
+      "check": "Ten business MDX SELECT statements",
+      "passed": true
+    },
+    {
+      "check": "Q01 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q01 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q02 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q02 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q03 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q03 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q04 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q04 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q05 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q05 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q06 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q06 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q07 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q07 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q08 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q08 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q09 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q09 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q10 official measure names in MDX",
+      "passed": true
+    },
+    {
+      "check": "Q10 cancellation filter scope",
+      "passed": true
+    },
+    {
+      "check": "Q02 uses whole analytical-scope default member",
+      "passed": true
+    },
+    {
+      "check": "Q03 ten products by after-discount sales",
+      "passed": true
+    },
+    {
+      "check": "Q04 category sales/profit/margin without mandatory median flag",
+      "passed": true
+    },
+    {
+      "check": "Q08 Region threshold and descending rate",
+      "passed": true
+    },
+    {
+      "check": "Natural-key schema: eleven tables eleven PK eleven FK zero IDENTITY one CHECK",
+      "passed": true
+    },
+    {
+      "check": "Three named measure groups",
+      "passed": true
+    },
+    {
+      "check": "Fourteen base and five calculated measures",
+      "passed": true
+    },
+    {
+      "check": "Eight database dimensions and nine cube roles",
+      "passed": true
+    },
+    {
+      "check": "Delivery measures unrelated to Product and suppressed",
+      "passed": true
+    },
+    {
+      "check": "Load_Dimensions_NaturalKeys CRLF and 53-column source metadata",
+      "passed": true
+    },
+    {
+      "check": "Load_Dimensions_NaturalKeys has no staging or Derived Column",
+      "passed": true
+    },
+    {
+      "check": "Load_FactOrderItem_NaturalKeys CRLF and 53-column source metadata",
+      "passed": true
+    },
+    {
+      "check": "Load_FactOrderItem_NaturalKeys has no staging or Derived Column",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "checks_passed": 160,
+  "saved_status_counts": {
+    "PASS (saved evidence)": 25,
+    "PARTIAL (saved display)": 21,
+    "NOT VERIFIED": 44
+  },
+  "runtime_executed": false
+}

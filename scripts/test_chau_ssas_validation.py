@@ -11,7 +11,8 @@ import re
 import tempfile
 import unittest
 from zipfile import ZipFile
-from openpyxl import load_workbook
+from xlsx_parts import Book
+from validation_evidence import evaluate
 from chau_compare_ssas import compare
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -79,20 +80,45 @@ class SavedArtifactChecks(unittest.TestCase):
     def test_existing_workbook_parts_preserved(self):
         evidence=json.loads((ROOT/'reports/ssas_validation/workbook_preservation.json').read_text())
         preserved=evidence['preserved_input_parts_sha256']
-        self.assertIn('xl/worksheets/sheet1.xml',preserved)
-        self.assertIn('xl/worksheets/sheet2.xml',preserved)
+        self.assertIn('xl/styles.xml',preserved)
         with ZipFile(ROOT/'reports/DataCo_Analysis_Validation.xlsx') as workbook:
+            self.assertEqual(set(workbook.namelist()),set(evidence['original_part_set']))
             for part,expected in preserved.items():
                 self.assertEqual(hashlib.sha256(workbook.read(part)).hexdigest(),expected,part)
 
     def test_no_fake_cube_results(self):
-        w=load_workbook(ROOT/'reports/DataCo_Analysis_Validation.xlsx');s=w['SSAS Validation']
-        self.assertEqual(w.sheetnames,['Q01-Q10','Staging Validation','SSAS Validation'])
-        for row in range(5,s.max_row+1):
-            self.assertIsNone(s.cell(row,6).value);self.assertIsNone(s.cell(row,7).value)
-            self.assertEqual(s.cell(row,8).value,'Blocked')
-        self.assertEqual(s['E8'].value,'36784735.013379846')
-        w.close()
+        book=Book(ROOT/'reports/DataCo_Analysis_Validation.xlsx');sheet=book.cells('SSAS Validation')
+        refs=json.loads((ROOT/'reports/ssas_validation/reference_tests.json').read_text())['tests']
+        obs=json.loads((ROOT/'reports/ssas_validation/saved_observations.json').read_text())['observations']
+        lookup={r['test_id']:r for r in obs}
+        for row,ref in enumerate(refs,5):
+            result=evaluate(ref,lookup.get(ref['test_id']))
+            self.assertEqual(sheet[f'H{row}'],result['conclusion'])
+            self.assertEqual(sheet.get(f'F{row}'),result['ssas_result'])
+        self.assertEqual(sheet['E8'],'36784735.013379846')
+
+    def test_rounded_money_is_partial_not_exact_pass(self):
+        refs=json.loads((ROOT/'reports/ssas_validation/reference_tests.json').read_text())['tests']
+        obs=json.loads((ROOT/'reports/ssas_validation/saved_observations.json').read_text())['observations']
+        ref=next(r for r in refs if r['test_id']=='SV-01-04')
+        observed=next(r for r in obs if r['test_id']==ref['test_id'])
+        self.assertEqual(evaluate(ref,observed)['conclusion'],'PARTIAL (saved display)')
+        self.assertNotEqual(evaluate(ref,observed)['difference'],'0')
+
+    def test_saved_evidence_context_mismatch_is_rejected(self):
+        refs=json.loads((ROOT/'reports/ssas_validation/reference_tests.json').read_text())['tests']
+        obs=json.loads((ROOT/'reports/ssas_validation/saved_observations.json').read_text())['observations']
+        item=copy.deepcopy(obs[0]);item['context_sha256']='wrong'
+        with self.assertRaises(ValueError):evaluate(refs[0],item)
+
+    def test_rebuild_from_tracked_base_preserves_contract(self):
+        import subprocess,sys
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'rebuilt.xlsx'
+            subprocess.run([sys.executable,str(ROOT/'scripts/chau_update_workbook.py'),
+                '--base-revision','HEAD','--output',str(target)],check=True,capture_output=True)
+            rebuilt=Book(target);current=Book(ROOT/'reports/DataCo_Analysis_Validation.xlsx')
+            for sheet in current.sheets:self.assertEqual(rebuilt.cells(sheet),current.cells(sheet))
 
     def test_matching_date_roles_are_distinct(self):
         rows=json.loads((ROOT/'reports/ssas_validation/reference_tests.json').read_text())['tests']
@@ -100,7 +126,7 @@ class SavedArtifactChecks(unittest.TestCase):
         self.assertEqual(len(selected),2);self.assertNotEqual(selected[0]['reference_result'],selected[1]['reference_result'])
 
     def test_sql_reference_is_read_only(self):
-        text=(ROOT/'sql/13_Chau_SSAS_Reference_ReadOnly.sql').read_text()
+        text=(ROOT/'sql/15_Validate_NaturalKeys_ReadOnly.sql').read_text()
         text=re.sub(r'--[^\n]*','',text);text=re.sub(r"N?'(?:''|[^'])*'",'',text)
         self.assertIsNone(re.search(r'\b(CREATE|DROP|TRUNCATE|ALTER|INSERT|UPDATE|DELETE|MERGE|EXEC|EXECUTE|INTO)\b',text,re.I))
 

@@ -1,13 +1,11 @@
-# Q06-Q10 Logical MDX Contracts
+# Official Q01-Q10 MDX
 
-Task 7 is BLOCKED by missing DataCo cube metadata and deployment. No executable `.mdx` is supplied because physical cube, hierarchy, member and measure unique names have not been verified. The contracts below are untested logical drafts. Bind them only after Task 6 records actual metadata. Never present CSV tables as Cube Browser or MDX output.
+Active executable queries: `ssas/analysis/DataCo_Business_Analysis.mdx`. Use catalog DataCo_SSAS_NaturalKeys and cube DataCo, and run one SELECT/WITH block at a time. Separate model-validation demonstrations are in `ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx`.
 
-| Query | Rows and columns | Filter and computation | Order / control file | OLAP demonstration |
-| --- | --- | --- | --- | --- |
-| Q06 | Shipping Mode members; Total Orders, Eligible Orders, Eligible Actual Shipping Days, Average Actual Shipping Days | Default Order Date; totals include canceled; average uses eligible day sum / eligible count | Explicit mode ordering; shipping_baseline.csv | Pivot mode and measures; slice Order Year |
-| Q07 | Shipping Mode members; Late Orders, Eligible Orders, Late Rate | Eligible late / eligible; no global status filter that changes Total Orders elsewhere | Rate descending; retain numerator/denominator; shipping_baseline.csv | Dice year + market + modes |
-| Q08 | Market -> Region -> Country path members; eligible, late, rate | Country ranking after filtering eligible>=100. Region table uses all regions. No accidental global-country collapse | Rate descending, show eligible volume; ties require documented rule; Q08_regions_csv.csv and Q08_countries_csv.csv | Drill down Market/Region/Country and roll up; do not average child rates |
-| Q09 | Order Year-Month members; total, eligible, late, rate | Order Date role; total includes canceled; rate uses eligible | Chronological year-month key; Q09_monthly_csv.csv | Roll up month to quarter/year; slice a year |
-| Q10 | Transaction Type x Market; total, canceled, cancellation rate | All orders; canceled defined by Delivery Status=Shipping canceled | Consistent row/column totals recomputed from counts; Q10_cancellations_csv.csv | Pivot axes and dice time/market |
+`analysis/business_questions.json` governs measures and scope. Q01-Q05 exclude Shipping canceled. Q06-Q10 retain the all-order scope and use the eligibility measures for late rate/average days. Default time is Order Date. Delivery measures have no Product relationship.
 
-For each eventual query save: executable MDX, physical metadata version, endpoint/catalog/cube alias, execution timestamp, exact slicers, exported result table and genuine Cube Browser evidence. Verify same-scope counts first, then ratios with display rounding. Capture cross-tool differences rather than rounding mismatches away. Never guess that logical names such as Late Rate are deployed `[Measures]` names.
+Q02 divides Market and Region sales by the same full analytical-scope total, not by the parent Market subtotal. The existing query and saved evidence use all markets. To redefine scope to selected markets, first apply an SSAS subselect that restricts the cube to those markets, then evaluate the existing default-member denominator in that subcube. Merely reducing the row set keeps the full-cube denominator. Apply identical date/status/external filters; test any filtered variant before reporting its results. Market subtotal rows and Region rows must not be added together.
+
+Q03 uses TOPCOUNT with ten eligible products; a smaller eligible slice must be described explicitly. Extra profit/quantity columns and ProductId tie-breaking are not required. The CSV baseline records whether positions ten and eleven tie. Q04 returns category sales/profit/margin without mandatory median screening. Q08 ranks Region nodes with Eligible Order Count >=100, displaying Market context and both counts. Country-path integrity checks are separate.
+
+Saved MDX images exist for Q01-Q10. Their visible results can be compared with reports/naturalkeys_validation CSV controls. Saved images establish displayed historical results, not all unshown rows, interactive filters or a new runtime execution. Excel Q01-Q02 is in progress alongside the remaining eight questions; Power BI is not started.

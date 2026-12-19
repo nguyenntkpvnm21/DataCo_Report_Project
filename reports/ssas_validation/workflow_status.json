@@ -1,46 +1,158 @@
 {
-  "observed_utc": "2026-12-07T17:09:32.803812+00:00",
-  "assignment": "C1-C3 (latest local SSAS assignment)",
-  "working_head": "85585c59ffd6c88aa30d6099583d1572770a9a33",
-  "approved_reference_revision": "a9a1c95cc2189e6eb3df68014296bdce8e37ce85",
-  "C1": {
-    "english_text_ready": true,
-    "publication": "BLOCKED",
-    "nguyen_review": "PENDING",
-    "google_docs_target": "Existing project document, existing report-allocation tab",
-    "blockers": [
-      "No callable Google Docs connector found.",
-      "Browser access host unavailable.",
-      "Native computer pipe unavailable."
+  "rules_revision": "naturalkeys-business-2026-12-20",
+  "architecture": "Natural Keys",
+  "warehouse": "DataCoDW_NaturalKeys",
+  "ssas_catalog": "DataCo_SSAS_NaturalKeys",
+  "working_document_snapshot": "Latest supplied export reviewed; Chapter 1.1-1.2 and updated report allocation already match the Natural Keys architecture.",
+  "runtime_review": {
+    "sql_query_attempted": true,
+    "sql_results_available": false,
+    "sql_limitation": "ODBC 17 encryption/security-package initialization failed before connection.",
+    "ssas_query_attempted": true,
+    "ssas_results_available": false,
+    "ssas_limitation": "Authentication failed before query execution.",
+    "etl_executed": false,
+    "cube_processed_or_deployed": false
+  },
+  "business_questions": [
+    {
+      "question": "Q01",
+      "specification": "Monthly Sales Trend",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "SAVED Q01-Q02; filtered refresh not independently verified",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q01_MDX.png",
+      "manual_image": "docs/images/Q01_SSAS_Manual.png"
+    },
+    {
+      "question": "Q02",
+      "specification": "Sales and Sales Contribution by Market and Region",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "PARTIAL",
+      "manual_limitation": "Sales values visible; Sales Contribution missing.",
+      "excel": "SAVED Q01-Q02; filtered refresh not independently verified",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q02_MDX.png",
+      "manual_image": "docs/images/Q02_SSAS_Manual.png"
+    },
+    {
+      "question": "Q03",
+      "specification": "Top 10 Products by Sales",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "PARTIAL",
+      "manual_limitation": "Unrestricted product list; Top 10 not demonstrated.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q03_MDX.png",
+      "manual_image": "docs/images/Q03_SSAS_Manual.png"
+    },
+    {
+      "question": "Q04",
+      "specification": "Sales and Profitability by Product Category",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q04_MDX.png",
+      "manual_image": "docs/images/Q04_SSAS_Manual.png"
+    },
+    {
+      "question": "Q05",
+      "specification": "Average Order Value by Customer Segment",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q05_MDX.png",
+      "manual_image": "docs/images/Q05_SSAS_Manual.png"
+    },
+    {
+      "question": "Q06",
+      "specification": "Shipping Volume and Delivery Time by Shipping Mode",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q06_MDX.png",
+      "manual_image": "docs/images/Q06_SSAS_Manual.png"
+    },
+    {
+      "question": "Q07",
+      "specification": "Late Delivery Rate by Shipping Mode",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q07_MDX.png",
+      "manual_image": "docs/images/Q07_SSAS_Manual.png"
+    },
+    {
+      "question": "Q08",
+      "specification": "Late Delivery Rate by Region",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q08_MDX.png",
+      "manual_image": "docs/images/Q08_SSAS_Manual.png"
+    },
+    {
+      "question": "Q09",
+      "specification": "Monthly Late Delivery Trend",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q09_MDX.png",
+      "manual_image": "docs/images/Q09_SSAS_Manual.png"
+    },
+    {
+      "question": "Q10",
+      "specification": "Shipping Cancellation Rate by Market and Transaction Type",
+      "workbook": "PASS (offline contract)",
+      "mdx": "PASS (static contract); saved displayed results available",
+      "manual": "SAVED (visible results)",
+      "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
+      "excel": "NOT STARTED (result)",
+      "power_bi": "NOT STARTED",
+      "mdx_image": "docs/images/Q10_MDX.png",
+      "manual_image": "docs/images/Q10_SSAS_Manual.png"
+    }
+  ],
+  "excel_status": "Q01-Q02 have cached connected results; Q03 prepared without results; Q04-Q10 pending",
+  "power_bi_status": "Not started",
+  "mining": {
+    "owner": "Chau",
+    "status": "Classification selected; official experiment artifacts pending",
+    "algorithms": [
+      "Logistic Regression",
+      "Random Forest Classifier"
     ],
-    "fallback": "Complete English sections 1.3-1.5 provided in response; not published."
+    "eligible_orders": 62897,
+    "preliminary_results_basis": "Team-member reported exploration; not independently reproduced final results",
+    "preliminary_reported_metrics": {
+      "rf_classifier_balanced_accuracy": "0.7439",
+      "rf_classifier_roc_auc": "0.769",
+      "rf_regressor_mae_days": "0.665",
+      "rf_regressor_r2": "0.279"
+    }
   },
-  "C2": {
-    "source_checks": "DONE",
-    "actual_project_review": "BLOCKED",
-    "cube_runtime": "BLOCKED",
-    "source_hierarchy_checks": 11
-  },
-  "C3": {
-    "reference_tests": 90,
-    "groups": 7,
-    "ssas_executed": 0,
-    "ssas_passed": 0,
-    "runtime": "BLOCKED"
-  },
-  "runtime_probe": {
-    "observed_utc": "2026-12-07T16:53:14.0182941Z",
-    "local_sql_connect_succeeded": false,
-    "ssas_catalog_count": 2,
-    "exposed_cube_count": 0
-  },
-  "unit_and_artifact_tests": {
-    "run": 15,
-    "failures": 0,
-    "errors": 0,
-    "passed": true
-  },
-  "git_mutations_performed": false,
-  "nguyen_implementation_changed": false,
-  "repository_report_docx_pdf_created": false
+  "legacy_scope": "reports/validation is historical DataCoDW staging/two-fact evidence; no second-run artifact required or created."
 }

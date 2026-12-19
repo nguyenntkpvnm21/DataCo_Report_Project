@@ -1,0 +1,77 @@
+{
+  "basis": "Offline clean-CSV computation; no SQL/SSAS query or ETL execution.",
+  "rules_revision": "naturalkeys-business-2026-12-20",
+  "csv_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "dimensions": {
+    "DimCustomer": 20652,
+    "DimProduct": 118,
+    "DimCategory": 51,
+    "DimDepartment": 11,
+    "DimShippingMode": 4,
+    "DimTransactionType": 4,
+    "DimOrderStatus": 9,
+    "DimDeliveryStatus": 4,
+    "DimDate": 1133,
+    "DimDestination": 3772
+  },
+  "financial_full": {
+    "LineCount": 180519,
+    "DistinctOrderId": 65752,
+    "Quantity": 384079,
+    "SalesBeforeDiscount": "36784735.013379846",
+    "DiscountAmount": "3730378.402592569",
+    "SalesAfterDiscount": "33054402.380216615",
+    "ProfitAmount": "3966902.974050357"
+  },
+  "financial_main_sales": {
+    "LineCount": 172765,
+    "DistinctOrderId": 62897,
+    "Quantity": 367591,
+    "SalesBeforeDiscount": "35214429.653478296",
+    "DiscountAmount": "3569808.322443083",
+    "SalesAfterDiscount": "31644665.075944044",
+    "ProfitAmount": "3806420.633869131"
+  },
+  "delivery": {
+    "OrderCount": 65752,
+    "CanceledOrderCount": 2855,
+    "EligibleOrderCount": 62897,
+    "LateOrderCount": 36048,
+    "NonLateOrderCount": 26849,
+    "ActualShippingDays": 230191,
+    "ScheduledShippingDays": 192931,
+    "EligibleActualShippingDays": 220235,
+    "LateDeliveryRate": "0.5731274941571140117970650428",
+    "AverageActualShippingDays": "3.501518355406458177655532060",
+    "ShippingCancellationRate": "0.04342073244920306606643143935"
+  },
+  "negative_profit_rows": 33784,
+  "q02_central_africa_full_scope_share": "0.008919724456415324776360201409",
+  "q02_central_africa_africa_only_scope_share": "0.1423996363769373877946011480",
+  "q03_boundary_tie": false,
+  "q03_rank10": {
+    "ProductId": 1351,
+    "ProductName": "Dell Laptop",
+    "SalesAfterDiscount": "572527.5"
+  },
+  "q03_rank11": {
+    "ProductId": 1349,
+    "ProductName": "Web Camera",
+    "SalesAfterDiscount": "228131.1190802"
+  },
+  "checks": {
+    "source_shape_and_unique_item_grain": true,
+    "order_attribute_consistency": true,
+    "exact_full_financial_baseline": true,
+    "exact_main_sales_baseline": true,
+    "order_delivery_baseline": true,
+    "ten_dimension_populations": true,
+    "source_crlf_and_hidden_labels": true,
+    "negative_profit_preserved": true,
+    "q02_entire_scope_denominator": true,
+    "q03_ten_products_and_boundary_checked": true,
+    "q04_aggregate_margin": true,
+    "q08_region_threshold_and_ranking": true
+  },
+  "passed": true
+}

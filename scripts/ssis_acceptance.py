@@ -1,8 +1,8 @@
-"""Reconcile all 32 staging fields and captured live SQL; no database writes.
+"""Historical DataCoDW comparator: 32 staging fields and retained SQL.
 
 python scripts/ssis_acceptance.py --write-hash-query
 powershell -File scripts/ssis_capture.ps1 -Label after_run1 -HashQueryFile sql/12_Staging_32Field_Hashes.sql
-python scripts/ssis_acceptance.py --finalize
+python scripts/ssis_acceptance.py --verify-stored
 """
 from __future__ import annotations
 import argparse
@@ -165,128 +165,21 @@ def validate_snapshot(snapshot,baseline,hashes,require_clean=True):
     return checks
 
 
-def patch_workbook(updates):
-    path=ROOT/'reports/DataCo_Analysis_Validation.xlsx'
-    with ZipFile(path) as z:parts={name:z.read(name) for name in z.namelist()};infos=z.infolist()
-    for sheet,values in updates.items():
-        root=ET.fromstring(parts[sheet]);data=root.find(TAG('sheetData'));rows={int(r.attrib['r']):r for r in data}
-        for address,value in values.items():
-            rn=int(''.join(filter(str.isdigit,address)))
-            if rn not in rows:rows[rn]=ET.SubElement(data,TAG('row'),{'r':str(rn)})
-            row=rows[rn];cell=next((c for c in row if c.attrib.get('r')==address),None)
-            if cell is None:cell=ET.SubElement(row,TAG('c'),{'r':address})
-            for child in list(cell):cell.remove(child)
-            cell.attrib.pop('t',None)
-            if isinstance(value,(int,float)):
-                ET.SubElement(cell,TAG('v')).text=str(value)
-            elif value is not None:
-                cell.set('t','inlineStr');text=ET.SubElement(ET.SubElement(cell,TAG('is')),TAG('t'));text.text=str(value)
-                text.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
-        def colnum(c):
-            n=0
-            for ch in ''.join(filter(str.isalpha,c.attrib['r'])):n=n*26+ord(ch)-64
-            return n
-        for row in data:row[:]=sorted(row,key=colnum)
-        data[:]=sorted(data,key=lambda r:int(r.attrib['r']))
-        parts[sheet]=ET.tostring(root,encoding='utf-8',xml_declaration=True)
-    temp=path.with_suffix('.tmp.xlsx')
-    with ZipFile(temp,'w',ZIP_DEFLATED) as z:
-        for info in infos:z.writestr(info,parts[info.filename])
-    temp.replace(path)
-    manifest=json.loads((ROOT/'reports/validation/workbook_structure_sha256.json').read_text(encoding='utf-8'))
-    with ZipFile(path) as b:
-        unrelated=all(hashlib.sha256(b.read(p)).hexdigest()==sha for p,sha in manifest['unchanged_parts'].items())
-        assert set(b.namelist())==set(manifest['unchanged_parts'])|{'xl/worksheets/sheet1.xml','xl/worksheets/sheet2.xml'} and unrelated
-    (ROOT/'reports/validation/workbook_verification.json').write_text(json.dumps({
-        'q02_q03_q04_specification_applied':True,'two_original_sheets_preserved':True,
-        'styles_comments_and_all_unrelated_package_parts_byte_identical':unrelated,
-        'money_stored_as_exact_nine_place_decimal_strings':True},indent=2),encoding='utf-8')
-
-
-def finalize_workbook(baseline,snapshot,checks,completed_runs=0):
-    evidence='Verified first-run SQL: reports/validation/ssis_acceptance/'+snapshot['label']+'.json'
-    cells={'A1':'DATACO | SSIS ACCEPTANCE - FIRST-RUN DATA AND CONFIRMED REPEAT',
-           'A2':evidence+'. Both executions confirmed by the operator. Repeat-run success is attested; data after the repeat was not independently checked.'}
-    money_rows={8,9,10,11,15,16,17,18}
-    values=baseline['financial_full']+baseline['financial_main_sales']+baseline['shipping']['Total'][:6]
-    for row,value in enumerate(values,5):
-        observed=format(value,'.9f') if row in money_rows else float(value) if isinstance(value,Decimal) else value
-        cells.update({f'D{row}':observed,f'E{row}':observed,f'F{row}':'0.000000000' if row in money_rows else 0,f'G{row}':'PASS (run 1 SQL)',f'H{row}':evidence})
-    for row in range(28,33):cells[f'H{row}']='CSV and first-run SQL match; exact binary mode labels verified.'
-    old=json.loads((ROOT/'reports/validation/baseline.json').read_text())
-    for row,record in enumerate(old['comparisons'],36):
-        # Every historic comparison now has a matching direct SQL result after the corrected runs.
-        value=record['csv'];money=record['metric'] in ['Sales before discount','Discount amount','Sales after discount','Recorded profit']
-        cells.update({f'C{row}':'Verified first-run SQL',f'E{row}':format(Decimal(str(value)),'.9f') if money else int(Decimal(str(value))),f'F{row}':'0.000000000' if money else 0,f'G{row}':'PASS (run 1 SQL)',f'H{row}':evidence})
-    for row in range(77,108):
-        cells.update({f'C{row}':'Verified first-run SQL',f'G{row}':'PASS (run 1 SQL)',f'H{row}':evidence})
-        # Existing rows 77-101 are integer shipping numerators; row 107 is main-sales quantity.
-        if row<=101:
-            mode=[*MODES,'Total'][(row-77)//5];idx=[0,1,2,3,6][(row-77)%5]
-            cells.update({f'E{row}':baseline['shipping'][mode][idx],f'F{row}':0})
-        elif row==107:cells.update({f'E{row}':baseline['quantity_main_sales'],f'F{row}':0})
-        else:cells.update({f'D{row}':0,f'E{row}':0,f'F{row}':0})
-    cells.update({'B106':'Successful Master_ETL repeat','C106':'Operator confirmation',
-                  'D106':'Success required','E106':'Success confirmed' if completed_runs>=2 else 'Not confirmed',
-                  'F106':None,'G106':'ACCEPTED (operator confirmation)' if completed_runs>=2 else 'NOT ACCEPTED',
-                  'H106':'The operator confirmed all three tasks succeeded in Visual Studio Development. No separate second-run artifact is retained; post-second-run data was not independently verified.'})
-    q={
-        'A2':'Technical analysis specification. Financial and shipping controls use the same clean CSV and agreed filters. Q02/Q03/Q04 rules are finalized.',
-        'G6':'Sales Share = group SUM(Order Item Total) / selected-scope SUM(Order Item Total). Market comparison: selected markets total. Region comparison inside a market: selected regions total within that market. Profit Share is not the primary share measure.',
-        'H6':'Numerator and denominator share Order Date, external filters, and exclusion of Shipping canceled. Remove only the current comparison-row filter; retain selected members and parent market.',
-        'I6':'Market / Region | Sales Value | Profit | Sales Share; sort by Sales Value descending. Primary share is after-discount sales.',
-        'L6':'DECIDED: after-discount sales share; selected markets, or selected regions within the current market. Zero denominator returns blank.',
-        'I7':'Exactly 10 products: Sales Value descending, then ProductId ascending; include ProductId, Product Name, Sales Value, Profit and Quantity.',
-        'L7':'DECIDED: deterministic secondary ascending ProductId; the full agreed dataset has 118 products. A slice with fewer than 10 eligible products must be reported explicitly rather than inventing products.',
-        'G8':'For categories with SUM(Order Item Total)>0 in the current filtered scope: Margin = SUM(Profit)/SUM(Order Item Total). High sales: Sales Value >= median category Sales Value. Low margin: Margin < median category Margin. Flag only categories meeting both conditions.',
-        'H8':'Recompute both medians within the same selected scope and exclude Shipping canceled. The same positive-sales category population is used for both medians.',
-        'L8':'DECIDED: project screening rule, not an industry benchmark. Retain negative profit. Categories outside the positive-sales population are not classified by this rule.',
-        'L9':'Physical analytical measure names and the distinct-count implementation must follow this specification.',
-        'K11':'Late Orders <= Eligible Orders; rate within [0,1]. Recalculate overall rate from total numerator and denominator and reconcile with the retained baseline.',
-        'A17':'Source: clean CSV at d0c66bc, verified by SHA-256 and full 32-field CSV-staging comparison. Logical measure names are documented independently of implementation names.',
-        'A22':'For each question retain Analysis Setup, Results and Findings. Use identical source definitions and filter contexts when comparing results.',
-        'A23':'Source: agreed DataCo analytical requirements. This sheet defines calculations; retained first-run SQL observations are on Staging Validation.',
-    }
-    patch_workbook({'xl/worksheets/sheet1.xml':q,'xl/worksheets/sheet2.xml':cells})
-
-
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--write-hash-query',action='store_true');parser.add_argument('--finalize',action='store_true')
+    parser=argparse.ArgumentParser(description='Historical DataCoDW staging evidence verifier; not the Natural Keys pipeline.')
+    parser.add_argument('--verify-stored',action='store_true')
+    parser.add_argument('--finalize',action='store_true',help='Retired: use chau_update_workbook.py for the current workbook.')
+    parser.add_argument('--write-hash-query',action='store_true')
     args=parser.parse_args()
+    if args.finalize:parser.error('Historical finalization is retired. Use python scripts/chau_update_workbook.py.')
     if args.write_hash_query:write_hash_query()
-    if not args.finalize:return
-    baseline,hashes=csv_baseline();before=json.loads((OUT/'before_repair.json').read_text());checks=[]
-    prior=json.loads((OUT/'acceptance_summary.json').read_text(encoding='utf-8'))
-    criteria=prior['acceptance_criteria']
-    assert criteria=={'data_evidence':'verified_first_run_sql_and_fingerprints','repeat_execution_basis':'operator_confirmation','second_run_artifacts_required':False}
-    execution=prior['execution_status']
-    confirmed=lambda r: r.get('status')=='success' and r.get('basis')=='operator_confirmation' and r.get('configuration')=='Development' and r.get('all_three_tasks_succeeded') is True
-    completed=sum(confirmed(execution[k]) for k in ['first_run','repeat_run'])
-    assert execution['repeat_run']['post_run_data_verified'] is False
-    labels=['after_run1']
-    for label in labels:
-        snap=json.loads((OUT/(label+'.json')).read_text());part=validate_snapshot(snap,baseline,hashes)
-        part.append({'check':'Original member keys and every fact ShippingModeKey preserved','passed':snap['shipping_fk_sha256']==before['shipping_fk_sha256'] and [(r['ShippingModeKey']) for r in tables(snap,'ShippingModeKey')[0]]==[(r['ShippingModeKey']) for r in tables(before,'ShippingModeKey')[0]],'detail':snap['shipping_fk_sha256']})
-        checks.extend(dict(c,run=label) for c in part)
-    data_passed=all(c['passed'] for c in checks)
-    package=ROOT/'ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx'
-    original=subprocess.check_output(['git','show','85585c5:ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx'],cwd=ROOT).decode('utf-8')
-    expected=original.replace('DTS:HeaderRowDelimiter="_x000A_"','DTS:HeaderRowDelimiter="_x000D__x000A_"').replace('DTS:ColumnDelimiter="_x000A_"','DTS:ColumnDelimiter="_x000D__x000A_"')
-    metadata_preserved=package.read_text(encoding='utf-8').rstrip('\n')==expected.rstrip('\n')
-    checks.append({'check':'Only the two CRLF delimiters changed; source metadata and mappings preserved','passed':metadata_preserved,'detail':'Compared against 85585c5 package text, ignoring terminal newline only.'})
-    build_log=(OUT/'build.log').read_text(encoding='utf-8-sig')
-    build_succeeded='0 failed' in build_log and ('1 succeeded' in build_log or 'Build complete' in build_log)
-    data_passed=all(c['passed'] for c in checks)
-    summary={'observed_utc':datetime.now(timezone.utc).isoformat(),'csv_sha256':baseline['csv_sha256'],'latest_capture':labels[-1],
-             'data_evidence_observed_utc':snap['observed_utc'],'acceptance_criteria':criteria,'execution_status':execution,
-             'checks':checks,'build_succeeded':build_succeeded,'successful_master_runs':completed,'execution_confirmation_basis':'operator_confirmation',
-             'data_checks_passed':data_passed,'second_run_data_verified':False,
-             'passed':build_succeeded and data_passed and completed==2,'baseline':baseline,
-             'acceptance_scope':'First-run SQL and fingerprints verified; repeat execution accepted from operator confirmation. No post-repeat data comparison was performed.'}
-    (OUT/'acceptance_summary.json').write_text(json.dumps(summary,indent=2,default=str),encoding='utf-8')
-    if not summary['passed']:raise AssertionError('Acceptance conditions not met: '+str([c for c in checks if not c['passed']]))
-    finalize_workbook(baseline,snap,checks,completed)
-    print(f'First-run data checks passed: {len(checks)}. Operator-confirmed executions: {completed}/2. Acceptance: {summary["passed"]}. No post-repeat data verification.')
+    if args.verify_stored:
+        baseline,hashes=csv_baseline()
+        snapshot=json.loads((OUT/'after_run1.json').read_text())
+        checks=validate_snapshot(snapshot,baseline,hashes)
+        assert checks and all(c['passed'] for c in checks)
+        print(json.dumps({'scope':'Historical DataCoDW staging / two-fact implementation',
+            'offline_checks_passed':len(checks),'new_sql_executed':False,'new_etl_executed':False}))
 
 
 if __name__=='__main__':main()

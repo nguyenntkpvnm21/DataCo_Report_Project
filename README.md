@@ -237,9 +237,9 @@ The December 18 group task uses the same ten questions across SSAS Manual, MDX, 
 - Q01–Q05 exclude Shipping canceled.
 - Q06–Q09 use the order-level and eligible-order measures without an additional Delivery Status filter.
 - Q10 includes all orders to preserve the correct cancellation denominator.
-- Q02 uses the selected grand total for contribution percentages, not the subtotal of each parent market.
-- Q03 ranks products in the selected non-canceled sales scope.
-- Q08 interpretation considers eligible-order volume alongside rates.
+- Q02 uses the entire selected analytical market-scope total. The shipped full-scope MDX uses the hierarchy default member; selected-market variants need a subselect, since an axis-only restriction does not redefine that denominator. See `analysis/mdx/README.md`.
+- Q03 returns ten eligible products by sales; profit/quantity and ProductId tie-breaking are optional. The current CSV has no rank-10/rank-11 tie. Q04 requires sales/profit/margin without mandatory median screening.
+- Q08 ranks Region nodes with at least 100 Eligible Orders, displays Market context and ranks by late rate descending. Country ranking is not required.
 
 MDX validation includes NON EMPTY, MEMBERS, CrossJoin, TOPCOUNT, GENERATE, DRILLDOWNLEVEL and EXCEPT as demonstrated in Chapter 4. Business-analysis MDX queries are distinct from the cube-validation queries.
 
@@ -257,20 +257,15 @@ The Power BI report must demonstrate Matrix, Table and Chart visuals. Excel Pivo
 
 Châu performs the entire data mining experiment independently in Python using the cleaned CSV. No SSIS or SSAS installation is required on Châu's machine for this workstream.
 
-Use one observation per order and exclude orders with Delivery Status = Shipping canceled. The expected eligible population is 62,897 orders before mining-specific validation. Check target distributions, class imbalance, delay duration and data leakage before final selection.
+Use one observation per order and exclude Delivery Status = Shipping canceled (62,897 eligible orders). **Classification is the selected official task**, comparing **Logistic Regression and Random Forest Classifier**, both owned by Châu.
 
-| Direction to investigate | Prediction task | Candidate algorithms |
-| --- | --- | --- |
-| Classification | Predict whether an eligible order is late | Logistic Regression and Random Forest Classifier |
-| Regression | Predict the number of days an eligible order is delayed | Linear Regression and Random Forest Regressor |
+Exploration considered classification and regression. Châu reported preliminary Random Forest classifier Balanced Accuracy 74.39% and ROC-AUC 0.769, and regressor MAE 0.665 days / R-squared 0.279. These are member-reported preliminary findings, not independently reproduced final results. Regression remains selection background, not a second official prediction task.
 
-The two directions are exploratory alternatives, not two separate final projects. Châu performs preliminary investigation and agrees with Nguyên on the final direction and two algorithms. Only the two algorithms in the selected direction constitute the official model comparison. Use a common evaluation population and protocol within that direction, and appropriate metrics; do not directly compare classification accuracy with regression MAE.
-
-The detailed experiment and acceptance plan is documented in `DataCo_Mining_Review.md`. Final model selection, metrics and figures are recorded in the actual mining artifacts and Chapter 6 when experiments are complete. This README does not assert a model choice or performance result.
+Official work still requires leakage review, order-level preparation, common train/validation/test partitions, a Shipping Mode-only baseline, incremental feature value, validation-only threshold tuning and held-out test evaluation. No final model metrics are inferred from the preliminary report. See `docs/DataCo_Mining_Review.md`.
 
 ## 10. Repository Artifacts and Reproduction
 
-The repository contains or is intended to receive the following final work products. An artifact listed here is a deliverable, not proof that it has already been committed.
+The repository contains or is intended to receive the following technical work products. An artifact listed here is a deliverable, not proof that it has already been committed. The full active/legacy/in-progress classification is in `docs/Repository_Artifacts.md`; current progress is in `docs/Project_Status.md`.
 
 | Artifact | Purpose |
 | --- | --- |
@@ -285,7 +280,9 @@ The repository contains or is intended to receive the following final work produ
 | Power BI .pbix file | Cube-connected business report |
 | DataCo_Mining_Review.md | Agreed scope, review and experimental plan |
 | Python source, notebooks, figures and results | Data mining deliverables |
-| Final DOCX and PDF report | Submission report |
+| Report on Google Docs | Working report; final DOCX/PDF are exported for Google Drive submission, outside this Git repository |
+
+Current Excel OLAP progress: Q01-Q02 have saved results; Q03-Q10 are unfinished. Power BI is not started. The three local Excel artifacts remain untracked until reviewed for publication.
 
 ### Local setup
 
@@ -298,7 +295,7 @@ Required tools include SQL Server Database Engine, SSIS, SSAS in Multidimensiona
 5. Verify that the project DSV contains OrderDelivery as a Named Query. No second physical fact or SQL Server view named OrderDelivery is required. Build, deploy and process the final cube.
 6. Run the Natural Keys validation MDX statements, then the Q01–Q10 business-analysis queries. Connect the query window to DataCo_SSAS_NaturalKeys and select the DataCo cube.
 7. Connect Excel and Power BI to that same deployed cube and compare results using the approved filters and measures.
-8. Run the Python experiment independently with the cleaned dataset, following its documented configuration.
+8. Reproduce the offline controls using `docs/Chau_Validation_Run_Guide.md`. The separate mining experiment is owned by Châu; its official model artifacts are still pending.
 
 Excel and Power BI reports connect to a local Analysis Services instance in Nguyên's working environment. To refresh live data on another computer, an accessible instance with the corresponding cube and compatible connection settings is required. Copying the report files alone does not deploy the cube.
 

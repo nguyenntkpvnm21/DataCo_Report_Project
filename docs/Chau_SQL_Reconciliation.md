@@ -1,3 +1,7 @@
+# LEGACY: DataCoDW staging SQL reconciliation
+
+Historical DataCoDW staging / two-fact evidence only. Current Natural Keys results and limitations are in `docs/SSIS_Validation_Results.md`; current source expectations are in `reports/naturalkeys_validation/`. This document must not be used as Natural Keys runtime acceptance. Original observations follow.
+
 # DataCo CSV-SQL Reconciliation
 
 ## Evidence basis

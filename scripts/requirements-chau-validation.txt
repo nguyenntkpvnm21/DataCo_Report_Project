@@ -1,4 +1,6 @@
-# Acceptance tested with pandas 3.0.6 and openpyxl 3.1.5.
+# Current CSV/reference controls use pandas; workbook ZIP/XML handling uses the standard library.
 pandas>=3.0,<4
+# Original preparation notebook Excel export (not needed by the current XML updater).
 openpyxl==3.1.5
+# Notebook runner.
 ipython>=8,<10

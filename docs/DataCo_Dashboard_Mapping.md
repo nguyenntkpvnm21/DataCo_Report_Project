@@ -1,29 +1,32 @@
-# DataCo Power BI Dashboard Mapping
+# Power BI Dashboard Mapping
 
-Task 9 is BLOCKED by missing DataCo SSAS deployment and physical fields. Power BI Desktop is installed. No `.pbix`, mock screenshot or fabricated dashboard is supplied. This is an implementation and validation map, not a completed report.
+Owner: Nguyen, all ten questions and Chapter 5. Status: NOT STARTED; no PBIX or Power BI execution result is available. Use the official DataCo cube in DataCo_SSAS_NaturalKeys.
 
-Use Nguyen's actual SSAS Multidimensional cube. Document the connection and physical measure names from Task 6. Prefer shared cube calculations. Do not globally exclude canceled shipments from the Power BI report.
+| Page | Questions |
+| --- | --- |
+| Sales Overview | Q01-Q02 |
+| Product and Profitability | Q03-Q05 |
+| Shipping Performance | Q06-Q10 |
 
-| Page | QID / visual | Logical fields | Scope / interactions | Validation |
-| --- | --- | --- | --- | --- |
-| Sales Overview | Q01 sales and profit trends | Order Year-Quarter-Month; Sales Value; Profit | Main-sales scope; chronological axis; mark partial 2018 | Month, quarter and year totals reconcile |
-| Sales Overview | Q02 market and region comparison | Destination Market/Region; sales, profit and shares | Main-sales scope; confirmed comparison denominator | Shares reconcile within external filters |
-| Sales Overview | Q05 segment comparison | Customer Segment; Sales Value; Distinct Item Orders; AOV | Same sales/status/date filters on every measure | AOV ratio and distinct count reconcile |
-| Product and Profitability | Q03 Top 10 products | Product ID/Name; Sales Value; Profit; Quantity | Main-sales scope; rank after slicers; documented ties | Product IDs preserved; Top 10 changes with filters |
-| Product and Profitability | Q04 category scatter and table | Category; X sales; Y margin; profit detail | Main-sales scope; high/low thresholds pending agreement | Weighted margin; no unapproved decision labels |
-| Shipping Performance | Q06 volume/time by mode | Total Orders; Eligible Orders; Average Actual Shipping Days | Include canceled in total; average eligible only | Exact numerators and denominators match controls |
-| Shipping Performance | Q07 rate by mode | Shipping Mode; Late Rate; late and eligible tooltips | Eligible-only ratio | Match shipping_baseline.csv |
-| Shipping Performance | Q08 geographic ranking | Market/Region/Country path; rate and eligible volume | Country eligible>=100 after slicers; regional view retains all regions | Threshold and complete geographic identity tested |
-| Shipping Performance | Q09 monthly trend | Order Year-Month; total/eligible/late; rate | Chronological order; denominator in tooltip | Match monthly CSV and cube |
-| Shipping Performance | Q10 cancellation matrix | Type x Market; Cancellation Rate; total/canceled tooltips | All orders; Delivery Status cancellation definition | Grand total=2855/65752; no mean of cell rates |
+## Visual contract
 
-## Interaction and validation contract
+| Question | Visual | Measures and analytical scope |
+| --- | --- | --- |
+| Q01 | Monthly line chart and order-count table | Sales After Discount; Distinct Orders. Order Date default; exclude Delivery Status = Shipping canceled. |
+| Q02 | Market/Region matrix and sales-contribution chart | Sales After Discount; Sales Contribution. Order Date default; exclude Delivery Status = Shipping canceled. |
+| Q03 | Top 10 product bar chart | Sales After Discount. Order Date default; exclude Delivery Status = Shipping canceled. |
+| Q04 | Category sales/profit/margin table and scatter chart | Sales After Discount; Profit Amount; Profit Margin. Order Date default; exclude Delivery Status = Shipping canceled. |
+| Q05 | Customer-segment AOV comparison | Sales After Discount; Distinct Orders; Average Order Value. Order Date default; exclude Delivery Status = Shipping canceled. |
+| Q06 | Mode order-volume chart and eligible shipping-time table | Order Count; Eligible Order Count; Average Actual Shipping Days. Order Date default; no global Delivery Status exclusion. Eligibility is defined inside the measures. |
+| Q07 | Late rate by mode chart with both counts | Eligible Order Count; Late Order Count; Late Delivery Rate. Order Date default; no global Delivery Status exclusion. Eligibility is defined inside the measures. |
+| Q08 | Region ranking with Market context and eligible/late counts | Eligible Order Count; Late Order Count; Late Delivery Rate. Order Date default; no global Delivery Status exclusion. Eligibility is defined inside the measures. |
+| Q09 | Monthly late-rate and eligible-order trend | Eligible Order Count; Late Order Count; Late Delivery Rate. Order Date default; no global Delivery Status exclusion. Eligibility is defined inside the measures. |
+| Q10 | Market x Transaction Type cancellation matrix | Order Count; Canceled Order Count; Shipping Cancellation Rate. Order Date default; no global Delivery Status exclusion. Eligibility is defined inside the measures. |
 
-- Shared time filters use Order Date. Shipping Date is reserved for explicitly separate analysis.
-- Keep Product/Category slicers on product/sales views and disable unsupported delivery interactions. An unchanged shipping number must not appear product-filtered.
-- Apply main-sales cancellation exclusion to sales visuals/pages, not the global report. Q10 must retain canceled orders.
-- Recompute rates and margins from cube numerators/denominators; undefined denominators return blank.
-- Test an unfiltered view and one representative year/market/mode slice against cube, MDX and native Excel. Independently calculated CSV tables are controls, not cross-tool execution evidence.
-- Use English visual titles, labels, number formats and tooltips. State source monetary units without assuming USD. Do not compare partial 2018 to full years as equivalent periods.
+Demonstrate Matrix, Table and Chart across the report. Q05 belongs to Product and Profitability. Do not apply a report-wide Shipping canceled exclusion: Q10 requires canceled orders and an all-order denominator. Q01-Q05 sales visuals exclude Delivery Status = Shipping canceled; do not substitute Order Status.
 
-Save `.pbix` and genuine full-page/detail screenshots only after actual connection and execution. Record QID-to-visual names and filters. Reopen with documented connection instructions, test slicer and cross-highlighting behavior, and supply Q01-Q05 outputs to Nguyen. No report prose is drafted now.
+Use cube AOV, Profit Margin and delivery ratios. Sales Contribution is a query-scoped member in the business MDX and an Excel grand-total display calculation; it is not one of the five deployed calculated cube measures. Implement an equivalent supported report calculation for the chosen connection mode and validate it before marking Q02 complete. Its denominator preserves the selected market/time/other analysis scope while removing the comparison row, and never becomes the parent-market subtotal merely because a Region is displayed.
+
+Product/Category interactions apply only to supported item-level measures. Keep them off delivery visuals because Order Delivery has no Product relationship. Apply Q08 >=100 at Region level after slicers, retain Market identity and distinguish hierarchical order from rate ranking. Q03 must show ten unique eligible products where enough exist; log any boundary tie.
+
+Compare unfiltered and representative filtered views with the same cube and offline expectations; record connection, measure names and exact slicers. Save actual PBIX and screenshots only after implementation. No placeholder or static replacement is a completed Power BI deliverable.

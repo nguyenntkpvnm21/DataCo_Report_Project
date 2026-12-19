@@ -1,136 +1,159 @@
-# 2.6. Source-to-Warehouse Mapping
+# Natural Keys Source-to-Warehouse Mapping
 
-The ETL process reads 32 selected columns from `DataCoSupplyChainDataset_clean.csv` into `dbo.StgDataCo`. Staging retains the original column names for traceability. The selected data is then loaded into eight dimension tables and two fact tables.
+Active schema: `sql/14_Export_DW_NaturalKeys.sql`; database `DataCoDW_NaturalKeys`. Ten dimensions, one physical FactOrderItem, eleven PKs and eleven FKs, no IDENTITY. Dataset: 53 columns; each Flat File Source exposes 32 selected columns. Monetary source values are retained, not recomputed.
 
-Identifiers, financial values, negative profits, zero values, and shipping cancellations are preserved. Financial measures are taken directly from their corresponding source columns.
+## Natural keys and relationships
 
-## 2.6.1. Source and Staging Mapping
+- DimDate.FullDate (DATE) serves OrderDate and ShippingDate roles.
+- CustomerId, ProductId, CategoryId and DepartmentId are their dimension business keys.
+- DimDestination PK uses Market, OrderRegion, OrderCountry, OrderState and OrderCity together.
+- ShippingMode, TransactionType, OrderStatus and DeliveryStatus use their text labels as PKs.
+- DimCategory.DepartmentId -> DimDepartment; DimProduct.CategoryId -> DimCategory.
+- FactOrderItem has nine FK constraints: two Date roles, Customer, Product, composite Destination and four label dimensions. Its PK is OrderItemId; OrderId repeats normally.
 
-The column names in the cleaned CSV and staging table are identical.
+## Direct source mappings
 
-| CSV / staging column | Staging SQL type | Warehouse destination |
+| CSV field | Warehouse destination | Rule |
 | --- | --- | --- |
-| `Order Item Id` | `INT` | `FactOrderItem.OrderItemId` |
-| `Order Id` | `INT` | `FactOrderItem.OrderId`; `FactOrderDelivery.OrderId` |
-| `Customer Id` | `INT` | `DimCustomer.CustomerId` |
-| `Customer Segment` | `NVARCHAR(100)` | `DimCustomer.CustomerSegment` |
-| `Customer City` | `NVARCHAR(100)` | `DimCustomer.CustomerCity` |
-| `Customer State` | `NVARCHAR(100)` | `DimCustomer.CustomerState` |
-| `Customer Country` | `NVARCHAR(100)` | `DimCustomer.CustomerCountry` |
-| `Product Card Id` | `INT` | `DimProduct.ProductId` |
-| `Product Name` | `NVARCHAR(100)` | `DimProduct.ProductName` |
-| `Category Id` | `INT` | `DimProduct.CategoryId` |
-| `Category Name` | `NVARCHAR(100)` | `DimProduct.CategoryName` |
-| `Department Id` | `INT` | `DimProduct.DepartmentId` |
-| `Department Name` | `NVARCHAR(100)` | `DimProduct.DepartmentName` |
-| `order date (DateOrders)` | `DATETIME2(0)` | Date component matched to `DimDate.FullDate` for `OrderDateKey` in both facts |
-| `shipping date (DateOrders)` | `DATETIME2(0)` | Date component matched to `DimDate.FullDate` for `ShippingDateKey` in both facts |
-| `Market` | `NVARCHAR(100)` | `DimDestination.Market` |
-| `Order Region` | `NVARCHAR(100)` | `DimDestination.OrderRegion` |
-| `Order Country` | `NVARCHAR(100)` | `DimDestination.OrderCountry` |
-| `Order State` | `NVARCHAR(100)` | `DimDestination.OrderState` |
-| `Order City` | `NVARCHAR(100)` | `DimDestination.OrderCity` |
-| `Shipping Mode` | `NVARCHAR(100)` | `DimShippingMode.ShippingMode` |
-| `Type` | `NVARCHAR(100)` | `DimTransactionType.TransactionType` |
-| `Order Status` | `NVARCHAR(100)` | `DimOrderStatus.OrderStatus` |
-| `Delivery Status` | `NVARCHAR(100)` | `DimDeliveryStatus.DeliveryStatus`; cancellation and eligibility indicators |
-| `Days for shipping (real)` | `INT` | `FactOrderDelivery.ActualShippingDays` |
-| `Days for shipment (scheduled)` | `INT` | `FactOrderDelivery.ScheduledShippingDays` |
-| `Late_delivery_risk` | `BIT` | Used to derive `FactOrderDelivery.LateOrderCount` |
-| `Order Item Quantity` | `INT` | `FactOrderItem.Quantity` |
-| `Sales` | `DECIMAL(19,9)` | `FactOrderItem.SalesBeforeDiscount` |
-| `Order Item Discount` | `DECIMAL(19,9)` | `FactOrderItem.DiscountAmount` |
-| `Order Item Total` | `DECIMAL(19,9)` | `FactOrderItem.SalesAfterDiscount` |
-| `Order Profit Per Order` | `DECIMAL(19,9)` | `FactOrderItem.ProfitAmount` |
+| Order Item Id | FactOrderItem.OrderItemId | INT primary key; one line item |
+| Order Id | FactOrderItem.OrderId | INT; distinct count for orders |
+| Customer Id | DimCustomer.CustomerId; FactOrderItem.CustomerId | INT natural key |
+| Customer Segment / City / State / Country | DimCustomer.CustomerSegment / CustomerCity / CustomerState / CustomerCountry | Source descriptors by CustomerId |
+| Product Card Id | DimProduct.ProductId; FactOrderItem.ProductId | INT natural key |
+| Product Name | DimProduct.ProductName | Source label |
+| Category Id / Category Name | DimCategory.CategoryId / CategoryName; DimProduct.CategoryId | Natural key and snowflake parent |
+| Department Id / Department Name | DimDepartment.DepartmentId / DepartmentName; DimCategory.DepartmentId | Natural key and snowflake parent |
+| order date (DateOrders) | FactOrderItem.OrderDate | Convert timestamp to DATE; references DimDate.FullDate |
+| shipping date (DateOrders) | FactOrderItem.ShippingDate | Convert timestamp to DATE; references DimDate.FullDate |
+| Market / Order Region / Order Country / Order State / Order City | DimDestination and the same five FactOrderItem columns | Complete five-part key; do not use city/country label alone |
+| Shipping Mode | DimShippingMode.ShippingMode; FactOrderItem.ShippingMode | Retain exact label values |
+| Type | DimTransactionType.TransactionType; FactOrderItem.TransactionType | Retain label; distinct from status |
+| Order Status | DimOrderStatus.OrderStatus; FactOrderItem.OrderStatus | Keep CANCELED separate from delivery cancellation |
+| Delivery Status | DimDeliveryStatus.DeliveryStatus; FactOrderItem.DeliveryStatus | Shipping canceled defines analytical eligibility |
+| Order Item Quantity | FactOrderItem.Quantity | INT; additive by item |
+| Sales | FactOrderItem.SalesBeforeDiscount | DECIMAL(19,9); direct source |
+| Order Item Discount | FactOrderItem.DiscountAmount | DECIMAL(19,9); direct source |
+| Order Item Total | FactOrderItem.SalesAfterDiscount | DECIMAL(19,9); direct source |
+| Order Profit Per Order | FactOrderItem.ProfitAmount | DECIMAL(19,9); recorded item profit |
+| Days for shipping (real) | FactOrderItem.ActualShippingDays | INT; deduplicate to order grain before shipping aggregation |
+| Days for shipment (scheduled) | FactOrderItem.ScheduledShippingDays | INT; same order-grain rule |
+| Late_delivery_risk | FactOrderItem.LateDeliveryRisk | BIT; target/outcome, not early-prediction feature |
+| (generated) | FactOrderItem.LineCount | TINYINT default 1; CHECK LineCount=1 |
 
-Text values are converted to Unicode strings. Dates retain their time component in staging and are converted to dates when matching the date dimension. Financial columns retain nine decimal places, without rounding during loading or recalculating source amounts.
+## Implemented SQL column types
 
-The staging table requires non-null values for `Order Item Id`, `Order Id`, `Customer Id`, and `Product Card Id`. Other staging columns allow SQL `NULL`. No additional missing-value imputation is introduced in this ETL stage. Conversion errors and truncation errors are configured to fail the component.
+The following column declarations are extracted from the actual exported schema; all are NOT NULL.
 
-## 2.6.2. Dimension Keys and Fact Key Mapping
+### DimCategory
 
-Seven dimensions use automatically generated `INT IDENTITY(1,1)` surrogate keys. `DimDate` uses an integer date key in `YYYYMMDD` format.
+| Column | SQL type |
+| --- | --- |
+| CategoryId | INT |
+| CategoryName | NVARCHAR(100) |
+| DepartmentId | INT |
 
-Dimension keys are resolved from staging values before loading the fact tables.
+### DimCustomer
 
-| Fact foreign key | Referenced dimension key | Matching rule | Fact tables |
-| --- | --- | --- | --- |
-| `OrderDateKey` | `DimDate.DateKey` | `CAST([order date (DateOrders)] AS DATE) = FullDate` | Both |
-| `ShippingDateKey` | `DimDate.DateKey` | `CAST([shipping date (DateOrders)] AS DATE) = FullDate` | Both |
-| `CustomerKey` | `DimCustomer.CustomerKey` | `[Customer Id] = CustomerId` | Both |
-| `ProductKey` | `DimProduct.ProductKey` | `[Product Card Id] = ProductId` | FactOrderItem |
-| `DestinationKey` | `DimDestination.DestinationKey` | Match all five location attributes | Both |
-| `ShippingModeKey` | `DimShippingMode.ShippingModeKey` | `[Shipping Mode] = ShippingMode` | Both |
-| `TransactionTypeKey` | `DimTransactionType.TransactionTypeKey` | `[Type] = TransactionType` | Both |
-| `OrderStatusKey` | `DimOrderStatus.OrderStatusKey` | `[Order Status] = OrderStatus` | Both |
-| `DeliveryStatusKey` | `DimDeliveryStatus.DeliveryStatusKey` | `[Delivery Status] = DeliveryStatus` | Both |
+| Column | SQL type |
+| --- | --- |
+| CustomerId | INT |
+| CustomerSegment | NVARCHAR(100) |
+| CustomerCity | NVARCHAR(100) |
+| CustomerState | NVARCHAR(100) |
+| CustomerCountry | NVARCHAR(100) |
 
-The destination match uses the complete combination of `Market`, `OrderRegion`, `OrderCountry`, `OrderState`, and `OrderCity`. Individual place names are not treated as globally unique identifiers.
+### DimDate
 
-All fact foreign keys are non-null and reference their corresponding dimension primary keys.
+| Column | SQL type |
+| --- | --- |
+| FullDate | DATE |
+| CalendarYear | SMALLINT |
+| CalendarQuarter | TINYINT |
+| CalendarMonth | TINYINT |
+| DayOfMonth | TINYINT |
 
-## 2.6.3. Generated Date Attributes
+### DimDeliveryStatus
 
-`DimDate` contains a continuous daily calendar covering the earliest to the latest date found in the order and shipping date columns.
+| Column | SQL type |
+| --- | --- |
+| DeliveryStatus | NVARCHAR(100) |
 
-| Destination column | SQL type | Generation rule |
-| --- | --- | --- |
-| `DateKey` | `INT` | Date represented as `YYYYMMDD` |
-| `FullDate` | `DATE` | Each calendar date within the source date range |
-| `CalendarYear` | `SMALLINT` | Year extracted from `FullDate` |
-| `CalendarQuarter` | `TINYINT` | Quarter extracted from `FullDate` |
-| `CalendarMonth` | `TINYINT` | Month extracted from `FullDate` |
-| `DayOfMonth` | `TINYINT` | Day of month extracted from `FullDate` |
+### DimDepartment
 
-The same date dimension supports both order date and shipping date roles.
+| Column | SQL type |
+| --- | --- |
+| DepartmentId | INT |
+| DepartmentName | NVARCHAR(100) |
 
-## 2.6.4. Fact Grain and Derived Measures
+### DimDestination
+
+| Column | SQL type |
+| --- | --- |
+| Market | NVARCHAR(30) |
+| OrderRegion | NVARCHAR(60) |
+| OrderCountry | NVARCHAR(100) |
+| OrderState | NVARCHAR(100) |
+| OrderCity | NVARCHAR(100) |
+
+### DimOrderStatus
+
+| Column | SQL type |
+| --- | --- |
+| OrderStatus | NVARCHAR(100) |
+
+### DimProduct
+
+| Column | SQL type |
+| --- | --- |
+| ProductId | INT |
+| ProductName | NVARCHAR(100) |
+| CategoryId | INT |
+
+### DimShippingMode
+
+| Column | SQL type |
+| --- | --- |
+| ShippingMode | NVARCHAR(100) |
+
+### DimTransactionType
+
+| Column | SQL type |
+| --- | --- |
+| TransactionType | NVARCHAR(100) |
 
 ### FactOrderItem
 
-Each row represents one unique `Order Item Id`. Quantity and financial measures retain the source values at this grain.
-
-| Destination column | SQL type | Derivation rule |
-| --- | --- | --- |
-| `LineCount` | `TINYINT` | Constant value of `1` for each order item |
-
-`ProfitAmount` stores the recorded profit for each source line. `Order Item Total` is retained directly as `SalesAfterDiscount`, rather than being replaced with a recalculation from sales and discount.
-
-### FactOrderDelivery
-
-Each row represents one unique `Order Id`. Order-level attributes are selected once per order after their consistency across order items has been checked. Shipping days are not summed across the item rows of the same order.
-
-| Destination column | SQL type | Derivation rule |
-| --- | --- | --- |
-| `OrderCount` | `TINYINT` | Constant value of `1` |
-| `CanceledOrderCount` | `TINYINT` | `1` when `Delivery Status = 'Shipping canceled'`; otherwise `0` |
-| `EligibleOrderCount` | `TINYINT` | `0` for shipping cancellations; otherwise `1` |
-| `LateOrderCount` | `TINYINT` | `1` when the order is eligible and `Late_delivery_risk = 1`; otherwise `0` |
-| `EligibleActualShippingDays` | `INT` | `ActualShippingDays` for eligible orders; otherwise `0` |
-
-These measures support the following calculations:
-
-- **Late delivery rate:** `SUM(LateOrderCount) / SUM(EligibleOrderCount)`.
-- **Average actual shipping days:** `SUM(EligibleActualShippingDays) / SUM(EligibleOrderCount)`.
-- **Shipping cancellation rate:** `SUM(CanceledOrderCount) / SUM(OrderCount)`.
-
-Division by zero must return an empty result or be handled explicitly. Percentage measures are formatted as percentages at the reporting layer.
-
-## 2.6.5. Loading and Re-execution Rules
-
-The staging table is cleared and reloaded on each execution. Dimension and fact loading uses lookups to insert records whose matching keys do not already exist.
-
-| Table group | Existing-record matching rule |
+| Column | SQL type |
 | --- | --- |
-| DimDate | `FullDate` |
-| DimCustomer | `CustomerId` |
-| DimProduct | `ProductId` |
-| DimDestination | Complete five-attribute location combination |
-| DimShippingMode | `ShippingMode` |
-| DimTransactionType | `TransactionType` |
-| DimOrderStatus | `OrderStatus` |
-| DimDeliveryStatus | `DeliveryStatus` |
-| FactOrderItem | `OrderItemId` |
-| FactOrderDelivery | `OrderId` |
+| OrderItemId | INT |
+| OrderId | INT |
+| OrderDate | DATE |
+| ShippingDate | DATE |
+| CustomerId | INT |
+| ProductId | INT |
+| Market | NVARCHAR(30) |
+| OrderRegion | NVARCHAR(60) |
+| OrderCountry | NVARCHAR(100) |
+| OrderState | NVARCHAR(100) |
+| OrderCity | NVARCHAR(100) |
+| ShippingMode | NVARCHAR(100) |
+| TransactionType | NVARCHAR(100) |
+| OrderStatus | NVARCHAR(100) |
+| DeliveryStatus | NVARCHAR(100) |
+| Quantity | INT |
+| SalesBeforeDiscount | DECIMAL(19, 9) |
+| DiscountAmount | DECIMAL(19, 9) |
+| SalesAfterDiscount | DECIMAL(19, 9) |
+| ProfitAmount | DECIMAL(19, 9) |
+| ActualShippingDays | INT |
+| ScheduledShippingDays | INT |
+| LateDeliveryRisk | BIT |
+| LineCount | TINYINT |
 
-This loading strategy supports repeated execution against the fixed historical dataset without inserting duplicate keys. It does not update existing dimension or fact records when their source attributes or measures change.
+## Order-level analysis and loading
+
+OrderDelivery is a DISTINCT Named Query in DSV_DataCoDW_NaturalKeys, built from FactOrderItem order attributes. It generates OrderCount, CanceledOrderCount, EligibleOrderCount, LateOrderCount and EligibleActualShippingDays. It is not a physical table or SQL Server view. Its measure group has no Product relationship.
+
+SSIS loads the clean CSV directly, clearing targets and loading dimensions before the fact. Multicast, Sort duplicate removal and Data Conversion are used; no staging, surrogate-key Lookup or Derived Column is used. Calendar rows are generated for 2015-01-01 through 2018-02-06. The internal Flat File output caption `Shipping Mode ` contains a terminal space; it is existing metadata, not a trailing character in the CSV values, and mappings are preserved.
+
+Official question definitions: `analysis/business_questions.json`. Retain cancellations/negative/zero values in storage. Q01-Q05 exclude Shipping canceled at analysis time; order eligibility is built into delivery measures.

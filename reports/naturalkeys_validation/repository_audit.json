@@ -1,0 +1,53 @@
+{
+  "basis": "Offline second-pass repository audit; no SQL/SSAS runtime result.",
+  "project_references_checked": 39,
+  "document_references_checked": 35,
+  "missing_references": [],
+  "json_files_parsed": 23,
+  "python_files_compiled": 14,
+  "protected_files_checked": 63,
+  "protected_files_changed": [],
+  "internal_content_findings": [],
+  "plaintext_connection_credential_findings": [],
+  "native_excel_open": {
+    "succeeded": false,
+    "limitation": "Excel COM activation failed: no logon session (0x80070520). ZIP/XML validation and reconstruction succeeded."
+  },
+  "retired_files_still_referenced": [],
+  "legacy_reference_policy": "Old architecture terms remain only in classified legacy sources, historical proposal sections, or explicit scope distinctions.",
+  "preparation_notebook_code_and_saved_outputs_preserved": true,
+  "handoff_entry_paths_verified": true,
+  "index_unchanged_empty": true,
+  "review_manifest_complete": true,
+  "review_manifest_path_count": 66,
+  "legacy_offline_recheck": {
+    "checks_passed": 71,
+    "scope": "Historical first-run DataCoDW capture and 32-field fingerprints; no new SQL or ETL."
+  },
+  "software_tests": {
+    "run": 18,
+    "passed": 18,
+    "failed": 0,
+    "basis": "unittest comparator boundaries, evidence integrity and workbook reconstruction"
+  },
+  "notebook": {
+    "code_cells_executed": 6,
+    "basis": "Captured actual IPython outputs; offline only."
+  },
+  "review_manifest_scope": "Intended synchronization commit: 36 modified, 4 deleted, 26 new files; three in-progress Excel artifacts excluded.",
+  "excluded_in_progress_paths": [
+    "docs/images/Q01_Excel.png",
+    "docs/images/Q02_Excel.png",
+    "excel/DataCo_OLAP_Analysis.xlsx"
+  ],
+  "working_tree_change_path_count": 69,
+  "generator_independence_check": {
+    "basis": "Isolated temporary directory; production workbooks not written.",
+    "base": "Tracked HEAD workbook used only as layout and historical-evidence template.",
+    "official_question_cells_restored": 130,
+    "ssas_validation_cells_regenerated": 1080,
+    "all_three_sheets_match_official_output": true,
+    "changed_contract_input_changes_output": true,
+    "production_workbooks_and_excel_images_unchanged": true
+  }
+}

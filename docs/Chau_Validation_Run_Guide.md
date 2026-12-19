@@ -1,44 +1,29 @@
-# DataCo Validation Run Guide
+# Natural Keys Offline Validation and Workbook Reproduction
 
-## Requirements
-
-Use Python with scripts/requirements-chau-validation.txt installed. The checks were tested with Python 3.14, pandas 3.0.6 and openpyxl 3.1.5. IPython runs the notebook. The standalone 32-field acceptance script uses the Python standard library. The workbook updater edits worksheet XML and preserves styles, comments and unrelated workbook parts.
-
-## Retained evidence and acceptance criteria
-
-| Criterion | Basis |
-| --- | --- |
-| Project build | Successful Development build, retained build.log |
-| Data correctness | Verified first-run SQL capture and 32-field fingerprints |
-| First complete execution | Operator confirmation: all three Master_ETL tasks succeeded in Visual Studio Development |
-| Repeat execution | Operator confirmation: all three tasks succeeded again |
-| Data after the repeat | Not independently verified; no separate second-run artifacts retained |
-
-Acceptance is recorded in reports/validation/ssis_acceptance/acceptance_summary.json. The repeat-execution criterion accepts operator confirmation and does not require a second-run image, log, SQL capture, fingerprint or separate provenance file. It must not be interpreted as a comparison of database contents between the two executions.
-
-## Offline reproduction
-
-From the repository root:
+Use Python and `scripts/requirements-chau-validation.txt`. The current CSV/reference/workbook tools use pandas plus the Python standard library; IPython is required only for executing the baseline notebook. No machine-local Node runtime is required. Run from the repository root:
 
 ```powershell
 python -X utf8 scripts/chau_validate.py
+python -X utf8 scripts/chau_ssas_reference.py
 python -X utf8 scripts/chau_update_workbook.py
 python -X utf8 scripts/chau_run_notebook.py
 python -X utf8 scripts/chau_verify.py
+python -X utf8 -m unittest discover -s scripts -p test_chau_ssas_validation.py -v
+python -X utf8 scripts/chau_compile_results.py
 ```
 
-These commands use the clean CSV and retained first-run evidence. They do not query SQL Server or execute ETL. The workbook refresh uses the recorded acceptance criteria and operator confirmations. The notebook recomputes source controls without changing SQL observations.
+The CSV controls go to reports/naturalkeys_validation; ninety SSAS reference expectations go to reports/ssas_validation. The reference generator also regenerates sql/15_Validate_NaturalKeys_ReadOnly.sql but never executes it. The compiler writes a technical results index, not a report chapter. All these commands are offline and never load/process/deploy a database or cube.
 
-The first-run capture is after_run1.json, its exact typed row fingerprints are after_run1_staging_hashes.csv, and the validation results are after_run1_validation.json. Capture timestamps identify SQL observation time, not the start/end of package execution. No execution time is inferred where none was recorded.
+The validation workbook has three required sheets: Q01-Q10 (official contract), Staging Validation (clearly historical DataCoDW observations), SSAS Validation (Natural Keys expectations and evidenced status). Reproduction reads `analysis/business_questions.json`, not a historical Git revision's question definitions. The saved-observation file is a transcription of named existing images; it must not contain invented observations. Reference regeneration does not overwrite it.
 
-## Capture procedure for a separate reproduction
+To reconstruct a separate workbook from a tracked base without touching current work:
 
-For a new validation of the first-run state, scripts/ssis_capture.ps1 uses Windows authentication and SELECT/CTE queries. It records UTC capture time, input hash, exact decimal values, binary Shipping Mode labels, constraint metadata and fact-reference hashes. Do not overwrite retained evidence.
+```powershell
+python -X utf8 scripts/chau_update_workbook.py --base-revision HEAD --output "$env:TEMP/DataCo_validation_rebuilt.xlsx"
+```
 
-The 32-field comparison distinguishes NULL from empty, preserves control characters and trailing spaces, and canonicalizes integers, nine-place decimal money and second-resolution timestamps. Rows are matched by Order Item Id. No new capture or ETL execution is required for the accepted handoff.
+The updater preserves every unrelated ZIP part, formulas and retained staging observations; checks enforce the whole required-sheet/header/expected-value contract. Existing non-image runtime results cause a review stop rather than being overwritten. `excel/DataCo_OLAP_Analysis.xlsx` and the preprocessing workbook are read-only inputs, never updater targets.
 
-## Input and repair
+For fresh read-only warehouse or cube checks, use sql/15_Validate_NaturalKeys_ReadOnly.sql, scripts/chau_capture_ssas.ps1 and the official SSAS guide on a working authenticated instance. Keep runtime observations separate from saved images and offline references. No ETL is performed by validation tools.
 
-The input is UTF-8 clean CSV with 53 columns and CRLF record endings. The SSIS pipeline selects 32 columns. The input SHA-256 is 9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652. The exact-path .gitattributes rule pins CRLF in the working tree.
-
-sql/11_Repair_ShippingMode_CRLF.sql removes only terminal CR/LF from the four approved dimension labels in a guarded transaction, preserving surrogate keys and fact references. Repeat execution changes zero labels. See SSIS_Run_Guide.md for package configuration and the fixed-snapshot loading limitations.
+Historical DataCoDW first-run evidence remains in reports/validation/ssis_acceptance/. Its repeat-run criterion accepts operator confirmation without any second-run artifact; post-repeat data was not independently verified. Optional offline recheck: `python -X utf8 scripts/ssis_acceptance.py --verify-stored`. This does not validate the Natural Keys implementation. Historical finalization is retired so it cannot restore superseded business rules.

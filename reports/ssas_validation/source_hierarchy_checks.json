@@ -11,7 +11,8 @@
     ],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "CategoryId -> department/name",
@@ -24,7 +25,8 @@
     ],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "DepartmentId -> label",
@@ -36,7 +38,8 @@
     ],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "CustomerId -> segment/geography",
@@ -51,7 +54,8 @@
     ],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "Region name -> market",
@@ -63,7 +67,8 @@
     ],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "Country name -> region/market",
@@ -76,7 +81,8 @@
     ],
     "child_nodes_with_multiple_parents": 1,
     "result": "ANCESTOR CONTEXT REQUIRED",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "Country path -> region/market",
@@ -88,7 +94,8 @@
     "parent_columns": [],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "State name -> country path",
@@ -102,7 +109,8 @@
     ],
     "child_nodes_with_multiple_parents": 19,
     "result": "ANCESTOR CONTEXT REQUIRED",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "State path -> country path",
@@ -115,7 +123,8 @@
     "parent_columns": [],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "City name -> state/country path",
@@ -130,7 +139,8 @@
     ],
     "child_nodes_with_multiple_parents": 145,
     "result": "ANCESTOR CONTEXT REQUIRED",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   },
   {
     "relationship": "City path -> state/country path",
@@ -144,6 +154,7 @@
     "parent_columns": [],
     "child_nodes_with_multiple_parents": 0,
     "result": "VALID SOURCE DEPENDENCY",
-    "cube_attribute_relationship_verified": false
+    "cube_attribute_relationship_verified": false,
+    "scope": "Source functional dependency; static cube relationships are reviewed separately"
   }
 ]

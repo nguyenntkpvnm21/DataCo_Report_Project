@@ -1,0 +1,759 @@
+{
+  "rules_revision": "naturalkeys-business-2026-12-20",
+  "basis": "Offline references and reviewed saved screenshots; no new runtime.",
+  "status_counts": {
+    "PASS (saved evidence)": 25,
+    "PARTIAL (saved display)": 21,
+    "NOT VERIFIED": 44
+  },
+  "groups": {
+    "SV-01": {
+      "PASS (saved evidence)": 4,
+      "PARTIAL (saved display)": 4
+    },
+    "SV-02": {
+      "PARTIAL (saved display)": 4,
+      "PASS (saved evidence)": 1,
+      "NOT VERIFIED": 1
+    },
+    "SV-03": {
+      "NOT VERIFIED": 14
+    },
+    "SV-04": {
+      "NOT VERIFIED": 6
+    },
+    "SV-05": {
+      "NOT VERIFIED": 16
+    },
+    "SV-06": {
+      "PASS (saved evidence)": 20,
+      "PARTIAL (saved display)": 10
+    },
+    "SV-07": {
+      "NOT VERIFIED": 7,
+      "PARTIAL (saved display)": 3
+    }
+  },
+  "comparisons": [
+    {
+      "test_id": "SV-01-01",
+      "ssas_result": "180519",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-01-02",
+      "ssas_result": "65752",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-01-03",
+      "ssas_result": "384079",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-01-04",
+      "ssas_result": "36784735.01",
+      "difference": "-0.003379846",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-01-05",
+      "ssas_result": "3730378.40",
+      "difference": "-0.002592569",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-01-06",
+      "ssas_result": "33054402.38",
+      "difference": "-0.000216615",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-01-07",
+      "ssas_result": "3966902.97",
+      "difference": "-0.004050357",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-01-08",
+      "ssas_result": "65752",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-02-01",
+      "ssas_result": "35214429.65",
+      "difference": "-0.003478296",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-02-02",
+      "ssas_result": "3569808.32",
+      "difference": "-0.002443083",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-02-03",
+      "ssas_result": "31644665.08",
+      "difference": "0.004055956",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-02-04",
+      "ssas_result": "3806420.63",
+      "difference": "-0.003869131",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-02-05",
+      "ssas_result": "62897",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-02-06",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-01",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-02",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-03",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-04",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-05",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-06",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-07",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-08",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-09",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-10",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-11",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-12",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-13",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-03-14",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-01",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-02",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-03",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-04",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-05",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-04-06",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-01",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-02",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-03",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-04",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-05",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-06",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-07",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-08",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-09",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-10",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-11",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-12",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-13",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-14",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-15",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-05-16",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-06-01",
+      "ssas_result": "10079",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-02",
+      "ssas_result": "477",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-03",
+      "ssas_result": "9602",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-04",
+      "ssas_result": "9602",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-05",
+      "ssas_result": "1.0000",
+      "difference": "0.0000",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-06",
+      "ssas_result": "2.0000",
+      "difference": "0.0000",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-07",
+      "ssas_result": "3571",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-08",
+      "ssas_result": "164",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-09",
+      "ssas_result": "3407",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-10",
+      "ssas_result": "1648",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-11",
+      "ssas_result": "0.4837",
+      "difference": "-0.0000100088054006457293806868",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-12",
+      "ssas_result": "0.4837",
+      "difference": "-0.0000100088054006457293806868",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-13",
+      "ssas_result": "12778",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-14",
+      "ssas_result": "522",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-15",
+      "ssas_result": "12256",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-16",
+      "ssas_result": "9803",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-17",
+      "ssas_result": "0.7999",
+      "difference": "0.0000468668407310704960835509",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-18",
+      "ssas_result": "4.0029",
+      "difference": "-0.000037336814621409921671018",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-19",
+      "ssas_result": "39324",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-20",
+      "ssas_result": "1692",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-21",
+      "ssas_result": "37632",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-22",
+      "ssas_result": "14995",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-23",
+      "ssas_result": "0.3985",
+      "difference": "0.0000359268707482993197278912",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-24",
+      "ssas_result": "3.9946",
+      "difference": "0.000047491496598639455782313",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-25",
+      "ssas_result": "65752",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-26",
+      "ssas_result": "2855",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-27",
+      "ssas_result": "62897",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-28",
+      "ssas_result": "36048",
+      "difference": "0",
+      "conclusion": "PASS (saved evidence)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "notes": "Exact integer visible in saved result; not a new runtime execution."
+    },
+    {
+      "test_id": "SV-06-29",
+      "ssas_result": "0.5731",
+      "difference": "-0.0000274941571140117970650428",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-06-30",
+      "ssas_result": "3.5015",
+      "difference": "-0.000018355406458177655532060",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-07-01",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-02",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-03",
+      "ssas_result": "0.5731",
+      "difference": "-0.0000274941571140117970650428",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-07-04",
+      "ssas_result": "3.5015",
+      "difference": "-0.000018355406458177655532060",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-07-05",
+      "ssas_result": "0.0434",
+      "difference": "-0.00002073244920306606643143935",
+      "conclusion": "PARTIAL (saved display)",
+      "cube_evidence": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "notes": "Displayed precision only; not an exact monetary/ratio runtime comparison. Exact unrounded CSV expectation is retained; display agreement does not close the strict precision test."
+    },
+    {
+      "test_id": "SV-07-06",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-07",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-08",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-09",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    },
+    {
+      "test_id": "SV-07-10",
+      "ssas_result": null,
+      "difference": null,
+      "conclusion": "NOT VERIFIED",
+      "cube_evidence": null,
+      "notes": "No saved observation with this exact grain and filter context. Runtime comparison remains pending."
+    }
+  ]
+}

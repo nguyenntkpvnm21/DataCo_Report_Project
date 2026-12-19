@@ -1,250 +1,250 @@
 # DataCo Mining Review and Experimental Plan
 
-**Updated:** 2026-12-20  
-**Task allocation effective:** 2026-12-18  
+**Governing task:** December 18, 2026 — Business Analysis & Data Mining  
 **Owner:** Châu  
-**Status:** Experimental plan; final target, algorithms and performance results require confirmation from the completed experiment.
+**Scope:** Investigate two prediction directions and officially compare two algorithms within the selected direction.
 
-## 1. Purpose and Scope
+This is the agreed experimental plan, not a record of completed model training. Final target selection, model settings, performance and conclusions are documented in the experiment artifacts and Chapter 6. The plan does not require revision each time a training result changes.
 
-The data mining component complements the DataCo BI project by investigating whether information available before delivery can help predict delivery delay or its severity. This is a Python-based experiment independent of the SQL Server Analysis Services instance.
+## 1. Purpose and Responsibilities
 
-The final project requires two algorithms. Both must address the same selected prediction formulation and be evaluated on the same held-out data under consistent conditions. This document defines the review and selection process; it does not claim that a model has already been trained, selected or validated.
+The mining component investigates whether information available at the intended prediction time can help anticipate late delivery or the number of days an order is delayed. It complements historical BI analysis but is executed independently in Python using the cleaned DataCo dataset.
 
-## 2. Current Responsibility Allocation
+### Châu
 
-The revised task of December 18 supersedes the previous split of Logistic Regression and Random Forest between Nguyên and Châu.
+- Own the entire data mining workflow for both algorithms: dataset preparation, exploratory analysis, feature selection, leakage checks, preliminary experiments, official model training, evaluation and interpretation.
+- Investigate classification and regression, then agree with Nguyên on the final direction and two official algorithms.
+- Prepare the Python source, notebook(s), experimental outputs, tables and figures.
+- Write all of Chapter 6 and provide the selected results and limitations for Chapter 7.
+- Complete the remaining assigned Chapter 1 content/evidence and contribute to final report compilation.
 
-### Châu — Entire Data Mining Workstream
+### Nguyên
 
-- Review and prepare the cleaned dataset for an order-level experiment.
-- Examine data quality, observation grain, order consistency and target distributions.
-- Investigate class imbalance and the distribution of delay duration.
-- Compare the feasibility of late-delivery occurrence prediction and delay-severity prediction.
-- Decide the final target and justify the selected formulation.
-- Select, implement and evaluate both machine learning algorithms.
-- Document the full preprocessing, feature-selection, training and evaluation procedure.
-- Produce Python source files, notebooks, figures, tables and results.
-- Write all of Chapter 6 and provide conclusions and limitations for the combined report.
+- Own the warehouse, SSIS, SSAS and reporting workstreams.
+- Complete SSAS Manual, MDX, Excel OLAP PivotTable and Power BI for all Q01–Q10, and write Chapter 5.
+- Supply the existing BI reference counts and measure definitions for reconciliation.
+- Participate in the target/algorithm decision and review consistency with the BI component and the report.
+- Write Chapter 7 using the final BI and data mining findings.
 
-### Nguyên — BI / OLAP Workstream
+The earlier allocation of one mining algorithm to each member does not apply. Châu does not need to install or run SSIS/SSAS to complete data mining.
 
-- Maintain the warehouse, SSIS and SSAS implementation and technical validation.
-- Complete SSAS Manual, MDX, Excel PivotTable and Power BI analysis for all ten business questions and document the business analysis in Chapter 5.
-- Supply verified warehouse and cube definitions, counts and analysis figures when needed to reconcile the report.
-- Review consistency between the historical BI analysis and the mining experiment.
-- Nguyên is not assigned a separate mining algorithm or required to run the mining experiments on the SSAS machine.
+## 2. Source Data and Order-Level Dataset
 
-## 3. Dataset and Observation Grain
+Use the project's `DataCoSupplyChainDataset_clean.csv`, derived from the single original transactional dataset `DataCoSupplyChainDataset.csv`. Use `DescriptionDataCoSupplyChain.csv` for field interpretation. Do not use the auxiliary website access logs.
 
-Use the cleaned version derived from `DataCoSupplyChainDataset.csv`. The source contains 180,519 order-item records belonging to 65,752 distinct orders. The independent mining dataset must be prepared from the same cleaned source rather than requiring the live OLAP cube.
+The source contains 180,519 order-item records and 65,752 distinct Order Id values. The intended mining observation is **one eligible order**, not one order item.
 
-The intended prediction unit is one order, not one order item.
+| Historical reference from validated BI results | Count |
+| --- | ---: |
+| Order items | 180,519 |
+| Distinct orders | 65,752 |
+| Orders with Delivery Status = Shipping canceled | 2,855 |
+| Eligible orders | 62,897 |
+| Eligible orders with LateDeliveryRisk = 1 | 36,048 |
+| Eligible orders with LateDeliveryRisk = 0 | 26,849 |
 
-Before aggregation:
+The BI counts are reconciliation references, not proof that a final model-ready mining dataset or particular train/test split has already been produced. Recompute the actual counts from the cleaned source and explain any differences.
 
-1. Check order identifiers for missing or invalid values.
-2. Check that order-level dates, scheduled shipping days, actual shipping days, shipping mode and delivery outcomes are consistent across items belonging to the same order.
-3. Document any inconsistencies, how they are handled, and the number of affected orders.
-4. Aggregate eligible item-level predictors to order level using only information available at the selected prediction time.
-5. Exclude canceled shipments from the late-delivery experiment where the delivery outcome is not meaningful, and record the removal count.
-6. Preserve a unique order identifier for traceability, but do not use it as a model predictor.
+### Preparation rules
 
-Do not randomly split item rows from the same order into both training and testing data.
+1. Validate the order identifier, and check order-level consistency of dates, shipping mode, scheduled and actual shipping duration, Delivery Status and Late_delivery_risk across items belonging to each order.
+2. Record how missing or inconsistent order-level values are treated.
+3. Aggregate item-level information to order grain using only information available at the chosen prediction time.
+4. Exclude orders whose **Delivery Status = Shipping canceled**. Do not substitute Order Status = CANCELED for this filter.
+5. Keep an order identifier for reconciliation and split checks, but exclude it from model features.
+6. Verify that the resulting data has one row per order and no order crosses the training and evaluation partitions.
 
-## 4. Target Exploration and Selection
+The expected eligible population before additional mining-specific validation is 62,897 orders. Any further exclusion must be documented and justified. The BI reference uses OrderDelivery as a Named Query in the SSAS DSV; this experiment recreates the necessary order-level preparation directly from the cleaned CSV and does not require the live cube.
 
-Do not finalize the target solely because one algorithm or one target gives a larger nominal score. First determine which problem is operationally meaningful and can be supported by the observed data.
+## 3. Two Agreed Prediction Directions
 
-### Candidate A — Binary late-delivery occurrence
+The December 18 task specifies exactly these two exploratory directions:
 
-Predict whether an eligible order arrives later than its scheduled shipping duration.
+| Direction | Prediction task | Candidate algorithms |
+| --- | --- | --- |
+| Classification | Predict whether an eligible order is late | Logistic Regression and Random Forest Classifier |
+| Regression | Predict the number of days an eligible order is delayed | Linear Regression and Random Forest Regressor |
 
-The candidate label is based on the actual and scheduled shipping durations, or the validated delivery label. Cross-check the definitions against each other and explain any discrepancy before using the target.
+Investigate both directions before deciding which one is most appropriate. The exploratory comparison is a decision step, not a requirement to deliver four final models. The official submission compares the two algorithms in the selected direction.
+
+### 3.1. Classification: late-delivery occurrence
+
+Use the validated binary late-delivery label (source field `Late_delivery_risk`) after checking its consistency with recorded and scheduled shipping durations and delivery outcomes. Keep the target definition documented.
+
+The BI reference population has:
+
+- 36,048 late eligible orders (57.31%).
+- 26,849 non-late eligible orders (42.69%).
+
+This reference distribution is not severely imbalanced at the overall binary-population level. Recalculate the actual distribution after mining-specific preparation and check it separately in the train/validation/test partitions. Do not apply class weighting or resampling by default without evidence that it is useful.
+
+Review the target distribution over time, by shipping mode and geographical destination, as well as label quality and prediction errors.
+
+### 3.2. Regression: delay duration
+
+Investigate a numerical target measuring the number of days an eligible order is delayed, using the source fields `Days for shipping (real)` and `Days for shipment (scheduled)`.
+
+A candidate definition to evaluate is:
+
+```text
+delay_days = max(0, actual_shipping_days - scheduled_shipping_days)
+```
+
+Under this definition, orders that meet or beat their scheduled duration have zero delay. It is an exploratory target definition to validate and confirm, not an already measured final result.
 
 Review:
 
-- Late and non-late counts and proportions.
-- Distribution by year/month, shipping mode and destination.
-- Label consistency and missing cases.
-- Majority-class and simple operational baselines.
-- The costs of false negatives and false positives.
+- The minimum, maximum, quantiles and frequency distribution of delay days.
+- The proportion of zero-delay and positive-delay orders.
+- Whether the duration values and late-delivery label are consistent.
+- Any unusually concentrated values, mode-specific patterns or extreme delays.
+- The practical meaning of baseline errors and the usefulness of predicting duration.
 
-The reported historical cube totals are 62,897 eligible orders, including 36,048 late and 26,849 non-late orders (approximately 57.31% and 42.69%). This is a reference from the historical cube, not a measured distribution of the final mining train/test sets. It does not indicate a severely imbalanced binary population on its own. Recalculate the distribution after all mining-specific eligibility rules, transformations and split decisions.
+Keep the population and target definition explicit. Do not silently train only on historically late orders and then present that result as a prediction of delay duration for all eligible orders.
 
-### Candidate B — Severity of delivery delay
+### 3.3. Decision gate before official model comparison
 
-Define a delay in days using actual shipping duration minus scheduled shipping duration.
+Châu performs exploratory analysis and preliminary experiments on both directions and agrees with Nguyên on the following:
 
-Possible formulations to consider:
+- Final problem and target definition.
+- Intended prediction time and eligible population.
+- Reasons for choosing the direction, considering feasibility, data distribution, operational usefulness and complexity.
+- The two algorithms to compare within that direction.
+- Appropriate evaluation metrics and common data partitions.
 
-- Numerical regression with a clearly documented signed or nonnegative delay target.
-- Multiclass classification using a small number of operationally meaningful delay categories.
-- A conditional severity task for late orders only, if the intended operational use and population are explicitly justified.
+The initial classifier and regressor pairs above remain the agreed candidates. Do not add a third prediction formulation or a third official algorithm without a new team decision. Classification and regression metrics measure different tasks; do not compare their raw numerical values directly to select the problem. Do not use final test performance to select the task, tune models or choose an evaluation threshold.
 
-Do not silently interchange these formulations. For example, a model trained only on historically late orders is not by itself a model that can predict severity for every new order.
-
-Review:
-
-- Minimum, maximum, quantiles and frequency distribution of delay days.
-- The number of observations at zero and in each positive-delay range.
-- Outliers and possible data-generation patterns.
-- The number of observations in each proposed severity class.
-- Baseline prediction performance and practical usefulness.
-
-If severity classes are proposed, choose and justify thresholds using operational meaning and training observations, not test performance.
-
-### Decision gate
-
-Châu must document the chosen target, eligible population, prediction time, rationale, and selected two algorithms before final model testing.
-
-A binary classification problem can retain Logistic Regression and Random Forest if the exploration supports that choice. A severity problem requires corresponding multiclass classifiers or regressors; for example, a linear baseline and a tree-ensemble model are possible candidates for regression. These are options, not a new predetermined assignment.
-
-Do not directly compare accuracy for classification with MAE for regression to decide which problem is better.
-
-## 5. Feature Review and Data Leakage
+## 4. Feature Availability and Leakage Review
 
 ### Prediction time
 
-Specify the exact point at which a prediction would be made, such as when an order is placed and its shipping service is selected. Every feature must be available at that point.
+Define the prediction time explicitly before selecting features, for example when the order is placed and its shipping service is known. Every input must be demonstrably available at that time.
 
 ### Candidate features
 
-Potential features, subject to validation against the dataset and prediction time:
+Potential inputs, subject to confirming their availability and order-level aggregation:
 
-- Shipping mode and scheduled shipping duration.
-- Order date/time derived features.
-- Market, region and destination information.
+- Shipping Mode and scheduled shipping days.
+- Order date/time-derived features.
+- Market, region and other destination attributes.
 - Customer segment and transaction type.
-- Order size, item quantity and product mix.
-- Financial information known at ordering, where its availability is verified.
+- Order quantity, item composition and other product-mix information.
+- Financial/order attributes known at the chosen prediction time.
 
-Review any feature using an order-level aggregate to ensure no outcome or post-delivery field is included.
+Avoid assuming a field is available solely because it appears in the historical CSV. Do not construct predictors using future information, including future customer or order statistics.
 
-### Exclude outcome-derived or late-available inputs
+### Exclude target leakage and unsuitable identifiers
+
+Exclude these from input features unless an explicitly different prediction-time definition justifies availability; target-derived inputs must always be excluded:
 
 - Actual shipping duration.
-- Actual shipping date or actual delivery date.
-- Delivery Status and any late-delivery-risk target label.
-- Calculated delay days, delay categories or other transformations of the target.
-- Final order status, cancellation outcome or realized information that is not available at the chosen prediction time.
-- Raw order identifiers and personal identifiers that create memorization or privacy risks.
+- Actual shipping date or other post-order timestamps.
+- Delivery Status.
+- Late_delivery_risk.
+- The computed delay duration and other target-derived columns.
+- Final Order Status, cancellation outcome and other information determined after the prediction time.
+- Raw order identifiers and unnecessary personal identifiers.
 
-This list refers to model inputs. Outcome fields may be used to construct labels and determine eligibility in the historical data.
+Outcome fields may be used only for constructing labels, historical eligibility, and post-hoc evaluation; they must not enter the prediction input matrix.
 
-Shipping mode and scheduled duration are legitimate predictors only if they are available at the selected prediction time. The historical cube indicates a particularly strong relationship between shipping mode and late-delivery rates (including 100% for eligible First Class orders). Investigate possible deterministic or synthetic patterns, compare simple baselines and consider an ablation without these variables. Do not treat a high model score as evidence of real-world generalization.
+The BI analysis reports a strong association between Shipping Mode and delivery risk, including 100% late among eligible First Class orders in the observed dataset. Shipping mode and scheduled duration are not inherently leakage if known when predicting, but Châu should examine possible data-specific patterns, compare a simple operational baseline, and interpret unusually strong performance cautiously. An additional feature-ablation check is optional if helpful and does not change the two-algorithm requirement.
 
-## 6. Exploratory Data Analysis
+## 5. Exploratory Data Analysis
 
-Minimum deliverables before training:
+Document the following before choosing the official target and models:
 
-| Review | Required evidence |
+| Review | Evidence |
 | --- | --- |
-| Source-to-order aggregation | Record counts, distinct orders and aggregation rules |
-| Data quality | Missingness, duplicate order handling, order-level consistency |
-| Target distribution | Counts/proportions or delay duration histogram |
-| Candidate predictors | Distributions and relationship to the target |
-| Imbalance | Class counts overall and by split, where applicable |
-| Leakage review | Used and excluded feature lists with rationale |
-| Target decision | Chosen formulation and reasons for rejecting alternatives |
+| Order-level preparation | Source rows, distinct orders, canceled orders, aggregation rules and retained population |
+| Data quality | Missingness, duplicate/order consistency checks and exclusions |
+| Binary target | Class counts, proportions and relevant distributions |
+| Delay duration | Frequency distribution, zero-delay proportion and descriptive statistics |
+| Predictors | Availability at prediction time, relationships to target and leakage review |
+| Preliminary experiments | Appropriate baselines and initial evidence for both prediction directions |
+| Direction selection | Justification and agreement on the selected problem and two algorithms |
 
-Retain useful charts showing the data before and after relevant preprocessing. The report should explain why the selected target and predictors are suitable rather than merely show exported figures.
+Save figures or tables showing relevant data distributions and preprocessing before and after the applied steps. Where a transformation is unnecessary, document that decision rather than inventing a before/after improvement.
 
-## 7. Experimental Setup
+A baseline is a reference for evaluating models and does not count as a third official algorithm.
 
-- Define the train/validation/test procedure before final evaluation.
-- Prefer a chronological holdout when the intended use is future-order prediction, provided the data supports meaningful temporal separation. If using a different split, justify that choice.
-- Ensure the same order cannot occur in multiple splits. For a non-temporal classification split, consider stratification where feasible.
-- Fit imputation, encoding, scaling, feature selection and other learned preprocessing on training data only.
-- Perform hyperparameter tuning using training/validation data or cross-validation restricted to the training period.
-- Keep the held-out test set separate until the final evaluation.
-- Use the same eligible population, target, features (or clearly documented model-specific preprocessing), split and evaluation protocol for both algorithms.
-- Record random seeds, package versions, model parameters, thresholds and the final number of samples in each split.
+## 6. Experimental Setup and Fair Comparison
 
-### Handling imbalance
+- Prefer a chronological train/validation/test split based on order date/time, as agreed in the task. If a different split is necessary, justify it and preserve order-level separation.
+- Decide the split protocol before final evaluation and use identical held-out orders for both official algorithms.
+- Keep final test data separate from exploratory model/threshold selection and tuning.
+- Fit encoders, scalers, imputers, feature-selection procedures and other learned transformations using training data only.
+- Use appropriate model-specific preprocessing, documenting differences. Use the same target, eligible population, data partitions and feature-availability rules for both models.
+- Record the actual configuration, package/library versions, random seeds where applicable, parameters and sample counts.
+- Check the actual class distributions after splitting. If classification needs imbalance treatment, apply class weighting or suitable resampling only within the training procedure; do not rebalance the test set.
+- Use validation data or appropriate training-only cross-validation for model tuning and threshold selection.
 
-Measure class distributions first rather than applying resampling by default. If imbalance materially affects the selected problem, compare suitable class weighting or training-only resampling and report their effect. Never resample or synthesize the held-out evaluation data.
+## 7. Evaluation According to the Selected Direction
 
-## 8. Baselines and Evaluation
+### If Classification is selected
 
-### For binary classification
+Official comparison: Logistic Regression and Random Forest Classifier, subject to the team's final confirmation.
 
-- Majority-class baseline; an optional simple shipping-mode/scheduled-duration baseline.
-- Confusion matrix.
-- Accuracy, balanced accuracy where useful, precision, recall and F1.
-- ROC-AUC and, where relevant, precision-recall AUC / average precision.
-- A documented decision threshold selected without using the final test set.
-- Explain errors and precision–recall tradeoffs in operational terms.
+- Include a majority-class baseline and an appropriate simple operational baseline when useful.
+- Report a confusion matrix, accuracy, precision, recall and F1-score.
+- Report ROC-AUC and, where relevant, precision-recall AUC/average precision.
+- Explain the classification threshold and the implications of false positives and false negatives.
+- Use an evaluation procedure that does not allow access to test labels during tuning.
 
-### For multiclass severity classification
+### If Regression is selected
 
-- Class distribution and simple baseline.
-- Confusion matrix.
-- Per-class precision, recall and F1; macro-F1 and accuracy as appropriate.
-- Explain whether errors occur between adjacent or substantially different severity categories.
+Official comparison: Linear Regression and Random Forest Regressor, subject to the team's final confirmation.
 
-### For regression
+- Include a simple baseline such as a training-set median delay.
+- Report MAE, RMSE, and R² where appropriate, with clear units and interpretation.
+- Show the actual-vs-predicted relationship and error/residual distribution.
+- Examine whether errors differ between zero-delay and positive-delay orders or among longer delays, where useful.
+- Explain performance in days and how the predictions may support operational planning.
 
-- Document the units and meaning of the target.
-- A simple baseline such as the training median.
-- MAE, RMSE and R² where appropriate.
-- Actual-vs-predicted and residual/error plots, including performance for larger delays.
-- Explain how well the prediction improves on the baseline in practical units.
+Report both official algorithms under the same selected task. Include the actual result even if a model performs poorly or fails to improve on the baseline. Do not predefine a performance target or claim that one algorithm wins before the experiment.
 
-Use only metrics relevant to the final formulation. Evaluate both final algorithms on the same held-out observations and report all relevant results, including an unfavorable outcome. Do not precommit to a target accuracy or fabricate improvement.
-
-## 9. Final Model Comparison and Interpretation
-
-The final comparison must report:
-
-| Item | Requirement |
-| --- | --- |
-| Algorithm choice | Justification for both models and chosen prediction formulation |
-| Configuration | Preprocessing and actual model parameters |
-| Comparison | Same held-out data and relevant evaluation metrics |
-| Baseline | Evidence of whether each model improves on a simple baseline |
-| Interpretation | Explain useful patterns, errors and operational implications |
-| Limitations | Historical/synthetic data characteristics, available predictors, sampling and generalization |
-| Reproducibility | Code, environment, seed, split and results artifacts |
-
-Predictive associations do not demonstrate causation. The historical data and experimental evaluation do not establish production readiness or guarantee operational benefits.
-
-## 10. Deliverables and Report
+## 8. Deliverables and Chapter 6
 
 Châu provides:
 
-- A runnable Python source file or files, as required by the final submission.
-- Notebook(s) or other reproducible experiment documentation.
-- Data preparation and feature/target definitions.
-- Saved exploratory analysis and preprocessing figures.
-- Actual model training configuration and evaluation results for two algorithms.
-- Comparative tables and suitable evaluation charts.
-- Environment/dependency information and execution instructions.
-- Complete Chapter 6 and relevant conclusions for the final report.
+- Order-level preparation and validation results, with a documented target and feature list.
+- Exploratory analysis and before/after preprocessing figures.
+- Preliminary evaluation and rationale for choosing the final direction.
+- Runnable Python source file(s), as required by the submission, and supporting notebook(s) or execution documentation.
+- Reproducible environment, preprocessing, split, model parameters and evaluation configuration.
+- Evaluation metrics, comparative tables, relevant charts and interpretation for both official algorithms.
+- The complete Chapter 6.
 
-Chapter 6 can retain its existing report structure:
+Chapter 6 follows the agreed report structure:
 
-1. Prediction Problem and Target Definition
-2. Order-level Dataset Preparation
-3. Experimental Setup and Evaluation Metrics
-4. First Selected Algorithm
-5. Second Selected Algorithm
-6. Model Comparison and Practical Implications
+| Section | Content |
+| --- | --- |
+| 6.1. Prediction Problem and Target Definition | Target exploration, preliminary classification/regression investigation, selection rationale and eligibility |
+| 6.2. Order-level Dataset Preparation | Aggregation, validation, preprocessing, feature availability and leakage prevention |
+| 6.3. Experimental Setup and Evaluation Metrics | Split, baseline, preprocessing protocol and metrics for the chosen direction |
+| 6.4. First Machine Learning Algorithm | Actual selected model, configuration, training and evaluation |
+| 6.5. Second Machine Learning Algorithm | Actual selected model, configuration, training and evaluation |
+| 6.6. Model Comparison and Practical Implications | Fair comparison, interpretation, business implications and limitations |
 
-Replace the provisional model headings with the actual selected algorithm names after the experiment design is confirmed. The final report must agree with the code and saved output.
+Use the actual selected algorithms as the headings of Sections 6.4 and 6.5 once the decision has been made. Save the source and experimental evidence in the repository and provide the findings to Nguyên for Chapter 7.
 
-## 11. Acceptance Checklist
+## 9. Interpretation and Limitations
 
-- [ ] One observation per eligible order; aggregation and filtering reconciled.
-- [ ] Target and prediction time defined consistently.
-- [ ] Class imbalance and severity distributions investigated as applicable.
-- [ ] Data leakage checks and feature exclusions documented.
-- [ ] Final prediction formulation and two algorithms justified.
-- [ ] Reproducible preprocessing, split, tuning and baseline procedure.
-- [ ] Both algorithms evaluated on identical held-out data.
-- [ ] Actual metrics, figures, model comparison and limitations documented.
-- [ ] Python source and associated artifacts committed and prepared for submission.
-- [ ] Chapter 6 reconciled with the experiment outputs.
-- [ ] Report allocation and Git documentation reflect the December 18 task.
+Historical associations and predictive performance are not evidence of causation. The scope is an academic BI/data mining experiment, not real-time shipment intervention or production model deployment.
 
-No checklist item is considered passed solely because it is listed in this plan.
+Discuss the observed target and feature distributions, data quality and possible dataset-specific patterns, limits of the temporal or chosen evaluation split, available predictors, and generalizability beyond the observed dataset. Report only conclusions supported by the completed experiment.
+
+## 10. Acceptance Checklist
+
+- [ ] One eligible observation per order, with source and exclusion counts reconciled.
+- [ ] Correct cancellation exclusion based on Delivery Status.
+- [ ] Binary-class distribution and delay-day distribution investigated.
+- [ ] Prediction time, features, and target leakage reviewed.
+- [ ] Both agreed directions considered through exploratory analysis and preliminary experiments.
+- [ ] Final direction and two algorithms selected and agreed by Châu and Nguyên.
+- [ ] Fair, reproducible comparison with a baseline and held-out evaluation.
+- [ ] Actual metrics, plots, results, interpretation and limitations supplied.
+- [ ] Runnable Python source and supporting experiment artifacts available for submission.
+- [ ] Chapter 6 reflects the experiments actually executed.
+- [ ] Relevant results delivered for Chapter 7.
+
+These are acceptance requirements, not claims of completed work. The final project contains two official algorithms for the selected direction.

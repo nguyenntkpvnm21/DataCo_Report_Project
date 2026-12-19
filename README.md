@@ -2,122 +2,167 @@
 
 ## 1. Project Overview
 
-This academic Business Intelligence project analyzes sales performance, profitability, and shipping reliability using the DataCo supply chain dataset. It combines data preparation, SQL Server data warehousing, SSIS integration, SSAS multidimensional analysis, Excel PivotTables, Power BI reporting, and an independent Python data mining experiment.
+This academic Business Intelligence project investigates sales performance, profitability, customer purchasing behavior and shipping reliability using the DataCo supply chain dataset. It includes Excel-based dimensional preparation, SQL Server data warehousing, SSIS integration, SSAS multidimensional analysis, MDX, Excel OLAP PivotTables, Power BI and an independent Python data mining experiment.
 
-The final analytical design adopts a natural-key dimensional warehouse. All OLAP and reporting work must use the same final cube and business definitions.
+The authoritative technical architecture is the **Natural Keys implementation** documented in Chapters 2–4 of the group report. The business-analysis and data-mining responsibilities follow the revised **December 18, 2026 task**. Earlier implementation artifacts may be retained as development history; they do not represent the final architecture.
 
-## 2. Data Source and Preparation
+## 2. Dataset and Preparation
 
-- **Original dataset:** `DataCoSupplyChainDataset.csv`.
-- **Data dictionary:** `DescriptionDataCoSupplyChain.csv` (field descriptions, not a second transactional dataset).
-- The cleaned dataset is derived from the original transactional file.
-- The auxiliary `tokenized_access_logs.csv` file is outside the analytical scope.
-- The source contains 180,519 order-item records, 53 columns and 65,752 distinct orders.
-- Data preparation preserves the original transaction grain, financial amounts, negative profits and relevant delivery outcomes.
-- Excel preprocessing demonstrates selecting columns, removing duplicate dimension records and preparing dimension tables. The Excel preparation workbook is separate from the OLAP analysis workbook.
+The project uses one original transactional dataset.
 
-The dataset supports historical analysis of sales, product performance, customer segments, geographic destinations, delivery duration, late deliveries and shipping cancellations.
+| File | Role |
+| --- | --- |
+| DataCoSupplyChainDataset.csv | Original transactional dataset |
+| DescriptionDataCoSupplyChain.csv | Supporting attribute dictionary, not an additional transactional dataset |
+| DataCoSupplyChainDataset_clean.csv | Cleaned data derived from the original CSV; common input to integration and mining |
 
-## 3. Project Workflow
+The supplementary website access logs (`tokenized_access_logs.csv`) are outside the selected project scope.
+
+The original source contains **180,519 order-item records, 53 columns and 65,752 distinct orders**. Data preparation preserves the transaction grain, source financial amounts, negative-profit records and canceled deliveries. The cleaned data is used to select the attributes required for warehouse construction and analysis.
+
+The Excel dimensional-preparation workbook demonstrates selecting and copying relevant columns, removing duplicate dimension records and organizing dimension tables. It is distinct from the Excel OLAP workbook used for analysis of the deployed SSAS cube.
+
+## 3. System Workflow
 
 ```text
 Original DataCo CSV
         |
         v
-Cleaned transactional CSV and data validation
+Cleaned transactional CSV and validation
         |
-        +--> Excel preparation and dimensional data organization
+        +--> Excel-based dimensional preparation
         |
-        +--> SSIS / SQL Server data integration
+        +--> SSIS direct source-to-warehouse integration
         |           |
         |           v
-        |    DataCoDW_NaturalKeys
+        |    SQL Server: DataCoDW_NaturalKeys
+        |    10 physical dimensions + 1 physical fact
+        |           |
+        |           v
+        |    SSAS DSV: 11 imported tables + OrderDelivery Named Query
         |           |
         |           v
         |    SSAS Multidimensional Cube: DataCo
         |           |
-        |           +--> Cube Browser (manual analysis)
+        |           +--> SSAS Cube Browser (manual analysis)
         |           +--> MDX
         |           +--> Excel OLAP PivotTables
         |           +--> Power BI
         |
-        +--> Python Data Mining (independent order-level experiment)
+        +--> Python data mining (independent order-level experiment)
 ```
 
-The earlier staging and warehouse implementation, its SSIS packages, SQL scripts and validation evidence remain part of the project's development history. Do not confuse those earlier artifacts with the final Natural Keys schema used by SSAS.
+The final SSIS implementation loads the target dimensional tables and FactOrderItem directly from the cleaned source; it does not require the earlier staging-table architecture. The mining experiment uses the cleaned dataset independently and does not require the local SSAS server.
 
-## 4. Final Data Warehouse Architecture
+## 4. Final Relational Warehouse
 
-**SQL Server database:** `DataCoDW_NaturalKeys`
+**Database:** `DataCoDW_NaturalKeys` (SQL Server).
 
-The final relational warehouse has **10 physical dimension tables, one physical fact table and one order-level analytical view**. It uses natural keys from the source data rather than introducing surrogate keys for the final design. Product attributes are organized into a snowflake branch; the other dimensions support the applicable fact relationships.
+**Schema:** Snowflake Schema with **10 physical dimension tables and 1 physical fact table**. The normalized product branch connects DimProduct → DimCategory → DimDepartment. Existing natural identifiers and descriptive/composite keys are used instead of generated surrogate identity keys.
 
-### Dimension tables
+### 4.1. Dimension tables
 
-| Table | Natural key or identifying attributes | Analytical purpose |
-| --- | --- | --- |
-| DimDate | FullDate | Calendar year, quarter, month and date |
-| DimCustomer | CustomerId | Customer, segment and customer geography |
-| DimProduct | ProductId | Product analysis |
-| DimCategory | CategoryId | Product category |
-| DimDepartment | DepartmentId | Product department |
-| DimDestination | Market, OrderRegion, OrderCountry, OrderState, OrderCity | Geographic destination hierarchy |
-| DimShippingMode | ShippingMode | Shipping service |
-| DimTransactionType | TransactionType | Transaction method |
-| DimOrderStatus | OrderStatus | Order processing status |
-| DimDeliveryStatus | DeliveryStatus | Delivery outcome |
+| Table | Natural primary key | Records | Purpose |
+| --- | --- | ---: | --- |
+| DimDate | FullDate | 1,133 | Calendar attributes and two date roles |
+| DimCustomer | CustomerId | 20,652 | Customer segment and customer geography |
+| DimProduct | ProductId | 118 | Product analysis |
+| DimCategory | CategoryId | 51 | Product category |
+| DimDepartment | DepartmentId | 11 | Product department |
+| DimDestination | Market, OrderRegion, OrderCountry, OrderState, OrderCity | 3,772 | Destination geography |
+| DimShippingMode | ShippingMode | 4 | Shipping method |
+| DimTransactionType | TransactionType | 4 | Transaction type |
+| DimOrderStatus | OrderStatus | 9 | Order processing status |
+| DimDeliveryStatus | DeliveryStatus | 4 | Delivery outcome |
 
-The product branch follows `DimProduct` → `DimCategory` → `DimDepartment`. The same physical date dimension supports the order date and shipping date roles in the cube.
+The destination dimension uses the full five-attribute composite key to distinguish locations with identical names. OrderStatus and DeliveryStatus represent different aspects of an order and remain separate dimensions.
 
-### Fact table and analytical view
+### 4.2. Fact table
 
-| Object | Type | Grain | Reference record count |
-| --- | --- | --- | ---: |
-| FactOrderItem | Physical fact table | One row per OrderItemId | 180,519 |
-| OrderDelivery | Order-level analytical view | One row per OrderId | 65,752 |
+`FactOrderItem` is the only physical fact table. Its grain is one record per OrderItemId (natural primary key).
 
-`FactOrderItem` stores item-level quantities, sales, discounts, profit and related source attributes. `OrderDelivery` provides order-grain shipping measures so that a multi-item order does not multiply order counts or delivery durations.
+- 180,519 records and 180,519 distinct OrderItemId values.
+- 65,752 distinct OrderId values; OrderId is not the primary key.
+- OrderDate and ShippingDate both reference DimDate.
+- The five destination attributes jointly reference DimDestination.
+- Quantities, sales before discount, discount amount, sales after discount and recorded profit are preserved from the source.
+- ActualShippingDays, ScheduledShippingDays, LateDeliveryRisk and associated delivery attributes are retained.
+- LineCount defaults to one per order item.
 
-The order-level view is **not a second physical fact table**. Shipping cancellations remain available for analysis; their treatment depends on the selected measure and business question.
+The physical schema has 11 primary-key constraints, 11 foreign-key constraints and no identity columns in the warehouse tables, as documented in the Natural Keys validation.
 
-## 5. SSIS and Data Integration
+### 4.3. Order-level analytical source
 
-The integration stage selects relevant fields, standardizes data types, prepares dimensional records and loads transactional data into the warehouse. The repository retains the SSIS project, SQL scripts, data mapping, validation results and screenshots documenting the implemented work.
+`OrderDelivery` is a **Named Query defined within the SSAS Data Source View (DSV)**. It is not a physical fact table and is not a SQL Server view that must be created in the relational database.
 
-When reproducing the project:
+The Named Query retrieves 65,752 distinct order-level records from FactOrderItem using SELECT DISTINCT on OrderId and the corresponding order-level attributes. OrderId is its logical primary key. The query also defines numeric indicators for order count, canceled orders, eligible orders, late eligible orders and eligible actual shipping days.
 
-1. Use the cleaned dataset derived from the original DataCo CSV.
-2. Review the existing SQL scripts and SSIS run guide to identify the applicable preparation and loading steps.
-3. Recreate and populate the final Natural Keys warehouse, including its order-level view. A schema-only export does not replace the data-loading process.
-4. Verify row counts, natural keys, dimension relationships, data types and source-to-warehouse financial totals.
-5. Confirm that the final SSAS data source points to `DataCoDW_NaturalKeys`, not the earlier warehouse.
+This logical analytical source prevents repeated order counts and delivery-duration measures when one order contains multiple items. The relational warehouse still contains only 11 physical tables.
 
-The report explains data selection and transformations, including Derived Column where used, with before/after evidence. Reuse the actual configuration and execution evidence rather than describing unimplemented transformations.
+## 5. SSIS Data Integration
 
-## 6. SSAS Multidimensional Analysis
+The current SSIS implementation follows a direct source-to-warehouse architecture.
 
-- **SSAS project / deployed database:** `DataCo_SSAS_NaturalKeys`
-- **Cube:** `DataCo`
-- **Data source:** `DS_DataCoDW_NaturalKeys`
-- **Data source view:** `DSV_DataCoDW_NaturalKeys`
-
-The cube exposes eight database dimensions and separate Order Date and Shipping Date roles. The three user hierarchies are:
-
-- Calendar: Calendar Year → Calendar Quarter → Calendar Month → Date
-- Product Hierarchy: Department → Category → Product
-- Destination Hierarchy: Market → Region → Country → State → City
-
-The cube contains three measure groups:
-
-| Measure group | Purpose |
+| Package | Responsibility |
 | --- | --- |
-| Fact Order Item | Item-level sales, discount, quantity, profit and line count |
-| Distinct Orders | Distinct count of orders in the current dimensional context |
-| Order Delivery | Order-level delivery, eligibility, cancellation and shipping-duration measures |
+| Load_Dimensions_NaturalKeys.dtsx | Prepare and load all ten dimension tables |
+| Load_FactOrderItem_NaturalKeys.dtsx | Load transactional records into FactOrderItem |
+| Master_ETL_NaturalKeys.dtsx | Execute the dimension package followed by the fact package |
 
-Calculated measures include:
+The implemented transformations include:
 
-| Measure | Definition |
+- Flat File Source for the cleaned CSV.
+- Data Conversion for compatible destination types.
+- Multicast to distribute records into dimension-processing branches.
+- Sort with duplicate removal for dimension records.
+- Separate category and product loading tasks, respecting Department → Category → Product dependencies.
+- A SQL-generated calendar for DimDate, spanning order and shipping dates.
+- Order and shipping date conversion and OLE DB Destination loading.
+- A database default of one for LineCount.
+
+**Derived Column is not used in the implemented Natural Keys workflow**, as documented in Chapter 3.2.3. The necessary transformations are handled by Data Conversion, Sort, SQL calendar expressions, the LineCount database default, and SSAS calculations. Financial values are not unnecessarily recalculated.
+
+The Master ETL supports repeatable execution using controlled clearing and reloading of target tables in foreign-key-compatible order. Use a dedicated project database when running it, because the reload procedure clears existing target data.
+
+## 6. SSAS Multidimensional Cube
+
+| Component | Name |
+| --- | --- |
+| SSAS project and deployed database | DataCo_SSAS_NaturalKeys |
+| Relational database | DataCoDW_NaturalKeys |
+| Data Source | DS_DataCoDW_NaturalKeys |
+| Data Source View | DSV_DataCoDW_NaturalKeys |
+| Cube | DataCo |
+
+The DSV contains the 11 imported physical tables plus the OrderDelivery Named Query. The latter is configured inside SSAS, not added as a physical relational object.
+
+### 6.1. Dimensions and hierarchies
+
+There are **8 SSAS database dimensions** and **9 cube dimensions**. DimProduct combines the three physical product-related dimension tables into one analytical dimension. DimDate is used twice at cube level, as Order Date and Shipping Date.
+
+The three user-defined hierarchies are:
+
+- Calendar: Calendar Year → Calendar Quarter → Calendar Month → Date.
+- Product Hierarchy: Department → Category → Product.
+- Destination Hierarchy: Market → Region → Country → State → City.
+
+The cube uses natural attribute keys and the appropriate attribute relationships; geographical hierarchy keys include the corresponding parent geography.
+
+### 6.2. Measure groups and aggregation
+
+| Measure group | Source | Base measures |
+| --- | --- | --- |
+| Fact Order Item | FactOrderItem | Quantity, Sales Before Discount, Discount Amount, Sales After Discount, Profit Amount, Line Count (Sum) |
+| Distinct Orders | FactOrderItem | Distinct Orders (DistinctCount of OrderId) |
+| Order Delivery | OrderDelivery Named Query | Order Count, Canceled Order Count, Eligible Order Count, Late Order Count, Actual Shipping Days, Scheduled Shipping Days, Eligible Actual Shipping Days (Sum) |
+
+Fact Order Item and Distinct Orders have relationships with all nine cube dimensions. Order Delivery has relationships with eight cube dimensions and no relationship to DimProduct. Its IgnoreUnrelatedDimensions property is False, so delivery measures must not be interpreted as product-level measures.
+
+Distinct order counts are non-additive across overlapping groups; calculate the distinct count directly in the selected cube context rather than summing subgroup counts.
+
+### 6.3. Calculated measures
+
+| Measure | Formula |
 | --- | --- |
 | Average Order Value | Sales After Discount / Distinct Orders |
 | Profit Margin | Profit Amount / Sales After Discount |
@@ -125,41 +170,59 @@ Calculated measures include:
 | Average Actual Shipping Days | Eligible Actual Shipping Days / Eligible Order Count |
 | Shipping Cancellation Rate | Canceled Order Count / Order Count |
 
-The intended result for a zero denominator is null, as configured by the cube calculations. Ratios should be evaluated in the current cube context, not averaged across precomputed subgroup ratios. Distinct counts should not be added across overlapping dimensional groups.
+The cube uses MDX calculations with a null result for zero denominators. Ratios are evaluated from aggregated numerators and denominators in the current analytical context rather than by averaging subgroup percentages.
 
-### Analysis conventions
+The final cube has **14 base measures and 5 calculated measures (19 total)**.
 
-- Default time basis: Order Date, unless the question specifies otherwise.
-- Q01–Q05 exclude Delivery Status = Shipping canceled.
-- Q06–Q09 use order-level and eligible-order measures without an additional cancellation filter.
-- Q10 includes all orders so cancellation rates retain their correct denominator.
-- Product and financial analysis uses the item-level measures; shipping analysis uses order-level measures.
-- Sales After Discount and Profit Amount are source-based financial measures; the report does not assume a currency conversion.
+## 7. Validation and Business Rules
 
-### Reference validation totals
+The following reference results are established by the SQL and SSAS validation documented in Chapters 3 and 4. Amounts are displayed at the reported precision; use source values and the saved validation queries when performing exact comparisons.
 
-The reported source and cube results establish the following reference counts for the selected data:
+### Financial validation
 
-| Measure | Reference |
+| Measure | All records | Excluding Shipping canceled |
+| --- | ---: | ---: |
+| Sales Before Discount | 36,784,735.01 | 35,214,429.65 |
+| Discount Amount | 3,730,378.40 | 3,569,808.32 |
+| Sales After Discount | 33,054,402.38 | 31,644,665.08 |
+| Profit Amount | 3,966,902.97 | 3,806,420.63 |
+
+Additional full-scope checks: 180,519 order items, 384,079 units of total quantity and 33,784 negative-profit order-item records. Source financial measures, including negative values, are retained.
+
+### Order-level validation
+
+| Measure | Result |
 | --- | ---: |
-| Line Count | 180,519 |
-| All orders | 65,752 |
-| Canceled orders | 2,855 |
-| Eligible orders | 62,897 |
-| Late eligible orders | 36,048 |
-| Late delivery rate among eligible orders | 57.31% |
-| Shipping cancellation rate | 4.34% |
+| Order Count / full-scope Distinct Orders | 65,752 |
+| Canceled Order Count | 2,855 |
+| Eligible Order Count | 62,897 |
+| Late Order Count | 36,048 |
+| Actual Shipping Days | 230,191 |
+| Scheduled Shipping Days | 192,931 |
+| Eligible Actual Shipping Days | 220,235 |
+| Average Order Value (all records) | 502.71 |
+| Profit Margin (all records) | 12.00% |
+| Late Delivery Rate | 57.31% |
+| Average Actual Shipping Days | 3.5015 |
+| Shipping Cancellation Rate | 4.34% |
 
-For the non-canceled financial scope used in Q01–Q05, the reference sales after discount are approximately 31,644,665.08 and the distinct order count is 62,897. Use the saved SQL and MDX validation evidence to explain reconciliation and rounding.
+- Canceled orders are defined by Delivery Status = Shipping canceled, not by a similarly named Order Status value.
+- Eligible Order Count = Order Count − Canceled Order Count.
+- Late Order Count counts eligible orders with LateDeliveryRisk = 1.
+- Cancellations are retained in the warehouse. Delivery-rate and average-duration measures use their defined eligible-order denominators.
+- Order Date is the default temporal context for the ten business questions. The separate Shipping Date role is used for shipment-date analysis and validation.
+- Do not use item-level repeated shipping attributes as additive order-level measures.
 
-## 7. Business Questions and Reporting
+The final Natural Keys cube deployment, processing, financial validation, delivery validation, date-role checks, product-scope checks and MDX function demonstrations are documented in the report and repository evidence.
 
-The same ten business questions are used for SSAS Manual, MDX, Excel PivotTable and Power BI analysis.
+## 8. Ten Business Questions
+
+The December 18 group task uses the same ten questions across SSAS Manual, MDX, Excel and Power BI, subject to the capabilities of each tool.
 
 | ID | Business question | Main measures |
 | --- | --- | --- |
 | Q01 | Monthly Sales and Order Trend | Sales After Discount, Distinct Orders |
-| Q02 | Sales Contribution by Market and Region | Sales After Discount, contribution to grand total |
+| Q02 | Sales Contribution by Market and Region | Sales After Discount, share of selected grand total |
 | Q03 | Top 10 Products by Sales | Sales After Discount |
 | Q04 | Sales and Profitability by Category | Sales After Discount, Profit Amount, Profit Margin |
 | Q05 | Average Order Value by Customer Segment | Sales After Discount, Distinct Orders, Average Order Value |
@@ -169,93 +232,106 @@ The same ten business questions are used for SSAS Manual, MDX, Excel PivotTable 
 | Q09 | Monthly Late Delivery Trend | Eligible Order Count, Late Order Count, Late Delivery Rate |
 | Q10 | Shipping Cancellation Rate by Market and Transaction Type | Order Count, Canceled Order Count, Shipping Cancellation Rate |
 
-Use the same dimensional context, filters and definitions when comparing results across tools. Q02 contributions use the selected grand total, not an individual parent market's total. Q03 ranks products by sales. Q08 interpretations account for the size of each eligible-order population.
+### Analytical conventions
 
-- **SSAS Manual:** visual exploration in Cube Browser, with captured results.
-- **MDX:** reproducible queries, including validation and examples of analytical functions such as TOPCOUNT, GENERATE, CROSSJOIN and DRILLDOWNLEVEL where implemented.
-- **Excel:** genuine OLAP PivotTables connected to the final DataCo cube; separate from the preparation workbook.
-- **Power BI:** cube-connected report using at least Matrix, Table and Chart visuals, with the ten questions mapped to the relevant visuals.
+- Q01–Q05 exclude Shipping canceled.
+- Q06–Q09 use the order-level and eligible-order measures without an additional Delivery Status filter.
+- Q10 includes all orders to preserve the correct cancellation denominator.
+- Q02 uses the selected grand total for contribution percentages, not the subtotal of each parent market.
+- Q03 ranks products in the selected non-canceled sales scope.
+- Q08 interpretation considers eligible-order volume alongside rates.
 
-## 8. Data Mining
+MDX validation includes NON EMPTY, MEMBERS, CrossJoin, TOPCOUNT, GENERATE, DRILLDOWNLEVEL and EXCEPT as demonstrated in Chapter 4. Business-analysis MDX queries are distinct from the cube-validation queries.
 
-Data mining is carried out independently in Python using the cleaned dataset. It does not require access to the local SSAS instance.
+### Power BI report organization
 
-The experiment uses order-level observations, analyzes the distribution of the delivery target, excludes information unavailable at prediction time, and compares two suitable machine learning algorithms under the same evaluation conditions.
+| Planned report page | Questions |
+| --- | --- |
+| Sales Overview | Q01–Q02 |
+| Product and Profitability | Q03–Q05 |
+| Shipping Performance | Q06–Q10 |
 
-The final prediction formulation (late-delivery occurrence, delay severity, or an appropriate alternative within the delivery-delay objective) and model configuration are determined after exploratory analysis and baseline evaluation. Logistic Regression and Random Forest are initial candidates for binary classification, not proof of final model selection or performance.
+The Power BI report must demonstrate Matrix, Table and Chart visuals. Excel PivotTables must use the deployed DataCo cube, not the independent preprocessing workbook. A business-analysis question should use matching definitions and filtering across tools; differences in sort order or visualization do not change the underlying measure values.
 
-See `DataCo_Mining_Review.md` for the current experimental plan, responsibilities and acceptance criteria.
+## 9. Data Mining
 
-## 9. Repository Artifacts
+Châu performs the entire data mining experiment independently in Python using the cleaned CSV. No SSIS or SSAS installation is required on Châu's machine for this workstream.
 
-Main artifacts include:
+Use one observation per order and exclude orders with Delivery Status = Shipping canceled. The expected eligible population is 62,897 orders before mining-specific validation. Check target distributions, class imbalance, delay duration and data leakage before final selection.
+
+| Direction to investigate | Prediction task | Candidate algorithms |
+| --- | --- | --- |
+| Classification | Predict whether an eligible order is late | Logistic Regression and Random Forest Classifier |
+| Regression | Predict the number of days an eligible order is delayed | Linear Regression and Random Forest Regressor |
+
+The two directions are exploratory alternatives, not two separate final projects. Châu performs preliminary investigation and agrees with Nguyên on the final direction and two algorithms. Only the two algorithms in the selected direction constitute the official model comparison. Use a common evaluation population and protocol within that direction, and appropriate metrics; do not directly compare classification accuracy with regression MAE.
+
+The detailed experiment and acceptance plan is documented in `DataCo_Mining_Review.md`. Final model selection, metrics and figures are recorded in the actual mining artifacts and Chapter 6 when experiments are complete. This README does not assert a model choice or performance result.
+
+## 10. Repository Artifacts and Reproduction
+
+The repository contains or is intended to receive the following final work products. An artifact listed here is a deliverable, not proof that it has already been committed.
 
 | Artifact | Purpose |
 | --- | --- |
-| Original and cleaned DataCo CSVs; data dictionary | Data source, preparation and traceability |
+| Original CSV, data dictionary and cleaned CSV | Data source and preparation |
 | DataCo_Excel_Preparation.xlsx | Excel dimensional preparation evidence |
-| SSIS project, SQL scripts and related guide | Data integration and warehouse construction |
+| Natural Keys SQL scripts and three SSIS packages | Final warehouse and ETL |
 | `ssas/DataCo_SSAS_NaturalKeys/` | Final SSAS multidimensional project |
-| `ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx` | Cube validation |
-| `ssas/analysis/DataCo_Business_Analysis.mdx` | Q01–Q10 business queries |
-| `docs/images/` | Warehouse, SSIS, SSAS and reporting evidence |
-| DataCo_Mining_Review.md | Data mining scope, review and work assignment |
-| DataCo_OLAP_Analysis.xlsx | OLAP workbook to be finalized and committed |
-| Power BI .pbix file | Cube-connected report to be finalized and committed |
-| Python source, notebooks and model results | Data mining deliverables |
+| `ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx` | Final cube validation queries |
+| Business-analysis MDX queries for Q01–Q10 | Reproducible analysis |
+| `docs/images/` | Recorded technical and analytical screenshots |
+| DataCo_OLAP_Analysis.xlsx | Excel workbook connected to the cube |
+| Power BI .pbix file | Cube-connected business report |
+| DataCo_Mining_Review.md | Agreed scope, review and experimental plan |
+| Python source, notebooks, figures and results | Data mining deliverables |
+| Final DOCX and PDF report | Submission report |
 
-Earlier versions of SQL/SSAS artifacts may be retained for traceability. The Natural Keys SSAS project and its corresponding validation queries are the authoritative final cube artifacts.
+### Local setup
 
-## 10. Running the Analysis
+Required tools include SQL Server Database Engine, SSIS, SSAS in Multidimensional mode, SSMS, Visual Studio with the relevant SSIS/SSAS extensions, Excel, Power BI Desktop and a Python environment for the independent mining workstream.
 
-Required tools include SQL Server Database Engine, SQL Server Integration Services, SQL Server Analysis Services in Multidimensional mode, SSMS, Visual Studio with the corresponding SSIS/SSAS project extensions, Excel, Power BI Desktop and a Python environment for mining.
+1. Obtain the cleaned source from the repository's data artifacts.
+2. Use the **Natural Keys** relational schema scripts to create DataCoDW_NaturalKeys. Do not prepare the earlier staging-based warehouse as the final SSAS source.
+3. Configure the Natural Keys SSIS Flat File and OLE DB connections. Execute Master_ETL_NaturalKeys.dtsx on the dedicated project database and check the documented dimensions, fact counts, keys and consolidated values.
+4. Open `ssas/DataCo_SSAS_NaturalKeys/DataCo_SSAS_NaturalKeys.slnx`. Configure its relational data source and target Analysis Services instance for your environment.
+5. Verify that the project DSV contains OrderDelivery as a Named Query. No second physical fact or SQL Server view named OrderDelivery is required. Build, deploy and process the final cube.
+6. Run the Natural Keys validation MDX statements, then the Q01–Q10 business-analysis queries. Connect the query window to DataCo_SSAS_NaturalKeys and select the DataCo cube.
+7. Connect Excel and Power BI to that same deployed cube and compare results using the approved filters and measures.
+8. Run the Python experiment independently with the cleaned dataset, following its documented configuration.
 
-1. Prepare the final warehouse using the applicable scripts and integration procedure.
-2. Open `ssas/DataCo_SSAS_NaturalKeys/DataCo_SSAS_NaturalKeys.slnx` in Visual Studio.
-3. Configure the SQL data source and deployment server for the local environment.
-4. Build, deploy and process the cube. Confirm that the deployed database is `DataCo_SSAS_NaturalKeys` and the selected cube is `DataCo`.
-5. Execute the Natural Keys validation MDX statements in SSMS, then run the business-analysis queries.
-6. Connect Excel through the SSAS cube and reproduce the PivotTables using the approved questions.
-7. Connect Power BI to the same cube and compare the visuals with MDX and Excel values.
-8. Run the mining experiment separately following its documented preprocessing, environment and evaluation procedure.
+Excel and Power BI reports connect to a local Analysis Services instance in Nguyên's working environment. To refresh live data on another computer, an accessible instance with the corresponding cube and compatible connection settings is required. Copying the report files alone does not deploy the cube.
 
-Excel and Power BI use a local SSAS instance. Opening their files on another computer does not automatically provide access to the original server. To refresh or interact with live cube data, deploy/process the same cube on an accessible SSAS instance and configure the connection accordingly. Screenshots and report figures provide evidence of results from the working environment.
+## 11. Team Responsibilities and Report Structure
 
-## 11. Team Responsibilities
+The December 18, 2026 task is the authoritative allocation for reporting and data mining.
 
-The current task allocation follows the revised plan agreed on December 18, 2026.
-
-| Workstream | Owner |
+| Workstream / report section | Owner |
 | --- | --- |
-| Source data preparation, validation support, Chapter 1 evidence | Châu, with Nguyên responsible for the already assigned technical preparation work |
-| Warehouse, SSIS, final SSAS cube and technical validation | Nguyên |
-| SSAS Manual and MDX for all Q01–Q10 | Nguyên |
-| Cube-connected Excel and Power BI reports for all Q01–Q10 | Nguyên |
-| Chapter 5 — Business Analysis and Reporting | Nguyên |
-| Entire Data Mining experiment and Chapter 6 | Châu |
-| Final report compilation and formatting | Châu, with technical review by Nguyên |
+| Chapter 1.1–1.2: problem, objectives and workflow | Nguyên |
+| Chapter 1.3–1.5: dataset description, quality and cleaning | Châu |
+| Chapter 1.6: Excel dimensional preparation | Châu writes; Nguyên provides the preparation workbook and evidence |
+| Chapters 2–4: warehouse, SSIS and SSAS | Nguyên |
+| SSAS Manual and MDX for Q01–Q10 | Nguyên |
+| Cube-connected Excel and Power BI for Q01–Q10 | Nguyên |
+| Chapter 5: Business Analysis and Reporting (all ten questions) | Nguyên |
+| Entire data mining workflow, both selected algorithms and Chapter 6 | Châu |
+| Chapter 7: Conclusion and Future Work | Nguyên; Châu provides mining results |
+| Final report compilation, formatting and DOCX/PDF export | Châu; Nguyên reviews technical consistency |
 
-Nguyên is responsible for the analysis tools that depend on his local SSAS installation. Châu is responsible for the independent Python mining experiment, including both final algorithms. The detailed writing division of the report follows the revised December 18 task and the group's updated report allocation; the earlier split of Q01–Q05 versus Q06–Q10 and the earlier division of the two mining algorithms no longer apply.
+Nguyên owns the technical reporting tools that depend on his SSAS installation. Châu owns the independent mining experiment. The earlier division of the ten business questions or of the individual mining algorithms is superseded.
 
-## 12. Current Status and Final Submission
+## 12. Final Submission
 
-As of December 20, 2026, based on the team's reported progress:
+The official submission is a Google Drive folder shared with `phungntk@uit.edu.vn` containing:
 
-- Warehouse integration and SSAS Natural Keys implementation/validation: completed in the working environment.
-- SSAS Manual and MDX Q01–Q10: completed and reported pushed.
-- Excel preprocessing evidence: completed and reported pushed.
-- Excel OLAP analysis: complete and commit the workbook after checking all questions; screenshots alone are not the workbook deliverable.
-- Power BI: complete and commit the report file and analysis evidence.
-- Data mining: Châu's workstream; final target/model decision and experimental results are pending confirmation.
-- Report: complete and reconcile the remaining chapters and evidence before submission.
-
-The official submission is a shared Google Drive folder containing:
-
-1. Final report (DOCX and PDF; maximum 100 pages).
+1. Final project report (DOCX and PDF; maximum 100 pages).
 2. Dataset.
 3. SSIS project.
-4. SSAS project, Power BI file and Excel file(s).
-5. Data Mining Python file(s) and related artifacts.
-6. Videos, if prepared as bonus material.
+4. SSAS project, including the Power BI file and Excel file(s).
+5. Data mining Python file(s) and related artifacts.
+6. Videos, if prepared for bonus credit.
 
-Share access with the instructor at `phungntk@uit.edu.vn`. A presentation slide deck is not part of the agreed submission work.
+A presentation slide deck is not part of the group's agreed submission work.
+
+This README records the stable technical design, requirements and responsibilities. Actual completion and experiment results are determined from the committed artifacts and validated report rather than inferred from a planned deliverable list.

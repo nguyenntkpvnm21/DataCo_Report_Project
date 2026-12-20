@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "bc05697f6cc517b0f6f04fbf11f67fc98dec2841",
+  "historical_snapshot_findings": {
+    "initial": {
+      "mismatch_count": 42,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "historical_sha256": "7dcb8d7e5188818088d0b97611d31779cd9f28f97ae82ffeceebc701f520a86b",
+          "pre_remediation_sha256": "99a9ac8369fa7f11dfddd2eac62106889c3bd61ba3255cd1e0c1fa4bbdd5d1c8"
+        },
+        {
+          "path": ".gitignore",
+          "historical_sha256": "aea766d1d4e81bfdc9cd513028d95e6ab7d6bf65848762e76e7743ee8d57049d",
+          "pre_remediation_sha256": "63782e54c927056597519599329cd3f22c9ad619d45f57f65564d73de3a3cabc"
+        },
+        {
+          "path": "README.md",
+          "historical_sha256": "31416b8da57cd8ed02ccb2ad54ffae05e19636f5d97a6e14afe8aab8ad179efd",
+          "pre_remediation_sha256": "1772d2981edbee73a66166ad4e0a2d35130e577afa6295aa96c59738dc3c8dd9"
+        },
+        {
+          "path": "docs/Chau_Change_Log.md",
+          "historical_sha256": "cda1955310231d05adbb21ea8f87093a78dbe88922a0666691c736e7d4118b4e",
+          "pre_remediation_sha256": null
+        },
+        {
+          "path": "docs/Chau_SQL_Reconciliation.md",
+          "historical_sha256": "db90d1103cc2ab5ab99518293a4b8803765f0b5f59999650f30227c87c78de27",
+          "pre_remediation_sha256": "d50d261aa6a0e4624f74d5c77605237cfc3c89e9d2a802b6a8eff4d7d07e233b"
+        },
+        {
+          "path": "docs/Chau_Task_Status.md",
+          "historical_sha256": "da937f956391fbe871697083258ef0a8d93b4fae6dd3e8b65f2afad4f89752b8",
+          "pre_remediation_sha256": null
+        },
+        {
+          "path": "docs/Chau_Validation_Run_Guide.md",
+          "historical_sha256": "67b132ec70c9661c6a7d38fcd0200b872c47c493923a235efd4292d4da95df76",
+          "pre_remediation_sha256": "8625da4e1215b7cdba0aab4ad42022a5935577f6baa957f827acebf7ce7996e8"
+        },
+        {
+          "path": "docs/DataCo_Dashboard_Mapping.md",
+          "historical_sha256": "38af930a0986e98db88a66047a3335fb283e92152319288d2659069584132b75",
+          "pre_remediation_sha256": "a9fcfdb784cd28376866f2bfd22b28b2958df17e36b10ce56b3634fc6f7079be"
+        },
+        {
+          "path": "docs/DataCo_DW_Review.md",
+          "historical_sha256": "99b68f06ed5e975095a4a575977b2ffe5c58ecf65a39011b6f57a8aa816ffe7f",
+          "pre_remediation_sha256": "8a1a5956d34fa4737443be38e8a6e03d26124b9e8a8ddefdd30da6a26453fdc5"
+        },
+        {
+          "path": "docs/DataCo_Excel_Pivot_Guide.md",
+          "historical_sha256": "ae2c6fae0acb8c2b2492b43aa0cd2b62d6d7be0399a80cbe7be98889b2c59944",
+          "pre_remediation_sha256": "9f46df449f84473f990fc033122f56b7aab62df838331da53fd7ce051ae887c1"
+        },
+        {
+          "path": "docs/DataCo_Mining_Review.md",
+          "historical_sha256": "be384a38cc01ff1f03225444aef00eaed7cd9b15861298f117bb05dade405847",
+          "pre_remediation_sha256": "60b29189431b5640c27b43e95fb7305e7200f0ea8deb274abe21e7c09643f3f5"
+        },
+        {
+          "path": "docs/DataCo_Report_Results_Pack.md",
+          "historical_sha256": "ce4b5a6f0bad73efec78051ef421d0d8f915fd77801898f58b6a8676acbddca7",
+          "pre_remediation_sha256": "3ddd17389998eaa5d4f7408edab7d76c3dae01df22701fe9ba9cffd61951b8c8"
+        },
+        {
+          "path": "docs/DataCo_SSAS_Review.md",
+          "historical_sha256": "9e50b464cf81da2a2cdfcab6ffaf20538263bf7808f83544ef10979ba0093a89",
+          "pre_remediation_sha256": "5f6c4c5dbb87bed3929d61b1bcb4860e9d6d9f1f390557f60116cebbaf9470ec"
+        },
+        {
+          "path": "docs/Source_to_Warehouse_Mapping.md",
+          "historical_sha256": "6886ff158064f138b24b07177f59b19df79d6b3c77af7b394c08c8f3e47092dc",
+          "pre_remediation_sha256": "c6aa6eb6398be3ddff02edfebe9a41f5639a4bfe636f7e418b1ece6c5e4d2fbb"
+        },
+        {
+          "path": "docs/SSAS_Run_Guide.md",
+          "historical_sha256": "9c98faa83a3d325cace4400499962934b603ca601d25c05346ce5397ae672025",
+          "pre_remediation_sha256": "2b0e355fdc9299fa43a0f6ebc6d0df09dc596b1f906abaa555ae445fe1b6fe61"
+        },
+        {
+          "path": "docs/SSAS_Validation_Notes.md",
+          "historical_sha256": "531ce8223e8aaced23bef715646e36c546998ad6a5ab11cbc3adfecfece7d619",
+          "pre_remediation_sha256": "4c034f855b7555f93f6c81f868ba577647e709480a461ff15a758287b7d0d13a"
+        },
+        {
+          "path": "docs/SSIS_Handoff_Files.txt",
+          "historical_sha256": "6f0deb77fabfa2ebe820a3461331ab659a72dd0df31ce3f4ec607bc058971f48",
+          "pre_remediation_sha256": "146f4474620eb0489cf362e461c73a12302406fad1bb5d17a93624556079feac"
+        },
+        {
+          "path": "docs/SSIS_Run_Guide.md",
+          "historical_sha256": "4eb0120d480a5a0de113db9d726c4b4f00c7e7e3bc766359461d2cc4d98f1f53",
+          "pre_remediation_sha256": "c38fa351182d5f5ce0e3caaa5021364f7382ba8b2b3b0d9563626d3b31c374d3"
+        },
+        {
+          "path": "docs/SSIS_Validation_Results.md",
+          "historical_sha256": "cb6f477ff5e3840f3c397a5a90207dd3426244e394bfa74a45ae9944324f17f7",
+          "pre_remediation_sha256": "6f560e1dec9dd1ae22abdce5e550890f617c7bb41b31702c956395b2c7994db8"
+        },
+        {
+          "path": "notebooks/DataCo_Analysis_Validation.ipynb",
+          "historical_sha256": "2fb0208e4313f981372d714b056c2cea4ca9d4d3830d65d0193d0c7d6336f10f",
+          "pre_remediation_sha256": "d29ce22a54382cdafe93bb29afca4065988d0605ff9a1ed4a8e3767814a8758f"
+        },
+        {
+          "path": "notebooks/DataCo_Data_Preparation.ipynb",
+          "historical_sha256": "ac5798f7ea6e34bc0c376e2c57c603e7e6c9d0cede112784b6b82feba3f890d5",
+          "pre_remediation_sha256": "c798948578058bb7690a15ba121577a68f0e23217d62c40a2b5be56e7d65fc44"
+        },
+        {
+          "path": "reports/DataCo_Analysis_Validation.xlsx",
+          "historical_sha256": "eca8fb660d72021387fef45ee22ae40249b0567a1be0a93db27f6ecbc35fc1d6",
+          "pre_remediation_sha256": "c4f0369308a736bdfd0298364efccd12dab6eea2858f0f383e8dd9d80864791e"
+        },
+        {
+          "path": "reports/DataCo_Data_Preparation_Report.md",
+          "historical_sha256": "0b87c395a8ae299ce75cf266ed645c608bfff4d35442128f695cb429dfc0631d",
+          "pre_remediation_sha256": "69aae4ffe7352f4db598c30b1db5e20fcf3c88970a5108baac38675516e83f4e"
+        },
+        {
+          "path": "scripts/chau_compile_results.py",
+          "historical_sha256": "6dbb2828dba7f2fc2d3e1fd315b69386d0a6b2eb31ae86bd5144182601e2088b",
+          "pre_remediation_sha256": "4bb2e7b3d71c257f7e0d33b427705c5a9de487961a4cb68028aa8bf1c22e4979"
+        },
+        {
+          "path": "scripts/chau_extend_ssas_workbook.py",
+          "historical_sha256": "b2eb52098adb0653870316c9b6e50b77e069ee7c429e6cb2bbeba3d1973ba5c1",
+          "pre_remediation_sha256": "950a440b57bc829ebba8a4a0826c8fb0d066b7ccaeb5ac66d367182495a09f92"
+        },
+        {
+          "path": "scripts/chau_ssas_reference.py",
+          "historical_sha256": "4e1cbbc2997dc1e44a230b174adeabf14ba557696dea4a02b25ffc7cb5054730",
+          "pre_remediation_sha256": "c90a5f14405c2c08de51a1b52c3f0e832637c0abc62167079ab232aa14af758c"
+        },
+        {
+          "path": "scripts/chau_ssas_workbook.mjs",
+          "historical_sha256": "50caf23ce3914b7259975cecb88f568c79e556354a45a9364bc13aee3ce2b4a9",
+          "pre_remediation_sha256": null
+        },
+        {
+          "path": "scripts/chau_update_workbook.py",
+          "historical_sha256": "8e7a94f61c85f001ebe005dac23e54f30f217d53cd8d162112834ecf53c47177",
+          "pre_remediation_sha256": "d601a0fc811d4692c64754fcd96e4a54486aead6c37c2ef767cca77d71e2291a"
+        },
+        {
+          "path": "scripts/chau_validate.py",
+          "historical_sha256": "05646eea8889621be6fa61646ce5e929e2fa6cd7edf1915447258b569d34eae7",
+          "pre_remediation_sha256": "17ffef2481d6f92a31fdd439f24c459d41de2e2039b1182f7ee1cd068a95573e"
+        },
+        {
+          "path": "scripts/chau_verify.py",
+          "historical_sha256": "a5b8ffe74d2802770a9ee2b2a822a99877cf74291ada7e4e18e05562b2e754fa",
+          "pre_remediation_sha256": "d78bf46458c14b17e828b964bbd4249fd97271d121afb384885d7e6ee45cdd06"
+        },
+        {
+          "path": "scripts/requirements-chau-validation.txt",
+          "historical_sha256": "c41b08c7f05a0f9d9e9fbba6d8602e44af43de2e7147315b89c23a32ea1db0d8",
+          "pre_remediation_sha256": "289182084fc6c58fa70aa6e9dc518694d3053d3d0383c5240f32ee8209b6a725"
+        },
+        {
+          "path": "scripts/ssis_acceptance.py",
+          "historical_sha256": "adec7a3109a643782845bc099c52bac09691ff5159908fb0bd80c6e478b0ab80",
+          "pre_remediation_sha256": "63e91601746255d9a7cee00c935e549bfaa62b27758799f37202f14086428bec"
+        },
+        {
+          "path": "scripts/test_chau_ssas_validation.py",
+          "historical_sha256": "22476760b8e17f8bdb0e444b34e7df1fed3c0cb7f6726c3655ec24a92d1b1eb6",
+          "pre_remediation_sha256": "275996a74bffad89770e49c6163e1c97333e28f8d10b66ee911de0267c1665c3"
+        },
+        {
+          "path": "reports/ssas_validation/approved_question_specification.json",
+          "historical_sha256": "51b3d70d9af1e5b48043bd7e0731b71fe605b7f342c4aa2827dc04e3bec39159",
+          "pre_remediation_sha256": "c2615ad9caba10b774bf322bb185a6ddbf3bd8687df6445059afcb640ec563e2"
+        },
+        {
+          "path": "reports/ssas_validation/final_preservation.json",
+          "historical_sha256": "51843f16d00cd384be00555b9241ba765d02551207a17a24ac19b4313aa63ca0",
+          "pre_remediation_sha256": null
+        },
+        {
+          "path": "reports/ssas_validation/reference_provenance.json",
+          "historical_sha256": "140def775e81f98f9c0c67aaf83b3927f0417cfef7d5f6cdc9ad35dc03a188ab",
+          "pre_remediation_sha256": "4cbb7eb75fa8f6c37652c16b44ba9f37f14a920b16ecf76051915106cd406101"
+        },
+        {
+          "path": "reports/ssas_validation/reference_tests.csv",
+          "historical_sha256": "cd78ca47ab92a8e1f0fbb177ae2e8515ae1514ba48c35bc905dc7cf4c2879f6b",
+          "pre_remediation_sha256": "7bc2fbb9aac0b9f2f1698d1e4ec569b33b73c41658a175752ab0aeca5c47bb18"
+        },
+        {
+          "path": "reports/ssas_validation/reference_tests.json",
+          "historical_sha256": "5dfe0641579d57771add5c59c0c92c2ed62d37574f2285a2783359c0c3768c97",
+          "pre_remediation_sha256": "fa522b1eeb69f07a6708c4547534cb1eefcb7a1fffb8032c05250813f1bb41c6"
+        },
+        {
+          "path": "reports/ssas_validation/source_hierarchy_checks.json",
+          "historical_sha256": "f5d2c2c8b99915c3617e83d3379d1cb2d8babb8fff7ccc7faa7cbeac9fbb364f",
+          "pre_remediation_sha256": "7136f20237fa26deef2064c596c45868558d54756c22af1753915e4addd5bc80"
+        },
+        {
+          "path": "reports/ssas_validation/workbook_preservation.json",
+          "historical_sha256": "71a951bf1223155ec780b2289597ba4e11b197033e30cbc43604a9f1181f550a",
+          "pre_remediation_sha256": "14891f12c36f7d74656a517d9100699c81bd18677839ecca505ca5d17f157168"
+        },
+        {
+          "path": "reports/ssas_validation/workflow_status.json",
+          "historical_sha256": "2d6b00da7c944ed9db0a594eba700eee467f7e83ef3150415b89c6e716b562a4",
+          "pre_remediation_sha256": "a2cdc4e44f03a6200d2edd4de7ffb43601b3b31dffbe20df0e503b515d9e4b81"
+        },
+        {
+          "path": "analysis/mdx/README.md",
+          "historical_sha256": "dcfefd5704842fdf267f6494ceb7d38f902c844fe50bb7b0763fb6867fc4afcd",
+          "pre_remediation_sha256": "cc9a192cf73bf5e96907bdecd1d914ec90df44495d76686fd7194218e33f824f"
+        }
+      ]
+    },
+    "phase2": {
+      "mismatch_count": 2,
+      "files": [
+        {
+          "path": "notebooks/DataCo_Analysis_Validation.ipynb",
+          "historical_sha256": "2fb0208e4313f981372d714b056c2cea4ca9d4d3830d65d0193d0c7d6336f10f",
+          "pre_remediation_sha256": "d29ce22a54382cdafe93bb29afca4065988d0605ff9a1ed4a8e3767814a8758f"
+        },
+        {
+          "path": "notebooks/DataCo_Data_Preparation.ipynb",
+          "historical_sha256": "ac5798f7ea6e34bc0c376e2c57c603e7e6c9d0cede112784b6b82feba3f890d5",
+          "pre_remediation_sha256": "c798948578058bb7690a15ba121577a68f0e23217d62c40a2b5be56e7d65fc44"
+        }
+      ]
+    }
+  },
+  "tracked_mining_files": 144,
+  "artifact_only_missing_before_remediation": [
+    "No public anonymized CSV outside ZIP",
+    "No standalone data-free verifier",
+    "Notebook/test code required ignored cohort/split/model binaries"
+  ],
+  "portability_corrections": [
+    "Separate data-free standard-library verification",
+    "Independent external workspace and clean Python 3.13 environment",
+    "No Git dependency for cohort generation",
+    "Explicit source/dictionary acquisition and hash checks",
+    "Audited historical transitions rather than replacing snapshots",
+    "Six report sections, seven tables and ten selected figures",
+    "Clean technical metadata and current catalogs"
+  ],
+  "dependencies": "Pinned direct dependencies install successfully in a new Python 3.13 venv; full freeze recorded separately",
+  "ignored_required_for_original_model_checks": [
+    "data/mining/order_cohort.csv",
+    "data/mining/split_ids.csv",
+    "data/mining/official_models/*.joblib",
+    "data/mining/official_*_predictions.csv"
+  ],
+  "historical_archives": "Original records retained unchanged at Git commit bc05697 and in an external local history archive; no archive with session material is included in the clean submission.",
+  "finding_scope": "Baseline immediately before T14-T20 remediation; subsequent editorial changes are listed separately in provenance/approved_changes.json."
+}

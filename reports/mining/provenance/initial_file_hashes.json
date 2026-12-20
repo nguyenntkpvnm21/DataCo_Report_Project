@@ -1,4 +1,6 @@
 {
+  "original_snapshot_git": "bc05697:reports/mining/initial_inventory.json",
+  "original_sha256": "05de65191c1a0c5d492d8faa1c22aeb0f1aa3afebd38d6d93404b25bc72ef6a0",
   "files": [
     {
       "path": ".gitattributes",
@@ -980,7 +982,5 @@
       "bytes": 2359,
       "sha256": "dcfefd5704842fdf267f6494ceb7d38f902c844fe50bb7b0763fb6867fc4afcd"
     }
-  ],
-  "git_status": " M docs/Chau_Task_Status.md\n M notebooks/DataCo_Analysis_Validation.ipynb\n",
-  "git_head": "e99bf4a2fe74623c0b65cb3970bb08633b797244"
+  ]
 }

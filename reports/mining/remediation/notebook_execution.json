@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "fresh_kernel_per_notebook": true,
+  "python": "3.13.11",
+  "workflow": "Read-only artifact display; no training",
+  "notebooks": [
+    {
+      "path": "notebooks/DataCo_Mining_Exploration.ipynb",
+      "status": "PASS",
+      "code_cells": 3,
+      "errors": 0,
+      "seconds": 7.455274799998733
+    },
+    {
+      "path": "notebooks/DataCo_Mining_Modeling.ipynb",
+      "status": "PASS",
+      "code_cells": 4,
+      "errors": 0,
+      "seconds": 3.672364500002004
+    }
+  ]
+}

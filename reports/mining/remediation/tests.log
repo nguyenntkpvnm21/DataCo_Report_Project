@@ -1,3 +1,16 @@
+test_artifacts_need_no_source_csv_models_or_git (test_dataco_handoff.ArtifactReview.test_artifacts_need_no_source_csv_models_or_git) ... ok
+test_corrupt_accepted_figure_is_rejected (test_dataco_handoff.ArtifactReview.test_corrupt_accepted_figure_is_rejected) ... ok
+test_ledger_cannot_approve_immutable_evidence_change (test_dataco_handoff.ArtifactReview.test_ledger_cannot_approve_immutable_evidence_change) ... ok
+test_modified_anonymous_prediction_is_rejected (test_dataco_handoff.ArtifactReview.test_modified_anonymous_prediction_is_rejected) ... ok
+test_modified_frozen_threshold_is_rejected (test_dataco_handoff.ArtifactReview.test_modified_frozen_threshold_is_rejected) ... ok
+test_modified_metric_evidence_is_rejected (test_dataco_handoff.ArtifactReview.test_modified_metric_evidence_is_rejected) ... ok
+test_seven_tables_and_exact_ten_selected_figures (test_dataco_handoff.ArtifactReview.test_seven_tables_and_exact_ten_selected_figures) ... ok
+test_wrong_report_structure_is_rejected (test_dataco_handoff.ArtifactReview.test_wrong_report_structure_is_rejected) ... ok
+test_approved_deletion_does_not_allow_resurrection (test_dataco_handoff.HistoricalTransitions.test_approved_deletion_does_not_allow_resurrection) ... ok
+test_current_approved_snapshots_still_cover_every_record (test_dataco_handoff.HistoricalTransitions.test_current_approved_snapshots_still_cover_every_record) ... ok
+test_exact_approved_replacement_and_unauthorized_change (test_dataco_handoff.HistoricalTransitions.test_exact_approved_replacement_and_unauthorized_change) ... ok
+test_no_blanket_hash_exception (test_dataco_handoff.HistoricalTransitions.test_no_blanket_hash_exception) ... ok
+test_tied_scores_and_frozen_operating_point (test_dataco_handoff.HistoricalTransitions.test_tied_scores_and_frozen_operating_point) ... ok
 test_cohort_targets (test_dataco_mining.MiningAcceptance.test_cohort_targets) ... ok
 test_conflicting_orders_and_duplicate_items_rejected (test_dataco_mining.MiningAcceptance.test_conflicting_orders_and_duplicate_items_rejected) ... ok
 test_existing_files_preserved (test_dataco_mining.MiningAcceptance.test_existing_files_preserved) ... ok
@@ -9,8 +22,8 @@ test_train_only_preprocessing_unknown_categories (test_dataco_mining.MiningAccep
 test_validation_predictions_and_metrics_independent (test_dataco_mining.MiningAcceptance.test_validation_predictions_and_metrics_independent) ... ok
 test_all_test_and_validation_metrics_independent (test_dataco_official.OfficialArtifacts.test_all_test_and_validation_metrics_independent) ... ok
 test_approval_and_chronological_freeze (test_dataco_official.OfficialArtifacts.test_approval_and_chronological_freeze) ... ok
+test_independent_reproduction_receipt_for_all_configurations (test_dataco_official.OfficialArtifacts.test_independent_reproduction_receipt_for_all_configurations) ... ok
 test_inference_loader_for_baseline_and_official_models (test_dataco_official.OfficialArtifacts.test_inference_loader_for_baseline_and_official_models) ... ok
-test_official_models_retrain_reproducibly_on_train (test_dataco_official.OfficialArtifacts.test_official_models_retrain_reproducibly_on_train) ... ok
 test_phase1_and_regression_preserved (test_dataco_official.OfficialArtifacts.test_phase1_and_regression_preserved) ... ok
 test_saved_models_predictions_and_training_identity (test_dataco_official.OfficialArtifacts.test_saved_models_predictions_and_training_identity) ... ok
 test_tampered_frozen_file_rejected (test_dataco_official.OfficialArtifacts.test_tampered_frozen_file_rejected) ... ok
@@ -22,6 +35,6 @@ test_service_baseline_train_only_and_unknown (test_dataco_official.OfficialUnit.
 test_threshold_tie_prefers_fewer_alerts (test_dataco_official.OfficialUnit.test_threshold_tie_prefers_fewer_alerts) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 7.602s
+Ran 35 tests in 14.846s
 
 OK

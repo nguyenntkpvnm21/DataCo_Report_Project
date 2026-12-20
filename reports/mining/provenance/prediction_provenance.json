@@ -1,0 +1,26 @@
+{
+  "exports": [
+    {
+      "partition": "test",
+      "rows": 12580,
+      "source_sha256": "d0a1e5f52433bcb1d91c49148b69b01ed252e6c8b2423249b9a3b91d6223c3eb",
+      "published_path": "reports/mining/predictions/test_anonymized.csv",
+      "published_sha256": "09b3e7f4ca453a69654921f6417956bdadd5c748b3e2878c197aa0a685cda72c",
+      "removed_columns": [
+        "Order Id"
+      ],
+      "unchanged": "Actual labels, probability strings, alert labels and row order; new sequential row number is not a source identifier"
+    },
+    {
+      "partition": "validation",
+      "rows": 9816,
+      "source_sha256": "4d8c94335e5317ba8c1b75bba93d765c2fef32b777d30fcfc20d85c2f8c603ae",
+      "published_path": "reports/mining/predictions/validation_anonymized.csv",
+      "published_sha256": "97d4bae4ec6d0d33dc87fa295f492858ba81c08bd376c278b94fe960d319347c",
+      "removed_columns": [
+        "Order Id"
+      ],
+      "unchanged": "Actual labels, probability strings, alert labels and row order; new sequential row number is not a source identifier"
+    }
+  ]
+}

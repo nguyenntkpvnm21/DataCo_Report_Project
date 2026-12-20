@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "scripts.dataco_mining.reproduce",
+    "--worker",
+    "<new isolated directory>"
+  ],
+  "exit_code": 0
+}

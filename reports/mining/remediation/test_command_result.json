@@ -1,0 +1,4 @@
+{
+  "command": "python -m unittest discover -s tests -p test_dataco*.py -v",
+  "exit_code": 0
+}

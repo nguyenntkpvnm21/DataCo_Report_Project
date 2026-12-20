@@ -1,5 +1,0 @@
-{
-  "command": ".venv/Scripts/python.exe -m scripts.dataco_mining.verify_official",
-  "exit_code": 0,
-  "log": "reports/mining/official_verification_run.log"
-}

@@ -1,0 +1,8 @@
+{
+  "command": "python -m pip check",
+  "exit_code": 0,
+  "output": "No broken requirements found.",
+  "clean_environment": true,
+  "python": "3.13.11",
+  "lock_file": "requirements-mining-lock.txt"
+}

@@ -1,0 +1,57 @@
+{
+  "verified_utc": "2026-12-19T18:38:35.488176+00:00",
+  "status": "PASS",
+  "task_status": {
+    "T00": "DONE",
+    "T01": "DONE",
+    "T02": "DONE",
+    "T03": "DONE",
+    "T04": "DONE",
+    "T05": "DONE",
+    "T06": "DONE",
+    "T07": "DONE",
+    "T08": "DONE",
+    "T09": "DONE",
+    "T10": "DONE",
+    "T11": "DONE",
+    "T12": "DONE",
+    "T13": "DONE",
+    "G1": "APPROVED"
+  },
+  "png_files_verified": 37,
+  "metrics_independently_checked": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "tn",
+    "fp",
+    "fn",
+    "tp"
+  ],
+  "tests": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "notebooks": [
+    {
+      "path": "notebooks/DataCo_Mining_Exploration.ipynb",
+      "fresh_kernel": true,
+      "code_cells_executed": 5,
+      "status": "PASS"
+    },
+    {
+      "path": "notebooks/DataCo_Mining_Modeling.ipynb",
+      "fresh_kernel": true,
+      "code_cells_executed": 6,
+      "status": "PASS"
+    }
+  ],
+  "original_record_git": "bc05697:reports/mining/official_validation.json",
+  "original_record_sha256": "1d1ac65ad576a471fc9e587bb4cabce8b5c368f61d7bfeac1cfc7ecb98d64133"
+}

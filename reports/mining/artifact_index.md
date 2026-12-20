@@ -1,152 +1,23 @@
 # Mining artifact index
 
-Current acceptance: `official_validation.json`. Complete English report: `Chapter6_Evidence.md`. Exact captions, table paths and proposed sections: `Chapter6_Insertion_Guide.md`. Paths below are repository-relative.
+All paths are repository-relative. `artifact_inventory.json` lists public payload files, sizes and hashes. The ZIP adds `HANDOFF_PACKAGE_MANIFEST.json`, including hashes for the dynamic verification receipts excluded from the inventory to avoid self-reference.
 
-The SHA-256 inventory omits its own digest and this index to avoid self-references. All current model/configuration hashes remain verified against the pre-test freeze.
+| Artifact | Purpose |
+|---|---|
+| `reports/mining/Chapter6_Evidence.md` | Six-section English chapter with seven tables |
+| `reports/mining/Chapter6_Insertion_Guide.md` | Exact ten selected figures and supporting figure captions |
+| `reports/mining/figures/` | All 37 accepted experimental images |
+| `reports/mining/figure_catalog.csv`, `table_catalog.csv` | Figure and report-table placement |
+| `reports/mining/predictions/` | Anonymized validation and test labels, scores and alerts for eight configurations |
+| `reports/mining/provenance/` | Accepted evidence, decisions, prediction provenance and exact approved historical transitions |
+| `reports/mining/remediation/` | Repository audit, independent reproduction and current acceptance evidence |
+| `reports/mining/REPRODUCIBILITY.md` | Data-free verification and isolated full reproduction instructions |
+| `scripts/dataco_mining/` | Original experimental definitions and new verification/reproduction/report tools |
+| `notebooks/DataCo_Mining_Exploration.ipynb` | Read-only descriptive and pilot evidence |
+| `notebooks/DataCo_Mining_Modeling.ipynb` | Read-only official classification evidence and chapter |
+| `tests/test_dataco*.py` | Original functional checks and remediation/tamper tests |
+| `requirements-mining*.txt` | Historical direct pins and independent environment lock |
 
-- `notebooks/DataCo_Mining_Exploration.ipynb`
-- `notebooks/DataCo_Mining_Modeling.ipynb`
-- `reports/mining/ablation_comparison.csv`
-- `reports/mining/actual_predicted_summary.csv`
-- `reports/mining/artifact_index.md`
-- `reports/mining/authorized_pull.json`
-- `reports/mining/Chapter6_Evidence.md`
-- `reports/mining/Chapter6_Insertion_Guide.md`
-- `reports/mining/class_distribution.csv`
-- `reports/mining/cohort_summary.csv`
-- `reports/mining/delay_summary.csv`
-- `reports/mining/encoded_model_weights.csv`
-- `reports/mining/environment.json`
-- `reports/mining/existing_code_inventory.json`
-- `reports/mining/experiment_manifest.json`
-- `reports/mining/feature_manifest.csv`
-- `reports/mining/figure_catalog.csv`
-- `reports/mining/figures/delay_boxplot.png`
-- `reports/mining/figures/delay_days.png`
-- `reports/mining/figures/final_ablation.png`
-- `reports/mining/figures/final_cm_lr_full.png`
-- `reports/mining/figures/final_cm_majority.png`
-- `reports/mining/figures/final_cm_rf_full.png`
-- `reports/mining/figures/final_cm_shipping_rate.png`
-- `reports/mining/figures/final_error_groups.png`
-- `reports/mining/figures/final_metric_comparison.png`
-- `reports/mining/figures/final_precision_recall.png`
-- `reports/mining/figures/final_roc.png`
-- `reports/mining/figures/interpretation_permutation_lr_full.png`
-- `reports/mining/figures/interpretation_permutation_rf_full.png`
-- `reports/mining/figures/interpretation_weights_lr_full.png`
-- `reports/mining/figures/interpretation_weights_rf_full.png`
-- `reports/mining/figures/pilot_actual_predicted_linear_regression.png`
-- `reports/mining/figures/pilot_actual_predicted_mean_baseline.png`
-- `reports/mining/figures/pilot_actual_predicted_random_forest_regressor.png`
-- `reports/mining/figures/pilot_cm_logistic_regression.png`
-- `reports/mining/figures/pilot_cm_majority_baseline.png`
-- `reports/mining/figures/pilot_cm_random_forest_classifier.png`
-- `reports/mining/figures/pilot_precision_recall.png`
-- `reports/mining/figures/pilot_residuals_linear_regression.png`
-- `reports/mining/figures/pilot_residuals_mean_baseline.png`
-- `reports/mining/figures/pilot_residuals_random_forest_regressor.png`
-- `reports/mining/figures/pilot_roc.png`
-- `reports/mining/figures/positive_delay.png`
-- `reports/mining/figures/signed_delay.png`
-- `reports/mining/figures/target_classes.png`
-- `reports/mining/figures/train_market.png`
-- `reports/mining/figures/train_monthly_late_rate.png`
-- `reports/mining/figures/train_numeric_features.png`
-- `reports/mining/figures/train_order_region.png`
-- `reports/mining/figures/train_same_day_hour_pattern.png`
-- `reports/mining/figures/train_shipping_mode.png`
-- `reports/mining/figures/validation_threshold_lr_full.png`
-- `reports/mining/figures/validation_threshold_rf_full.png`
-- `reports/mining/final_metrics.json`
-- `reports/mining/g1_approval.json`
-- `reports/mining/grouped_model_weights.csv`
-- `reports/mining/handoff.md`
-- `reports/mining/handoff_file_inventory.csv`
-- `reports/mining/incremental_feature_value.csv`
-- `reports/mining/initial_inventory.json`
-- `reports/mining/input_audit.json`
-- `reports/mining/model_comparison.csv`
-- `reports/mining/official_analysis_manifest.json`
-- `reports/mining/official_command_result.json`
-- `reports/mining/official_dependency_check.log`
-- `reports/mining/official_environment.json`
-- `reports/mining/official_evaluation_run.log`
-- `reports/mining/official_feature_manifest.csv`
-- `reports/mining/official_freeze_receipt.json`
-- `reports/mining/official_frozen_config.json`
-- `reports/mining/official_tests.log`
-- `reports/mining/official_training_warnings.json`
-- `reports/mining/official_validation.json`
-- `reports/mining/official_validation_metrics.csv`
-- `reports/mining/official_verification_run.log`
-- `reports/mining/order_consistency.csv`
-- `reports/mining/phase1_artifact_index.md`
-- `reports/mining/phase1_command_result.json`
-- `reports/mining/phase1_run_guide.md`
-- `reports/mining/phase1_status.md`
-- `reports/mining/phase1_tests.log`
-- `reports/mining/phase1_validation.json`
-- `reports/mining/phase1_verification_run.log`
-- `reports/mining/phase2_start_snapshot.json`
-- `reports/mining/pilot_recommendation.md`
-- `reports/mining/pilot_regression_subgroups.csv`
-- `reports/mining/pilot_residual_summary.csv`
-- `reports/mining/pilot_results.csv`
-- `reports/mining/pilot_run.log`
-- `reports/mining/pilot_warnings.json`
-- `reports/mining/prediction_reconciliation.csv`
-- `reports/mining/pretest_validation_check.json`
-- `reports/mining/project_inventory.md`
-- `reports/mining/service_diagnostics.csv`
-- `reports/mining/service_diagnostics_manifest.json`
-- `reports/mining/service_diagnostics_run.log`
-- `reports/mining/shipping_mode_baseline_training.csv`
-- `reports/mining/source_reconciliation.csv`
-- `reports/mining/source_schema.csv`
-- `reports/mining/split_manifest.json`
-- `reports/mining/split_summary.csv`
-- `reports/mining/table_catalog.csv`
-- `reports/mining/test_error_analysis.csv`
-- `reports/mining/test_open_receipt.json`
-- `reports/mining/test_threshold_comparison.csv`
-- `reports/mining/threshold_curve_lr_full.csv`
-- `reports/mining/threshold_curve_lr_mode_only.csv`
-- `reports/mining/threshold_curve_lr_without_mode.csv`
-- `reports/mining/threshold_curve_majority.csv`
-- `reports/mining/threshold_curve_rf_full.csv`
-- `reports/mining/threshold_curve_rf_mode_only.csv`
-- `reports/mining/threshold_curve_rf_without_mode.csv`
-- `reports/mining/threshold_curve_shipping_rate.csv`
-- `reports/mining/train_customer_segment.csv`
-- `reports/mining/train_feature_quality.csv`
-- `reports/mining/train_market.csv`
-- `reports/mining/train_mode_schedule.csv`
-- `reports/mining/train_monthly_targets.csv`
-- `reports/mining/train_numeric_correlations.csv`
-- `reports/mining/train_numeric_summary.csv`
-- `reports/mining/train_order_country.csv`
-- `reports/mining/train_order_region.csv`
-- `reports/mining/train_same_day_hour_pattern.csv`
-- `reports/mining/train_same_day_timing_pattern.json`
-- `reports/mining/train_shipping_mode.csv`
-- `reports/mining/train_type.csv`
-- `reports/mining/validation_permutation_importance.csv`
-- `reports/mining/validation_permutation_repeats.csv`
-- `reports/mining/validation_summary.md`
-- `requirements-mining-official.txt`
-- `requirements-mining.txt`
-- `scripts/dataco_mining/__init__.py`
-- `scripts/dataco_mining/analyze_official.py`
-- `scripts/dataco_mining/official.py`
-- `scripts/dataco_mining/predict.py`
-- `scripts/dataco_mining/prepare_review.py`
-- `scripts/dataco_mining/run_mining.py`
-- `scripts/dataco_mining/service_diagnostics.py`
-- `scripts/dataco_mining/verify_official.py`
-- `scripts/dataco_mining/verify_phase1.py`
-- `scripts/dataco_mining/write_chapter6.py`
-- `tests/test_dataco_mining.py`
-- `tests/test_dataco_official.py`
+The original numerical CSV/JSON results, freeze and test-opening receipts are preserved under `reports/mining/`; their exact protected list is `provenance/accepted_evidence.json`. Original historical session records remain available in Git at `bc05697` and in a separate local archive, outside the clean submission.
 
-Ignored local artifacts: `data/mining/order_cohort.csv`, `split_ids.csv`, original Phase 1 predictions, `official_validation_predictions.csv`, `official_test_predictions.csv`, and `official_models/*.joblib`. Internal audit IDs and binary pipelines remain local; source, split and model hashes are recorded in the frozen configuration.
+Original private cohort/split IDs, internal prediction IDs and fitted model binaries remain ignored under `data/mining/`. The exact transactional clean CSV is needed only for full reproduction; neither it nor model binaries are included in the ZIP. A nontransactional source-field dictionary is included.

@@ -1,0 +1,10 @@
+{
+  "direction": "Classification",
+  "official_algorithms": [
+    "Logistic Regression",
+    "Random Forest Classifier"
+  ],
+  "decision_date_local": "2026-12-20",
+  "regression_scope": "Preserved Phase 1 problem-selection background only",
+  "protocol_reference": "reports/mining/official_frozen_config.json"
+}

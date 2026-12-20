@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "zip": "DataCo_Mining_Handoff.zip",
+  "files_including_manifest": 156,
+  "crc": "PASS",
+  "entry_sha256": "PASS",
+  "safe_relative_paths": true,
+  "excluded_raw_transactional_data_models_credentials_caches": true,
+  "report_metadata_absolute_path_scan": "PASS",
+  "actual_extraction": "PASS",
+  "extracted_artifact_verification": {
+    "exit_code": 0,
+    "site_packages_disabled": true,
+    "source_dataset_present": false,
+    "model_binaries_present": false,
+    "output": "PASS: 8 configurations, 16 metric sets, 37 PNGs; no training."
+  },
+  "receipt_scope": "Payload verification; ZIP SHA-256 is kept in the external sidecar to avoid self-reference."
+}

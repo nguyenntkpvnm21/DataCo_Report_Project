@@ -1,0 +1,240 @@
+{
+  "status": "PASS",
+  "workflow": "full independent reproduction",
+  "python": "3.13.11",
+  "source_integrity": true,
+  "cohort_integrity": true,
+  "split_integrity": true,
+  "feature_manifest_integrity": true,
+  "train_n": 40006,
+  "validation_n": 9816,
+  "test_n": 12580,
+  "models_fitted": 8,
+  "original_settings_used": true,
+  "original_thresholds_used": true,
+  "final_test_tuning": false,
+  "freeze_precedes_evaluation": true,
+  "validation_selection_checks": [
+    {
+      "id": "majority",
+      "selected_validation_threshold": 0.5,
+      "evaluation_threshold": 0.5,
+      "fit_seconds": 0.12129880000429694
+    },
+    {
+      "id": "shipping_rate",
+      "selected_validation_threshold": 0.8004878675054564,
+      "evaluation_threshold": 0.8004878675054564,
+      "fit_seconds": 0.012350299992249347
+    },
+    {
+      "id": "lr_mode_only",
+      "selected_validation_threshold": 0.8005542329617293,
+      "evaluation_threshold": 0.8005542329617293,
+      "fit_seconds": 0.1505254999938188
+    },
+    {
+      "id": "lr_full",
+      "selected_validation_threshold": 0.4798914928993994,
+      "evaluation_threshold": 0.4798914928993994,
+      "fit_seconds": 0.29067300001042895
+    },
+    {
+      "id": "lr_without_mode",
+      "selected_validation_threshold": 0.5802919678291647,
+      "evaluation_threshold": 0.5802919678291647,
+      "fit_seconds": 0.26770339999347925
+    },
+    {
+      "id": "rf_mode_only",
+      "selected_validation_threshold": 0.8000836759316536,
+      "evaluation_threshold": 0.8000836759316536,
+      "fit_seconds": 0.4807149000116624
+    },
+    {
+      "id": "rf_full",
+      "selected_validation_threshold": 0.4687209903699832,
+      "evaluation_threshold": 0.4687209903699832,
+      "fit_seconds": 2.2825231999886455
+    },
+    {
+      "id": "rf_without_mode",
+      "selected_validation_threshold": 0.5600724876562486,
+      "evaluation_threshold": 0.5600724876562486,
+      "fit_seconds": 2.236770199990133
+    }
+  ],
+  "probability_checks": [
+    {
+      "id": "majority",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "shipping_rate",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "lr_mode_only",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "lr_full",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "lr_without_mode",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "rf_mode_only",
+      "maximum_probability_difference": 0.0
+    },
+    {
+      "id": "rf_full",
+      "maximum_probability_difference": 3.3306690738754696e-16
+    },
+    {
+      "id": "rf_without_mode",
+      "maximum_probability_difference": 2.220446049250313e-16
+    }
+  ],
+  "report_generation_exit_code": 0,
+  "results": [
+    {
+      "id": "majority",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.574483306836248,
+        "balanced_accuracy": 0.5,
+        "precision": 0.574483306836248,
+        "recall": 1.0,
+        "f1": 0.7297420104003635,
+        "roc_auc": 0.5,
+        "average_precision": 0.574483306836248,
+        "tn": 0,
+        "fp": 5353,
+        "fn": 0,
+        "tp": 7227
+      }
+    },
+    {
+      "id": "shipping_rate",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.6953100158982511,
+        "balanced_accuracy": 0.7229942560035274,
+        "precision": 0.888329519450801,
+        "recall": 0.5371523453715235,
+        "f1": 0.6694834871087351,
+        "roc_auc": 0.7443139118771014,
+        "average_precision": 0.786119920459226,
+        "tn": 4865,
+        "fp": 488,
+        "fn": 3345,
+        "tp": 3882
+      }
+    },
+    {
+      "id": "lr_mode_only",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.6953100158982511,
+        "balanced_accuracy": 0.7229942560035274,
+        "precision": 0.888329519450801,
+        "recall": 0.5371523453715235,
+        "f1": 0.6694834871087351,
+        "roc_auc": 0.7443139118771014,
+        "average_precision": 0.786119920459226,
+        "tn": 4865,
+        "fp": 488,
+        "fn": 3345,
+        "tp": 3882
+      }
+    },
+    {
+      "id": "lr_full",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.7140699523052464,
+        "balanced_accuracy": 0.7381593289853668,
+        "precision": 0.8860059549128031,
+        "recall": 0.5764494257644942,
+        "f1": 0.6984659233799984,
+        "roc_auc": 0.7544382766009865,
+        "average_precision": 0.8425383341536999,
+        "tn": 4817,
+        "fp": 536,
+        "fn": 3061,
+        "tp": 4166
+      }
+    },
+    {
+      "id": "lr_without_mode",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.5072337042925278,
+        "balanced_accuracy": 0.5168923328104328,
+        "precision": 0.5933527061387577,
+        "recall": 0.4520547945205479,
+        "f1": 0.5131547946281316,
+        "roc_auc": 0.5233849050451698,
+        "average_precision": 0.5889695264511638,
+        "tn": 3114,
+        "fp": 2239,
+        "fn": 3960,
+        "tp": 3267
+      }
+    },
+    {
+      "id": "rf_mode_only",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.6953100158982511,
+        "balanced_accuracy": 0.7229942560035274,
+        "precision": 0.888329519450801,
+        "recall": 0.5371523453715235,
+        "f1": 0.6694834871087351,
+        "roc_auc": 0.7443139118771014,
+        "average_precision": 0.786119920459226,
+        "tn": 4865,
+        "fp": 488,
+        "fn": 3345,
+        "tp": 3882
+      }
+    },
+    {
+      "id": "rf_full",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.7255961844197139,
+        "balanced_accuracy": 0.7492084178694427,
+        "precision": 0.8962838547134159,
+        "recall": 0.5907015359070154,
+        "f1": 0.71209341117598,
+        "roc_auc": 0.7787090029757693,
+        "average_precision": 0.8545842229135079,
+        "tn": 4859,
+        "fp": 494,
+        "fn": 2958,
+        "tp": 4269
+      }
+    },
+    {
+      "id": "rf_without_mode",
+      "status": "PASS",
+      "metrics": {
+        "accuracy": 0.5336248012718601,
+        "balanced_accuracy": 0.5150598931694669,
+        "precision": 0.5862287598275425,
+        "recall": 0.6396845163968452,
+        "f1": 0.6117911731621782,
+        "roc_auc": 0.521586224272466,
+        "average_precision": 0.5905211130617131,
+        "tn": 2090,
+        "fp": 3263,
+        "fn": 2604,
+        "tp": 4623
+      }
+    }
+  ]
+}

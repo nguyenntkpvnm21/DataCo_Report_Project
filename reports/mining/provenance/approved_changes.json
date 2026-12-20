@@ -1,0 +1,521 @@
+{
+  "policy": "No blanket exemptions. Every approved change binds the exact historical hash to an exact replacement or evidenced deletion. Immutable experimental evidence cannot be approved by this ledger.",
+  "baseline_commit": "bc05697f6cc517b0f6f04fbf11f67fc98dec2841",
+  "initial": [
+    {
+      "path": ".gitattributes",
+      "old_sha256": "7dcb8d7e5188818088d0b97611d31779cd9f28f97ae82ffeceebc701f520a86b",
+      "action": "replaced",
+      "new_sha256": "de8bca9eb2ab86b894f2698b8f7976fbdde645cad515cbe5f2c81cd2e82da79e",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit bc05697f6cc517b0f6f04fbf11f67fc98dec2841; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:.gitattributes"
+    },
+    {
+      "path": ".gitignore",
+      "old_sha256": "aea766d1d4e81bfdc9cd513028d95e6ab7d6bf65848762e76e7743ee8d57049d",
+      "action": "replaced",
+      "new_sha256": "5bc95a2cb639484b2b4f68d8882cf1f6d97f486a2c0d3f6e7207c8cd86bb5661",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit bc05697f6cc517b0f6f04fbf11f67fc98dec2841; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:.gitignore"
+    },
+    {
+      "path": "README.md",
+      "old_sha256": "31416b8da57cd8ed02ccb2ad54ffae05e19636f5d97a6e14afe8aab8ad179efd",
+      "action": "replaced",
+      "new_sha256": "56c9854abd3d8d937d2144e7f864e61cecfb3a5152a12d6db3575d3d66d27b45",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:README.md"
+    },
+    {
+      "path": "docs/Chau_Change_Log.md",
+      "old_sha256": "cda1955310231d05adbb21ea8f87093a78dbe88922a0666691c736e7d4118b4e",
+      "action": "deleted",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/Chau_Change_Log.md"
+    },
+    {
+      "path": "docs/Chau_SQL_Reconciliation.md",
+      "old_sha256": "db90d1103cc2ab5ab99518293a4b8803765f0b5f59999650f30227c87c78de27",
+      "action": "replaced",
+      "new_sha256": "3ff4c311b7b574543a101c4bee41aabec07e671d390eb75c5fd70ebde5f7f7f8",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/Chau_SQL_Reconciliation.md"
+    },
+    {
+      "path": "docs/Chau_Task_Status.md",
+      "old_sha256": "da937f956391fbe871697083258ef0a8d93b4fae6dd3e8b65f2afad4f89752b8",
+      "action": "deleted",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/Chau_Task_Status.md"
+    },
+    {
+      "path": "docs/Chau_Validation_Run_Guide.md",
+      "old_sha256": "67b132ec70c9661c6a7d38fcd0200b872c47c493923a235efd4292d4da95df76",
+      "action": "replaced",
+      "new_sha256": "1ac29d5b5a0515f20cc54c347305f3a18542c87dc38870b90f9d74c2252809bf",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/Chau_Validation_Run_Guide.md"
+    },
+    {
+      "path": "docs/DataCo_Dashboard_Mapping.md",
+      "old_sha256": "38af930a0986e98db88a66047a3335fb283e92152319288d2659069584132b75",
+      "action": "replaced",
+      "new_sha256": "5ff376fbabde929dd0ae8fffeb58ef93027983771178141342ca76c8aea204bb",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_Dashboard_Mapping.md"
+    },
+    {
+      "path": "docs/DataCo_DW_Review.md",
+      "old_sha256": "99b68f06ed5e975095a4a575977b2ffe5c58ecf65a39011b6f57a8aa816ffe7f",
+      "action": "replaced",
+      "new_sha256": "2faf7ebc58eb3e2a916914854ed1300725812a2f82b44c6e5e8fcd309fdc6c1d",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_DW_Review.md"
+    },
+    {
+      "path": "docs/DataCo_Excel_Pivot_Guide.md",
+      "old_sha256": "ae2c6fae0acb8c2b2492b43aa0cd2b62d6d7be0399a80cbe7be98889b2c59944",
+      "action": "replaced",
+      "new_sha256": "ee36ed324dce26a0af48ff5361c3cc893b9771644d5482d1bc1c36ba533c0f70",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_Excel_Pivot_Guide.md"
+    },
+    {
+      "path": "docs/DataCo_Mining_Review.md",
+      "old_sha256": "be384a38cc01ff1f03225444aef00eaed7cd9b15861298f117bb05dade405847",
+      "action": "replaced",
+      "new_sha256": "85d83104689a1f2f95a6158f714d76c5a50cae071259bbeb1987ac7079615bfa",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_Mining_Review.md"
+    },
+    {
+      "path": "docs/DataCo_Report_Results_Pack.md",
+      "old_sha256": "ce4b5a6f0bad73efec78051ef421d0d8f915fd77801898f58b6a8676acbddca7",
+      "action": "replaced",
+      "new_sha256": "92434ccad4667153589abd77d9094298e1e1672522c088fea082a71c048781c1",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_Report_Results_Pack.md"
+    },
+    {
+      "path": "docs/DataCo_SSAS_Review.md",
+      "old_sha256": "9e50b464cf81da2a2cdfcab6ffaf20538263bf7808f83544ef10979ba0093a89",
+      "action": "replaced",
+      "new_sha256": "4f3e0aeaf9749e9f3afcb0d05d940294f10029889edb4fbff0378f03ca116edd",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/DataCo_SSAS_Review.md"
+    },
+    {
+      "path": "docs/Source_to_Warehouse_Mapping.md",
+      "old_sha256": "6886ff158064f138b24b07177f59b19df79d6b3c77af7b394c08c8f3e47092dc",
+      "action": "replaced",
+      "new_sha256": "93c111132b7d845414185c8687b0e37f8d526ff04f31c9d62e7edfcfabd1187a",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/Source_to_Warehouse_Mapping.md"
+    },
+    {
+      "path": "docs/SSAS_Run_Guide.md",
+      "old_sha256": "9c98faa83a3d325cace4400499962934b603ca601d25c05346ce5397ae672025",
+      "action": "replaced",
+      "new_sha256": "1583d3b559a525f608afc899235243a1ed4356e0e7957098b347af67b41c197a",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/SSAS_Run_Guide.md"
+    },
+    {
+      "path": "docs/SSAS_Validation_Notes.md",
+      "old_sha256": "531ce8223e8aaced23bef715646e36c546998ad6a5ab11cbc3adfecfece7d619",
+      "action": "replaced",
+      "new_sha256": "00e6f133416443efca8f4ed1a1d735c72e14e558c4b8f39424f6b00ffd1f385c",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/SSAS_Validation_Notes.md"
+    },
+    {
+      "path": "docs/SSIS_Handoff_Files.txt",
+      "old_sha256": "6f0deb77fabfa2ebe820a3461331ab659a72dd0df31ce3f4ec607bc058971f48",
+      "action": "replaced",
+      "new_sha256": "57afcc9621bb8ee195136f6fcb1e40d871479ba7c9eec8fd794b5f3df81b4de7",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/SSIS_Handoff_Files.txt"
+    },
+    {
+      "path": "docs/SSIS_Run_Guide.md",
+      "old_sha256": "4eb0120d480a5a0de113db9d726c4b4f00c7e7e3bc766359461d2cc4d98f1f53",
+      "action": "replaced",
+      "new_sha256": "7f0a8bb4db998ac6f9255f51d6bb996c0f7d8fe2415b6c588032d23559865309",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/SSIS_Run_Guide.md"
+    },
+    {
+      "path": "docs/SSIS_Validation_Results.md",
+      "old_sha256": "cb6f477ff5e3840f3c397a5a90207dd3426244e394bfa74a45ae9944324f17f7",
+      "action": "replaced",
+      "new_sha256": "86246c1a029af381c7cfc4a1a218663b64c402214248f1be8ffa5d5bb20e77f4",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:docs/SSIS_Validation_Results.md"
+    },
+    {
+      "path": "notebooks/DataCo_Analysis_Validation.ipynb",
+      "old_sha256": "2fb0208e4313f981372d714b056c2cea4ca9d4d3830d65d0193d0c7d6336f10f",
+      "action": "replaced",
+      "new_sha256": "d16ba62f0c0078f8ce39dd0e9ea444879d0b806adf4507e482e8c38b8350a3f9",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:notebooks/DataCo_Analysis_Validation.ipynb"
+    },
+    {
+      "path": "notebooks/DataCo_Data_Preparation.ipynb",
+      "old_sha256": "ac5798f7ea6e34bc0c376e2c57c603e7e6c9d0cede112784b6b82feba3f890d5",
+      "action": "replaced",
+      "new_sha256": "baa80d8c84d79437a63f6a76433e0ccf64329333fa6a74e7bc93c0fdae360cf9",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:notebooks/DataCo_Data_Preparation.ipynb"
+    },
+    {
+      "path": "reports/DataCo_Analysis_Validation.xlsx",
+      "old_sha256": "eca8fb660d72021387fef45ee22ae40249b0567a1be0a93db27f6ecbc35fc1d6",
+      "action": "replaced",
+      "new_sha256": "c4f0369308a736bdfd0298364efccd12dab6eea2858f0f383e8dd9d80864791e",
+      "encoding": "bytes",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/DataCo_Analysis_Validation.xlsx"
+    },
+    {
+      "path": "reports/DataCo_Data_Preparation_Report.md",
+      "old_sha256": "0b87c395a8ae299ce75cf266ed645c608bfff4d35442128f695cb429dfc0631d",
+      "action": "replaced",
+      "new_sha256": "a27a02d6bd046467ed5e6bb44a30168632c7cc47e8c6a802738e4ac877c75c20",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/DataCo_Data_Preparation_Report.md"
+    },
+    {
+      "path": "scripts/chau_compile_results.py",
+      "old_sha256": "6dbb2828dba7f2fc2d3e1fd315b69386d0a6b2eb31ae86bd5144182601e2088b",
+      "action": "replaced",
+      "new_sha256": "0d3c5d9e44afd48876b1eec6b7fe6f5407ec7776fa1703dc7553a5d499ce83e5",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_compile_results.py"
+    },
+    {
+      "path": "scripts/chau_extend_ssas_workbook.py",
+      "old_sha256": "b2eb52098adb0653870316c9b6e50b77e069ee7c429e6cb2bbeba3d1973ba5c1",
+      "action": "replaced",
+      "new_sha256": "eea3f2b42ec61c00c2c83bfd72325784a594bdaa16d0f8e1f2a1eea35aaeff70",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_extend_ssas_workbook.py"
+    },
+    {
+      "path": "scripts/chau_ssas_reference.py",
+      "old_sha256": "4e1cbbc2997dc1e44a230b174adeabf14ba557696dea4a02b25ffc7cb5054730",
+      "action": "replaced",
+      "new_sha256": "3a47be27af93581581a6bd1420bc17c45dbe17ba792a7a3f679ab270c6b4ea73",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_ssas_reference.py"
+    },
+    {
+      "path": "scripts/chau_ssas_workbook.mjs",
+      "old_sha256": "50caf23ce3914b7259975cecb88f568c79e556354a45a9364bc13aee3ce2b4a9",
+      "action": "deleted",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_ssas_workbook.mjs"
+    },
+    {
+      "path": "scripts/chau_update_workbook.py",
+      "old_sha256": "8e7a94f61c85f001ebe005dac23e54f30f217d53cd8d162112834ecf53c47177",
+      "action": "replaced",
+      "new_sha256": "550d7c7aa42b53f21964e7d01454f29db02a94ae76fd7175f179bdaf878a06c3",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_update_workbook.py"
+    },
+    {
+      "path": "scripts/chau_validate.py",
+      "old_sha256": "05646eea8889621be6fa61646ce5e929e2fa6cd7edf1915447258b569d34eae7",
+      "action": "replaced",
+      "new_sha256": "7eb63497b925a5ed48d8030e52cfa34a5aa167538259993514367782a9fe0cd8",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_validate.py"
+    },
+    {
+      "path": "scripts/chau_verify.py",
+      "old_sha256": "a5b8ffe74d2802770a9ee2b2a822a99877cf74291ada7e4e18e05562b2e754fa",
+      "action": "replaced",
+      "new_sha256": "f3424dd4c1022189c41463020199e378a9087add95f9c8d7c7bcc3a57b36af09",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/chau_verify.py"
+    },
+    {
+      "path": "scripts/requirements-chau-validation.txt",
+      "old_sha256": "c41b08c7f05a0f9d9e9fbba6d8602e44af43de2e7147315b89c23a32ea1db0d8",
+      "action": "replaced",
+      "new_sha256": "c90dd92d9ba1feec311a432f7e9da5a905286597d48f492cbd505197503355f6",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/requirements-chau-validation.txt"
+    },
+    {
+      "path": "scripts/ssis_acceptance.py",
+      "old_sha256": "adec7a3109a643782845bc099c52bac09691ff5159908fb0bd80c6e478b0ab80",
+      "action": "replaced",
+      "new_sha256": "e958b4cd22036ac20d9ee3db857e1cfdffe44042ac919028794c44c3ae2360d7",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/ssis_acceptance.py"
+    },
+    {
+      "path": "scripts/test_chau_ssas_validation.py",
+      "old_sha256": "22476760b8e17f8bdb0e444b34e7df1fed3c0cb7f6726c3655ec24a92d1b1eb6",
+      "action": "replaced",
+      "new_sha256": "143f31c5eaeb9b20e3751110e113542506c2bb72c4ef570b7fc4a9cb2119d143",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/test_chau_ssas_validation.py"
+    },
+    {
+      "path": "reports/ssas_validation/approved_question_specification.json",
+      "old_sha256": "51b3d70d9af1e5b48043bd7e0731b71fe605b7f342c4aa2827dc04e3bec39159",
+      "action": "replaced",
+      "new_sha256": "16b71a49550b20b2a96c0500623ba21c4077b6e494f01a7ccc931d8807ce15d6",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/approved_question_specification.json"
+    },
+    {
+      "path": "reports/ssas_validation/final_preservation.json",
+      "old_sha256": "51843f16d00cd384be00555b9241ba765d02551207a17a24ac19b4313aa63ca0",
+      "action": "deleted",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/final_preservation.json"
+    },
+    {
+      "path": "reports/ssas_validation/reference_provenance.json",
+      "old_sha256": "140def775e81f98f9c0c67aaf83b3927f0417cfef7d5f6cdc9ad35dc03a188ab",
+      "action": "replaced",
+      "new_sha256": "209a8afecbfd54d5a2699f52b32dac197d9a04ba19ae808a75d7bc1623b9699e",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/reference_provenance.json"
+    },
+    {
+      "path": "reports/ssas_validation/reference_tests.csv",
+      "old_sha256": "cd78ca47ab92a8e1f0fbb177ae2e8515ae1514ba48c35bc905dc7cf4c2879f6b",
+      "action": "replaced",
+      "new_sha256": "de3eaccddc8e7405aef97bdee8bf2652b79ceb3bf4de2f16ac1c1218e5b4bc7f",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/reference_tests.csv"
+    },
+    {
+      "path": "reports/ssas_validation/reference_tests.json",
+      "old_sha256": "5dfe0641579d57771add5c59c0c92c2ed62d37574f2285a2783359c0c3768c97",
+      "action": "replaced",
+      "new_sha256": "d7c86f5657baec5a47904e1cb938475dbb9026fad7d7170bc49670edfa6e121c",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/reference_tests.json"
+    },
+    {
+      "path": "reports/ssas_validation/source_hierarchy_checks.json",
+      "old_sha256": "f5d2c2c8b99915c3617e83d3379d1cb2d8babb8fff7ccc7faa7cbeac9fbb364f",
+      "action": "replaced",
+      "new_sha256": "6a1ffd0e9aee38af43badff635231944b72efd7c26813886168e6207f40c110f",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/source_hierarchy_checks.json"
+    },
+    {
+      "path": "reports/ssas_validation/workbook_preservation.json",
+      "old_sha256": "71a951bf1223155ec780b2289597ba4e11b197033e30cbc43604a9f1181f550a",
+      "action": "replaced",
+      "new_sha256": "d117a0410a339c1eded4fa6bdf926b07e5a69780c06f2f2e2872803fc801da91",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/workbook_preservation.json"
+    },
+    {
+      "path": "reports/ssas_validation/workflow_status.json",
+      "old_sha256": "2d6b00da7c944ed9db0a594eba700eee467f7e83ef3150415b89c6e716b562a4",
+      "action": "replaced",
+      "new_sha256": "ec64e560020ae99e237bc331d13ccfb5a1df92ef0678d2a2190d656dab986adb",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/ssas_validation/workflow_status.json"
+    },
+    {
+      "path": "analysis/mdx/README.md",
+      "old_sha256": "dcfefd5704842fdf267f6494ceb7d38f902c844fe50bb7b0763fb6867fc4afcd",
+      "action": "replaced",
+      "new_sha256": "c5c6609dbe4e88c2d741015c5db0a24b451fb252968e6d83c6b6de24cb94ae23",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:analysis/mdx/README.md"
+    }
+  ],
+  "phase2": [
+    {
+      "path": "reports/mining/authorized_pull.json",
+      "old_sha256": "c866c57d271c70b16e7faf7a6906ec791b0eb7b2bfe33685bdc8530e8e388a26",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/authorized_pull.json"
+    },
+    {
+      "path": "reports/mining/existing_code_inventory.json",
+      "old_sha256": "512ba97372e1c7ca18809849a4a3fd9203780ec75ad89b1dc13231bbf83427d7",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/existing_code_inventory.json"
+    },
+    {
+      "path": "reports/mining/initial_inventory.json",
+      "old_sha256": "05de65191c1a0c5d492d8faa1c22aeb0f1aa3afebd38d6d93404b25bc72ef6a0",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/initial_inventory.json"
+    },
+    {
+      "path": "reports/mining/phase1_artifact_index.md",
+      "old_sha256": "9a7797d3a6ba04cde7568bc5657a5d75ce5808369611e2532ff0f613636a5a4d",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_artifact_index.md"
+    },
+    {
+      "path": "reports/mining/phase1_command_result.json",
+      "old_sha256": "e0f2277868eeeaf14edbddc578e97c54ea3c2f7e33c6c2bd026a118ecd914a87",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_command_result.json"
+    },
+    {
+      "path": "reports/mining/phase1_run_guide.md",
+      "old_sha256": "63e0b9be61037e3ff29e90a20117ae3e9cf2fb7c218bcf699069a46ba439ca59",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_run_guide.md"
+    },
+    {
+      "path": "reports/mining/phase1_status.md",
+      "old_sha256": "24debb77a97ebdaf358cc28ef5f81a242a302a5e76d8d6c7353c8496ed16a8c9",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_status.md"
+    },
+    {
+      "path": "reports/mining/phase1_tests.log",
+      "old_sha256": "845beafc40c90bb109fd4069f6aa169adfa1e906b5b26d192ceba9a73414bc66",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_tests.log"
+    },
+    {
+      "path": "reports/mining/phase1_validation.json",
+      "old_sha256": "2442530dd4967c75e48f7a0e860ffd3fcb8bcae38ba7e9b78518d2475181d91b",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_validation.json"
+    },
+    {
+      "path": "reports/mining/phase1_verification_run.log",
+      "old_sha256": "db1b9028f3296bf9e859365d3063d03de2ba7ff250fbb47b3db4d5e912238b68",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/phase1_verification_run.log"
+    },
+    {
+      "path": "reports/mining/pilot_recommendation.md",
+      "old_sha256": "67301ad287545a236f6f27515ad96225b6026892fc9b380e11b9145a064b4143",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/pilot_recommendation.md"
+    },
+    {
+      "path": "reports/mining/pilot_run.log",
+      "old_sha256": "bb054ac3a7d427694da0fd4f8d4256ce9ed39d901cc5a22b26ea02eccf9326b9",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/pilot_run.log"
+    },
+    {
+      "path": "reports/mining/project_inventory.md",
+      "old_sha256": "8cc814eca822ee3d410320b76ec4c3a206123fb9e163f7fc7b8c1c73f8fded9b",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/project_inventory.md"
+    },
+    {
+      "path": "reports/mining/service_diagnostics_run.log",
+      "old_sha256": "c1acd4d29508b83f9d6a2529428a294acb1f73eedbc79051a25ecf977fc7f605",
+      "action": "deleted",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:reports/mining/service_diagnostics_run.log"
+    },
+    {
+      "path": "scripts/dataco_mining/prepare_review.py",
+      "old_sha256": "dc78b59a6390e0ad2e72505d1a4b7a7a11b4745ad2aea51d7acad957139204e8",
+      "action": "replaced",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/dataco_mining/prepare_review.py",
+      "new_sha256": "30c26cc3f41b2141075f35fac58843fb64c26f899f287e5edd3ffb5627077b75",
+      "encoding": "bytes"
+    },
+    {
+      "path": "scripts/dataco_mining/verify_phase1.py",
+      "old_sha256": "026bfd62ef974948ff6ed296644341e867d964e3f04c0edcf4be33e2d549817d",
+      "action": "replaced",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:scripts/dataco_mining/verify_phase1.py",
+      "new_sha256": "a6d7938edcabe7ffabd828688c2d1b4d5f6e0a9d50592f5104a292c6c484681c",
+      "encoding": "bytes"
+    },
+    {
+      "path": "notebooks/DataCo_Analysis_Validation.ipynb",
+      "old_sha256": "2fb0208e4313f981372d714b056c2cea4ca9d4d3830d65d0193d0c7d6336f10f",
+      "action": "replaced",
+      "new_sha256": "d16ba62f0c0078f8ce39dd0e9ea444879d0b806adf4507e482e8c38b8350a3f9",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:notebooks/DataCo_Analysis_Validation.ipynb"
+    },
+    {
+      "path": "notebooks/DataCo_Data_Preparation.ipynb",
+      "old_sha256": "ac5798f7ea6e34bc0c376e2c57c603e7e6c9d0cede112784b6b82feba3f890d5",
+      "action": "replaced",
+      "new_sha256": "baa80d8c84d79437a63f6a76433e0ccf64329333fa6a74e7bc93c0fdae360cf9",
+      "encoding": "git_lf",
+      "justification": "Approved upstream Natural Keys documentation/validation synchronization; not a change to the Mining experiment.",
+      "evidence": "Git commit 1a00b9bc5b3860063d083abf47441cda02c2dc33; exact target state verified against bc05697f6cc517b0f6f04fbf11f67fc98dec2841:notebooks/DataCo_Data_Preparation.ipynb"
+    },
+    {
+      "path": "notebooks/DataCo_Mining_Exploration.ipynb",
+      "old_sha256": "8fb4c75fdb4714f256b1951bd23891d44266dc2578bf301a96df3d63a28f20d9",
+      "action": "replaced",
+      "justification": "T15/T17/T18 handoff remediation: portable verification, report structure or clean technical representation; original evidence archived without replacement.",
+      "evidence": "Remediation specification T14\u2013T20; original file retained at bc05697f6cc517b0f6f04fbf11f67fc98dec2841:notebooks/DataCo_Mining_Exploration.ipynb",
+      "new_sha256": "f5964de7fe2c1b0bf577284b4cf0199ac155a8e505b4b06ac662431ffc5735c5",
+      "encoding": "bytes"
+    }
+  ]
+}

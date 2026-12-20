@@ -1,0 +1,766 @@
+{
+  "policy": "Integrity for supplied artifacts; self and dynamic verification receipts are excluded here and covered by the final ZIP manifest.",
+  "excluded_dynamic_receipts": [
+    "reports/mining/artifact_inventory.json",
+    "reports/mining/remediation/artifact_verification.json",
+    "reports/mining/remediation/final_acceptance.json",
+    "reports/mining/remediation/package_verification.json"
+  ],
+  "files": [
+    {
+      "path": "data/raw/DescriptionDataCoSupplyChain.csv",
+      "sha256": "9828e34669bd6d77e3b4463364cc44a5d52446b5e246fc258758cfe592566c4b",
+      "bytes": 3444
+    },
+    {
+      "path": "notebooks/DataCo_Mining_Exploration.ipynb",
+      "sha256": "f5964de7fe2c1b0bf577284b4cf0199ac155a8e505b4b06ac662431ffc5735c5",
+      "bytes": 253757
+    },
+    {
+      "path": "notebooks/DataCo_Mining_Modeling.ipynb",
+      "sha256": "ccc25c84328a57e74f01f6c03c57c2ce82959f244ae3f0048515fb0337d58de3",
+      "bytes": 857484
+    },
+    {
+      "path": "reports/mining/ablation_comparison.csv",
+      "sha256": "ef810fc3b58e911cb78a854c98396749e3bc3aa3be65ccda2f46f710726156ee",
+      "bytes": 1752
+    },
+    {
+      "path": "reports/mining/actual_predicted_summary.csv",
+      "sha256": "88e7ea0f728527aac26a0ed4fa7f9062a810bff2c7bf8278616b6fe53c7ae56e",
+      "bytes": 486
+    },
+    {
+      "path": "reports/mining/artifact_index.md",
+      "sha256": "c88ad137332c70190a280d65a3f475b189b5b5e328fb32a4a105291dc0e6f691",
+      "bytes": 2277
+    },
+    {
+      "path": "reports/mining/Chapter6_Evidence.md",
+      "sha256": "35364db9fa36338e1322b3a8d5cb0654413356ed0a1f74aba77c288a38c7b4d9",
+      "bytes": 23566
+    },
+    {
+      "path": "reports/mining/Chapter6_Insertion_Guide.md",
+      "sha256": "8f12b227a13210c15ebb728909e480dd2f33d185cda0822af3fdfa372bde5f25",
+      "bytes": 8481
+    },
+    {
+      "path": "reports/mining/class_distribution.csv",
+      "sha256": "b56d8fd097ff4c4121001fc8fe0827dc55f0499624f796f8d996b4fd9f62308f",
+      "bytes": 80
+    },
+    {
+      "path": "reports/mining/cohort_summary.csv",
+      "sha256": "70673010c82e142bdfee2d974458ac571e474e2088c214382cbed7a195d7c602",
+      "bytes": 179
+    },
+    {
+      "path": "reports/mining/delay_summary.csv",
+      "sha256": "079da30fea214f6383f3743dc26e734181c9364793d393a8a8339cc7c7dd62cd",
+      "bytes": 469
+    },
+    {
+      "path": "reports/mining/encoded_model_weights.csv",
+      "sha256": "9e83bc89a5ef477f2d637e0a0098af2468dc0235795d5b2477795f1fcfa3e9a2",
+      "bytes": 21599
+    },
+    {
+      "path": "reports/mining/environment.json",
+      "sha256": "a782498a8acbcd772ad4ce4a054b380d173b31bab4fc17610f8d6e621bad29ec",
+      "bytes": 402
+    },
+    {
+      "path": "reports/mining/experiment_manifest.json",
+      "sha256": "1f57329eb5feadc31b5b789f78b7e10faec005dffe9bc5884cf22cdcd4b50613",
+      "bytes": 4663
+    },
+    {
+      "path": "reports/mining/feature_manifest.csv",
+      "sha256": "a0d14d4bbcb345adfaec02826044c42ae889c3e7aace7d121a9eb6e49af2fcf3",
+      "bytes": 15299
+    },
+    {
+      "path": "reports/mining/figure_catalog.csv",
+      "sha256": "2bc13da53258d36dc350a16ad5b856e639564be4ea9fe95294eb6b652b73bab3",
+      "bytes": 8100
+    },
+    {
+      "path": "reports/mining/figures/delay_boxplot.png",
+      "sha256": "21e640b704afc5038bbf5eccc00b8ce8292cb1cc1fe62c5b11af35ecad971c2a",
+      "bytes": 20337
+    },
+    {
+      "path": "reports/mining/figures/delay_days.png",
+      "sha256": "0653689748d93593715c85efce777dc5a82ae7eeda83aa16575a9d67d98f5d98",
+      "bytes": 20475
+    },
+    {
+      "path": "reports/mining/figures/final_ablation.png",
+      "sha256": "5eff5dc01b849bc40df48b54c184261729593a9a0ee0213156aa9262260f72d4",
+      "bytes": 89853
+    },
+    {
+      "path": "reports/mining/figures/final_cm_lr_full.png",
+      "sha256": "c1a98abd0a442e6ce511190840d7f571e439e9064f7798a157bf2478f1549b7e",
+      "bytes": 42844
+    },
+    {
+      "path": "reports/mining/figures/final_cm_majority.png",
+      "sha256": "6f43802457ef846356c186975317b897382bde0d67ca6ef4ff5c4a098471abad",
+      "bytes": 38209
+    },
+    {
+      "path": "reports/mining/figures/final_cm_rf_full.png",
+      "sha256": "23a867f6eae08eab6bff0886a3815796c758f0b8891f1d9968858e3975e36289",
+      "bytes": 44459
+    },
+    {
+      "path": "reports/mining/figures/final_cm_shipping_rate.png",
+      "sha256": "5834d293891d2b755ab1cf107533236fb991278719efd541bc408743ba67aeb1",
+      "bytes": 44588
+    },
+    {
+      "path": "reports/mining/figures/final_error_groups.png",
+      "sha256": "3189bcb64fda52123f5120b0cda1a68ff0ad40bea5cf8e7f3b50ecd820ec5f0f",
+      "bytes": 96756
+    },
+    {
+      "path": "reports/mining/figures/final_metric_comparison.png",
+      "sha256": "3dfec1018c56fcbdeca8d33d09c585aeffd8359326778dbe401ef51dba5b6dac",
+      "bytes": 36749
+    },
+    {
+      "path": "reports/mining/figures/final_precision_recall.png",
+      "sha256": "e3337d9c9af7eb42322c63e2e9efb38127909372de6fe574b58a7f52f28adc10",
+      "bytes": 73056
+    },
+    {
+      "path": "reports/mining/figures/final_roc.png",
+      "sha256": "932c59a14be150724a2e9e9bb9dd32d05b17a0585bd86d6d67d6b3d72d84202b",
+      "bytes": 89702
+    },
+    {
+      "path": "reports/mining/figures/interpretation_permutation_lr_full.png",
+      "sha256": "a7fc90df8f7f0220dcafd8e23f6883ff5b4592ebd0720ab83f546995759ff19a",
+      "bytes": 73689
+    },
+    {
+      "path": "reports/mining/figures/interpretation_permutation_rf_full.png",
+      "sha256": "0a7481aaab7b04987671fd9a4d965cc4a4dffdf17f34e748194a25b530e3062b",
+      "bytes": 73313
+    },
+    {
+      "path": "reports/mining/figures/interpretation_weights_lr_full.png",
+      "sha256": "b3e5ec96e571e5f62c76bc6ae6b666488c89a87bf9b923d2f24552df6a1be765",
+      "bytes": 58858
+    },
+    {
+      "path": "reports/mining/figures/interpretation_weights_rf_full.png",
+      "sha256": "79a531f199fb5c07cd2552511ca104f1e5d0eb84d4228d03178b3c3f22cf12c7",
+      "bytes": 59895
+    },
+    {
+      "path": "reports/mining/figures/pilot_actual_predicted_linear_regression.png",
+      "sha256": "69698f69cd9e5194a66702b71268bef5f2ede6390f0efa6adaeeb999d07f4f85",
+      "bytes": 60889
+    },
+    {
+      "path": "reports/mining/figures/pilot_actual_predicted_mean_baseline.png",
+      "sha256": "aef97422326f8ab88364345d21025aaa6b993b601c6761e846eb1a993a7a0632",
+      "bytes": 50405
+    },
+    {
+      "path": "reports/mining/figures/pilot_actual_predicted_random_forest_regressor.png",
+      "sha256": "e940f5c031724080c482526d04c664343323cf83f435cb7b15b4c9d38a98f5d3",
+      "bytes": 59141
+    },
+    {
+      "path": "reports/mining/figures/pilot_cm_logistic_regression.png",
+      "sha256": "d6d1d770994b2e2e21ebf9bee6b0a4b795c795f0a0e9d31ade5e835d2168f95e",
+      "bytes": 39396
+    },
+    {
+      "path": "reports/mining/figures/pilot_cm_majority_baseline.png",
+      "sha256": "4fd12f9d05ad236271c1b773719ce84fddb99d02577574826ae1cb5adb89aad3",
+      "bytes": 34475
+    },
+    {
+      "path": "reports/mining/figures/pilot_cm_random_forest_classifier.png",
+      "sha256": "48ca5975ec5420cb500bb9cfbaade6add01cc8e262e4c1fc2df1883e0bfc670d",
+      "bytes": 39344
+    },
+    {
+      "path": "reports/mining/figures/pilot_precision_recall.png",
+      "sha256": "32129f99eb2ca61d55b843496191d0bf19d1e7c6fc10893e94c6e645752f27e1",
+      "bytes": 58120
+    },
+    {
+      "path": "reports/mining/figures/pilot_residuals_linear_regression.png",
+      "sha256": "e2f595e96683830fbf2a73cf64a36b4b40b4702bff095c4a2423ed6f630d28a4",
+      "bytes": 27402
+    },
+    {
+      "path": "reports/mining/figures/pilot_residuals_mean_baseline.png",
+      "sha256": "80d8aa65cda0c59c996c022328cc5b73f2807e058854f1c4f346d5b990e5f3ae",
+      "bytes": 29156
+    },
+    {
+      "path": "reports/mining/figures/pilot_residuals_random_forest_regressor.png",
+      "sha256": "8c5ff344d8a94bcd8c442fd7f6976161d601a7cabe6b299655afddbdb2c09be6",
+      "bytes": 26368
+    },
+    {
+      "path": "reports/mining/figures/pilot_roc.png",
+      "sha256": "88b1b7205c48a92703ecdc9a23ac07db5b6b9c60d24b7c531ce8d231a9c753d0",
+      "bytes": 63958
+    },
+    {
+      "path": "reports/mining/figures/positive_delay.png",
+      "sha256": "50a841fd0431fb45fb19f6fb7ee5b1a992adf280f6b02153f153d3d2260fa3f9",
+      "bytes": 23893
+    },
+    {
+      "path": "reports/mining/figures/signed_delay.png",
+      "sha256": "e09b37c0ab8b42ad60ee98c3cfe6034097c093172e3e521a0318cf5863186a3c",
+      "bytes": 24970
+    },
+    {
+      "path": "reports/mining/figures/target_classes.png",
+      "sha256": "bbdcd05ddd16cce1357e0911230521703f2b27de3af680c2fa33df24d034edbe",
+      "bytes": 23523
+    },
+    {
+      "path": "reports/mining/figures/train_market.png",
+      "sha256": "4f13225e77530b080afcb6adb500ff33ad8da3d8c55656e65f8d1f8bfe8352d9",
+      "bytes": 31568
+    },
+    {
+      "path": "reports/mining/figures/train_monthly_late_rate.png",
+      "sha256": "ca4f1dfbeda3972aef3f77b9bdfdadd7b7fa6fc9c6021d02393979a5b687a490",
+      "bytes": 36941
+    },
+    {
+      "path": "reports/mining/figures/train_numeric_features.png",
+      "sha256": "18737798c06c69ce774cf2ad2929cb9a42561f45d9fc6b42e3e4093a4dd22920",
+      "bytes": 100462
+    },
+    {
+      "path": "reports/mining/figures/train_order_region.png",
+      "sha256": "5ae78cf4f3d299ac21bb325e7092e3544b7b0b6b1a9f51faeff6c9f2e0d4114c",
+      "bytes": 76203
+    },
+    {
+      "path": "reports/mining/figures/train_same_day_hour_pattern.png",
+      "sha256": "d7da14741ae75d81f7bd6d2add8a5817648c74c6a30c219957165f126f7b0861",
+      "bytes": 37732
+    },
+    {
+      "path": "reports/mining/figures/train_shipping_mode.png",
+      "sha256": "e350726b4133fc4b0f8d1ba3d0810f2750371065d6a1d167765f5c237920ad22",
+      "bytes": 37081
+    },
+    {
+      "path": "reports/mining/figures/validation_threshold_lr_full.png",
+      "sha256": "dbf278b8c098c1001b03e09808040f53a05001d8a4f4908e2d0475ce54fd3fbd",
+      "bytes": 90468
+    },
+    {
+      "path": "reports/mining/figures/validation_threshold_rf_full.png",
+      "sha256": "c37c7da054c650b8d57eb6e8b1d159ae067bb66ed4c06dea790ed1fece21c6f4",
+      "bytes": 93900
+    },
+    {
+      "path": "reports/mining/final_metrics.json",
+      "sha256": "806218acec5c4aa997c680f37667042769504490446ae426eda7779299e291ab",
+      "bytes": 5837
+    },
+    {
+      "path": "reports/mining/grouped_model_weights.csv",
+      "sha256": "edcb1b81dc633775100521bc7ef7532ceccd642f74fc280fde1294231359553b",
+      "bytes": 1117
+    },
+    {
+      "path": "reports/mining/handoff.md",
+      "sha256": "5d1d3283cfc0adf2872242576670f20552219d1a471808c7365670770d2373c3",
+      "bytes": 2426
+    },
+    {
+      "path": "reports/mining/incremental_feature_value.csv",
+      "sha256": "ae5f3574bfa0eb8469d5c46ec2ed28004134cb8748c86601ad6be01115f461d1",
+      "bytes": 1968
+    },
+    {
+      "path": "reports/mining/input_audit.json",
+      "sha256": "aefd06255f670af9835715df945f45f05873936ea1200b013fa73d2e12250980",
+      "bytes": 2063
+    },
+    {
+      "path": "reports/mining/model_comparison.csv",
+      "sha256": "2fb3c3390b461877d5c02b2592dd839a8d4082a39888484414ba83f53fbec815",
+      "bytes": 2224
+    },
+    {
+      "path": "reports/mining/official_analysis_manifest.json",
+      "sha256": "d338473b69e9eb591c6467433bb6909836912b598ca7cde5260d08433338e18f",
+      "bytes": 637
+    },
+    {
+      "path": "reports/mining/official_dependency_check.log",
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    {
+      "path": "reports/mining/official_environment.json",
+      "sha256": "d01db1e06116ec65fd80e912043ff38d9fd3b4c256503b8d7d262edd2df13a4f",
+      "bytes": 469
+    },
+    {
+      "path": "reports/mining/official_evaluation_run.log",
+      "sha256": "07c0052849b544a8bfb87ca563a60c20ee3b922b4c501770865f0d403cd4d8fe",
+      "bytes": 936
+    },
+    {
+      "path": "reports/mining/official_feature_manifest.csv",
+      "sha256": "898b25fbe439324ef40d87dd66c46d18f23a004f482d1764dce21e529d86eec9",
+      "bytes": 20000
+    },
+    {
+      "path": "reports/mining/official_freeze_receipt.json",
+      "sha256": "af204258a4e0c12a14bd88d1ea498faf9cc74b1eaee6bb56058f6a6e6106c109",
+      "bytes": 182
+    },
+    {
+      "path": "reports/mining/official_frozen_config.json",
+      "sha256": "b73291f6aa7384f1ba6bd8bbab62f98c4c18840f46ecb1c999babd20b9ce2b99",
+      "bytes": 25670
+    },
+    {
+      "path": "reports/mining/official_training_warnings.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4
+    },
+    {
+      "path": "reports/mining/official_validation_metrics.csv",
+      "sha256": "dba9c589c638b7c24febd574b45505ab559279b61eed4f9f073c5399f5d52a3b",
+      "bytes": 3674
+    },
+    {
+      "path": "reports/mining/order_consistency.csv",
+      "sha256": "42e84800c4fd77d58b48a1848e29e4ed97a1a5dfa46cc12ffeb554b205d8dc5b",
+      "bytes": 317
+    },
+    {
+      "path": "reports/mining/phase2_start_snapshot.json",
+      "sha256": "00b0e82fa9b0878bb141a8b81b5cc54b3b81f5a8473810437c72e6b113813488",
+      "bytes": 11681
+    },
+    {
+      "path": "reports/mining/pilot_regression_subgroups.csv",
+      "sha256": "04c8d03ce65d7de8919530d1aab5ed3ea401fe5f056c9a4dca8bd54441db135d",
+      "bytes": 795
+    },
+    {
+      "path": "reports/mining/pilot_residual_summary.csv",
+      "sha256": "b37363e96c9f2735ef46ddc9bf55b95a6d08582fe52c5b3389c0c955aa047071",
+      "bytes": 649
+    },
+    {
+      "path": "reports/mining/pilot_results.csv",
+      "sha256": "92866cef7c62fc4225df07aae33a45892d7de8285be2935a9325ef9d80e52158",
+      "bytes": 1302
+    },
+    {
+      "path": "reports/mining/pilot_warnings.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4
+    },
+    {
+      "path": "reports/mining/prediction_reconciliation.csv",
+      "sha256": "2fa547bb42d6cbc18634875b949168cbc9b8b82b277d1a9db1cb8d72b3965d39",
+      "bytes": 816
+    },
+    {
+      "path": "reports/mining/predictions/test_anonymized.csv",
+      "sha256": "09b3e7f4ca453a69654921f6417956bdadd5c748b3e2878c197aa0a685cda72c",
+      "bytes": 1973971
+    },
+    {
+      "path": "reports/mining/predictions/validation_anonymized.csv",
+      "sha256": "97d4bae4ec6d0d33dc87fa295f492858ba81c08bd376c278b94fe960d319347c",
+      "bytes": 1538109
+    },
+    {
+      "path": "reports/mining/pretest_validation_check.json",
+      "sha256": "2cce1413306b06964c914ce98f7f2e5f5bf1f28530875cfa396c94b7c27eb281",
+      "bytes": 277
+    },
+    {
+      "path": "reports/mining/provenance/accepted_evidence.json",
+      "sha256": "234ff1cdcde077fe58a4b127dd79149bcd7d1faa236110b7ba470a6094d75ed9",
+      "bytes": 17574
+    },
+    {
+      "path": "reports/mining/provenance/approved_changes.json",
+      "sha256": "2471a8072568eec6b422376fc7da4222b06f19cd4f17afcddfc4a1366d4041df",
+      "bytes": 36903
+    },
+    {
+      "path": "reports/mining/provenance/experiment_decision.json",
+      "sha256": "374972986517636c5cb6e48feb454a2aa285467a3a21001ec7e06615e1febc18",
+      "bytes": 322
+    },
+    {
+      "path": "reports/mining/provenance/initial_file_hashes.json",
+      "sha256": "fc144ff5b7bd3eb8a1c33e2ba0f37ea97513f808128b7de912d2f07a33480365",
+      "bytes": 35359
+    },
+    {
+      "path": "reports/mining/provenance/original_acceptance_summary.json",
+      "sha256": "2221c13ca3558c6255896f1df47c8be6464cd1ce1f5d473d69b7d2aae2a1b525",
+      "bytes": 1266
+    },
+    {
+      "path": "reports/mining/provenance/prediction_provenance.json",
+      "sha256": "c76f77e2fa82335d39c2c477851599d28c72f506d5cfc934aa8d7ac8db542ec6",
+      "bytes": 1085
+    },
+    {
+      "path": "reports/mining/remediation/changed_files.md",
+      "sha256": "0abf81767fc424e9f3b38827b033a1e489d80081813e7601273c2c7c864ca018",
+      "bytes": 1416
+    },
+    {
+      "path": "reports/mining/remediation/dependency_check.json",
+      "sha256": "db37918b1e19bd46d2f1febeec1c3476bbafa66c5cac991372622e55da3fc06b",
+      "bytes": 209
+    },
+    {
+      "path": "reports/mining/remediation/notebook_execution.json",
+      "sha256": "c5146a65dfd1481abf16a629783fa2f056f2026eae271d8b1c96722eff78f6de",
+      "bytes": 526
+    },
+    {
+      "path": "reports/mining/remediation/repository_audit.json",
+      "sha256": "c90cf5383980b0c017ba8bd4c03c477f940f629df80897d7dc8dedfd0d5964e7",
+      "bytes": 13891
+    },
+    {
+      "path": "reports/mining/remediation/reproduction_command_result.json",
+      "sha256": "58cf62c0753af30dd341faf4d869ed14cec1cc91813a7ad3d788298626acb7a0",
+      "bytes": 161
+    },
+    {
+      "path": "reports/mining/remediation/reproduction_summary.json",
+      "sha256": "6f9fb22324db8496f93e0b1300561100b64eb6d2d1b330da6be133b12e11abd2",
+      "bytes": 6611
+    },
+    {
+      "path": "reports/mining/remediation/snapshot_correction.md",
+      "sha256": "cc5d2957b446d958248a09c89001798eefc94420c684566ce47a5f436339ff37",
+      "bytes": 1898
+    },
+    {
+      "path": "reports/mining/remediation/test_command_result.json",
+      "sha256": "bb44b354aac01d01736848b61826fd824185b44b1354342839973015c67962d8",
+      "bytes": 100
+    },
+    {
+      "path": "reports/mining/remediation/tests.log",
+      "sha256": "edb0cd81e9a6ad84bdba312d8a031bb5784c02f429791b86d406cf3299c14e5f",
+      "bytes": 4751
+    },
+    {
+      "path": "reports/mining/REPRODUCIBILITY.md",
+      "sha256": "ca331771b0bf854c63a6d8eaeaa83f6db1327f75bc2c9f2c1082dd32f4c9b1bc",
+      "bytes": 8795
+    },
+    {
+      "path": "reports/mining/service_diagnostics.csv",
+      "sha256": "7d14d5f60f2b959182d22ce68bf516eb75ef69b642ca4bdfd323b96997157040",
+      "bytes": 1360
+    },
+    {
+      "path": "reports/mining/service_diagnostics_manifest.json",
+      "sha256": "ea4ae5fd972101b63597515580b0e624f5e242533268699cf029d81cf1416418",
+      "bytes": 2678
+    },
+    {
+      "path": "reports/mining/shipping_mode_baseline_training.csv",
+      "sha256": "856478d19da16fcae757163df4b09a47959071b252cacb8c25ffebe5565d0ad4",
+      "bytes": 180
+    },
+    {
+      "path": "reports/mining/source_reconciliation.csv",
+      "sha256": "ae4d55257e519f2df58425efc23094b745e21e24fd928d3ebc1cf3ddd78f2b07",
+      "bytes": 817
+    },
+    {
+      "path": "reports/mining/source_schema.csv",
+      "sha256": "15ee16f83886be441a23a3c21377739f124dba08baca4a610a4c8f249e9fef2c",
+      "bytes": 1625
+    },
+    {
+      "path": "reports/mining/split_manifest.json",
+      "sha256": "daa7753cd35cfa6f12a44d6c05d1ea33105f1143825fcfb59c73455f349e7f6b",
+      "bytes": 3734
+    },
+    {
+      "path": "reports/mining/split_summary.csv",
+      "sha256": "201d412942f67c9e5cb771a41df9915ef96fbfb005ec70ba24fdca083cc34a1f",
+      "bytes": 1046
+    },
+    {
+      "path": "reports/mining/table_catalog.csv",
+      "sha256": "3b7a92ed73de1a045e6f04d46c627e3c0347f69d0dc0e32e47c8ffafb38de31a",
+      "bytes": 656
+    },
+    {
+      "path": "reports/mining/test_error_analysis.csv",
+      "sha256": "96e00a226bdadddd1907020f49857c8ae14d604a50b2462a4561d1628a0589c4",
+      "bytes": 14554
+    },
+    {
+      "path": "reports/mining/test_open_receipt.json",
+      "sha256": "fba6ab2e0838baca5af0aca060c3d7430fa1f854d7d9b16964a20c5d39dc5a6c",
+      "bytes": 273
+    },
+    {
+      "path": "reports/mining/test_threshold_comparison.csv",
+      "sha256": "2913fe25569459aacb103ca00dbaf62c3df80c0be4bfaf1c70cfbee58f7b08ee",
+      "bytes": 2934
+    },
+    {
+      "path": "reports/mining/threshold_curve_lr_full.csv",
+      "sha256": "9b8379c9b5247babb0826e146a17ca6f0c4a70d2e8e5db754fdc5a26ad5a5eb7",
+      "bytes": 1456967
+    },
+    {
+      "path": "reports/mining/threshold_curve_lr_mode_only.csv",
+      "sha256": "81a362f7c3f118e548d69dc004196c974f2b353db56972fc06fb76b3c68eed97",
+      "bytes": 914
+    },
+    {
+      "path": "reports/mining/threshold_curve_lr_without_mode.csv",
+      "sha256": "710ea1ed86e04a82306fd1b18d47c9d6bf6f7d8d2db07beb78cb10fc8496bda1",
+      "bytes": 1503806
+    },
+    {
+      "path": "reports/mining/threshold_curve_majority.csv",
+      "sha256": "969beef49aa39d99a6f5bf6cfc3e87c25a9c9e8ccbc20e85c2bfc06ff37c9055",
+      "bytes": 361
+    },
+    {
+      "path": "reports/mining/threshold_curve_rf_full.csv",
+      "sha256": "a2f068a46536f83860fea2c08072f140d7179d97b66bd6267792899445225758",
+      "bytes": 1450346
+    },
+    {
+      "path": "reports/mining/threshold_curve_rf_mode_only.csv",
+      "sha256": "e7dbee94f39f7559233c50e14c37dd26410833ef1b180501c7f0f17c126d0c56",
+      "bytes": 857
+    },
+    {
+      "path": "reports/mining/threshold_curve_rf_without_mode.csv",
+      "sha256": "bdded0e388de75996ddbad4377aa370a410903b3c837d21c1e04042a9e0ce4f3",
+      "bytes": 1503255
+    },
+    {
+      "path": "reports/mining/threshold_curve_shipping_rate.csv",
+      "sha256": "24080b333c0b900dc57fa1fceb02e091044bc1d86e54fc177595df36bc6babb1",
+      "bytes": 856
+    },
+    {
+      "path": "reports/mining/train_customer_segment.csv",
+      "sha256": "91df24d556143774aa892a7c9513638c42d961b696a31ff9922923f8612f5d86",
+      "bytes": 211
+    },
+    {
+      "path": "reports/mining/train_feature_quality.csv",
+      "sha256": "890dda30806122550feb631f64c7edcb880f7314537ce83006e3503225eee364",
+      "bytes": 545
+    },
+    {
+      "path": "reports/mining/train_market.csv",
+      "sha256": "39305c03864cb998f807cf5fb96cacec9c4a3a3a26fcfd1ef78deda797336deb",
+      "bytes": 293
+    },
+    {
+      "path": "reports/mining/train_mode_schedule.csv",
+      "sha256": "7e4cbb8037b0cbf54fd56e8139907c65d7c72a9b9a679206b30e07468a1b9c99",
+      "bytes": 121
+    },
+    {
+      "path": "reports/mining/train_monthly_targets.csv",
+      "sha256": "9f5de53359402cb2b2ded83b67e4fcfae8121b823674b6983372cd9db83042d4",
+      "bytes": 1332
+    },
+    {
+      "path": "reports/mining/train_numeric_correlations.csv",
+      "sha256": "3ed5451ced654170e8e34f7c537c44719aa218eb72413035c66a3c730d6c7c60",
+      "bytes": 1806
+    },
+    {
+      "path": "reports/mining/train_numeric_summary.csv",
+      "sha256": "ae3d4a0250593423a6e8dbae7eb75f057e3985a46fbd6c1600862c54c67195fb",
+      "bytes": 604
+    },
+    {
+      "path": "reports/mining/train_order_country.csv",
+      "sha256": "5c0f251f83a79118b36ad42a265924feee55e0b889f5a17add41811a6d0a3659",
+      "bytes": 7119
+    },
+    {
+      "path": "reports/mining/train_order_region.csv",
+      "sha256": "01e3304a99193b06b20eb301630f4b01d4117adc72bfc23727dc57f6ccd53604",
+      "bytes": 1283
+    },
+    {
+      "path": "reports/mining/train_same_day_hour_pattern.csv",
+      "sha256": "cfb6f52b69acc2aa5e53ceb109156a7b7d2ad9f4a9dc50eafec4f1a289a4ca0d",
+      "bytes": 289
+    },
+    {
+      "path": "reports/mining/train_same_day_timing_pattern.json",
+      "sha256": "22c18a37d67422fcd5d3130ec301b3c3ee2db0eed9b9114d816c0ced0645b01d",
+      "bytes": 375
+    },
+    {
+      "path": "reports/mining/train_shipping_mode.csv",
+      "sha256": "ce29da9086035082522f550483b2e5f7be58abd43f2121be3c9fc7543555797e",
+      "bytes": 238
+    },
+    {
+      "path": "reports/mining/train_type.csv",
+      "sha256": "e7e10558107ab968a3160d5f02a98c1fae9e82b480ba42d22cb89de10db4eb3a",
+      "bytes": 238
+    },
+    {
+      "path": "reports/mining/validation_permutation_importance.csv",
+      "sha256": "ffdeda836dd470512c36e16e3976b4be62971945f45cacd913bfc5e8bb4991bf",
+      "bytes": 3177
+    },
+    {
+      "path": "reports/mining/validation_permutation_repeats.csv",
+      "sha256": "e4cab7ba212299c36712d8927d88abef2eab7d3aeaeca85cd1308d92e5f70f80",
+      "bytes": 6786
+    },
+    {
+      "path": "reports/mining/validation_summary.md",
+      "sha256": "56fca9411a91553e4a6deb1c7bf36b0212fdc656764a00445d761faf231dbe8a",
+      "bytes": 2279
+    },
+    {
+      "path": "requirements-mining-lock.txt",
+      "sha256": "b752ce9a45995d5bbd10c26bc7e4196c94d8dd3d776c394019a171d9722c8462",
+      "bytes": 1053
+    },
+    {
+      "path": "requirements-mining-official.txt",
+      "sha256": "b64e863b708738b26893b3397d6b0bd194ba50867322e6948421416d3d5a2992",
+      "bytes": 85
+    },
+    {
+      "path": "requirements-mining.txt",
+      "sha256": "d7c72aa78cb885ea09d37d0fb83550152ff87a4ace7fc46c77611d776e57a874",
+      "bytes": 155
+    },
+    {
+      "path": "scripts/dataco_mining/__init__.py",
+      "sha256": "0c6511b54ab54fc92063e1e344dba6ec4e535028624f8c4668c104e68364f94d",
+      "bytes": 80
+    },
+    {
+      "path": "scripts/dataco_mining/analyze_official.py",
+      "sha256": "184e04f230c3d4a29ccf65ed8e9df816ee11f5399099395b7df4d57634f4fed8",
+      "bytes": 13480
+    },
+    {
+      "path": "scripts/dataco_mining/artifact_verify.py",
+      "sha256": "564ceae093ad45b40cb7733d7511424d523e7f2857cd608d25fd45f33125f29f",
+      "bytes": 9813
+    },
+    {
+      "path": "scripts/dataco_mining/handoff_tools.py",
+      "sha256": "75dd70c6cee4d0336877bc41b4882398f42eec1b14aa3c5e64c83f167ef7c2a1",
+      "bytes": 7165
+    },
+    {
+      "path": "scripts/dataco_mining/historical_integrity.py",
+      "sha256": "4d98ecc5b22a4ccf81121daf8648f3a45b8e313051c532805aa7f344cd845c6c",
+      "bytes": 2253
+    },
+    {
+      "path": "scripts/dataco_mining/official.py",
+      "sha256": "cdc59f914a6e87745c4383f8f5506373d673ef8a964e986dd05c83c44725beae",
+      "bytes": 17362
+    },
+    {
+      "path": "scripts/dataco_mining/predict.py",
+      "sha256": "55f05414ccc504a541d64ddfb5553ef8abd3f9052baf6dba16174ea2bc8fc469",
+      "bytes": 1604
+    },
+    {
+      "path": "scripts/dataco_mining/prepare_review.py",
+      "sha256": "30c26cc3f41b2141075f35fac58843fb64c26f899f287e5edd3ffb5627077b75",
+      "bytes": 149
+    },
+    {
+      "path": "scripts/dataco_mining/reproduce.py",
+      "sha256": "f048b2c5753045807744ef5937d42a0584fb4a5761361872eb71a3cac36bbbb1",
+      "bytes": 8342
+    },
+    {
+      "path": "scripts/dataco_mining/run_mining.py",
+      "sha256": "3b84a9c578b423d06b67fefb43241255b7a6f4e1e27976b6c2dd93511ae11b27",
+      "bytes": 28083
+    },
+    {
+      "path": "scripts/dataco_mining/service_diagnostics.py",
+      "sha256": "213eb30aae7f965dd0129c371b3928f904eaacc424594d005b152a44cbd8181f",
+      "bytes": 5169
+    },
+    {
+      "path": "scripts/dataco_mining/templates/chapter6.md",
+      "sha256": "aa4908d69c243970da2b45bddf30195ce67f6fe41d2a23a6499cf774d3908674",
+      "bytes": 19510
+    },
+    {
+      "path": "scripts/dataco_mining/templates/figures.csv",
+      "sha256": "2bc13da53258d36dc350a16ad5b856e639564be4ea9fe95294eb6b652b73bab3",
+      "bytes": 8100
+    },
+    {
+      "path": "scripts/dataco_mining/verify_official.py",
+      "sha256": "a6d7938edcabe7ffabd828688c2d1b4d5f6e0a9d50592f5104a292c6c484681c",
+      "bytes": 157
+    },
+    {
+      "path": "scripts/dataco_mining/verify_phase1.py",
+      "sha256": "a6d7938edcabe7ffabd828688c2d1b4d5f6e0a9d50592f5104a292c6c484681c",
+      "bytes": 157
+    },
+    {
+      "path": "scripts/dataco_mining/write_chapter6.py",
+      "sha256": "15c95580836396f17f3cc4019420235e3ebf3f7c7e2fabe3fcbe4910cafc2def",
+      "bytes": 6916
+    },
+    {
+      "path": "tests/test_dataco_handoff.py",
+      "sha256": "6bd868757c8cac6f14ee567a6eaf3bd116ea2811fda29929cd7d93060ad1bb9e",
+      "bytes": 5554
+    },
+    {
+      "path": "tests/test_dataco_mining.py",
+      "sha256": "859e5b95c13a8b00c3e501dd2483953598d91d735bcec3e01333b3a16178ecbb",
+      "bytes": 8184
+    },
+    {
+      "path": "tests/test_dataco_official.py",
+      "sha256": "abd3d4dcd33cf95440c5dd4fc972cae036d9f7e6bb16035cb873d22e5acb5448",
+      "bytes": 10921
+    }
+  ]
+}

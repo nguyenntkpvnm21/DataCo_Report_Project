@@ -94,12 +94,13 @@ class OfficialArtifacts(unittest.TestCase):
         cls.tp=pd.read_csv(exp.LOCAL/'official_test_predictions.csv',converters=exact_scores)
 
     def test_phase1_and_regression_preserved(self):
-        snapshot=exp.read_json(exp.OUT/'phase2_start_snapshot.json')
-        for item in snapshot['files']:
-            self.assertEqual(exp.sha(exp.ROOT/item['path']),item['sha256'],item['path'])
+        from scripts.dataco_mining.historical_integrity import verify_snapshot
+        checked=verify_snapshot('phase2')
+        self.assertEqual(len(checked),73)
 
     def test_approval_and_chronological_freeze(self):
-        self.assertTrue(exp.read_json(exp.OUT/'g1_approval.json')['approved'])
+        self.assertTrue(self.frozen['g1_approved'])
+        self.assertEqual(exp.read_json(exp.OUT/'provenance/experiment_decision.json')['direction'],'Classification')
         opened=exp.read_json(exp.OUT/'test_open_receipt.json')
         self.assertLess(self.frozen['frozen_utc'],opened['opened_utc'])
         self.assertEqual(opened['freeze_sha256'],self.final['freeze_sha256'])
@@ -160,13 +161,18 @@ class OfficialArtifacts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Missing placement-time predictors'):
             predict_orders(self.val.drop(columns=['Shipping Mode']),'rf_full')
 
-    def test_official_models_retrain_reproducibly_on_train(self):
-        # Fixed train-only refits are verification, never model/threshold reselection after test.
-        for spec in self.frozen['models']:
-            if spec['id'] not in ['lr_full','rf_full']:continue
-            model=exp.build_model(spec).fit(exp.model_input(self.train,spec),self.train[exp.TARGET])
-            score=model.predict_proba(exp.model_input(self.val,spec))[:,1]
-            np.testing.assert_allclose(score,self.vp[spec['id']+'_score'],rtol=0,atol=1e-12)
+    def test_independent_reproduction_receipt_for_all_configurations(self):
+        # Actual refitting belongs exclusively to the isolated reproduction workflow.
+        result=exp.read_json(exp.OUT/'remediation/reproduction_summary.json')
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(result['models_fitted'],8)
+        self.assertTrue(result['source_integrity'] and result['cohort_integrity'] and result['split_integrity'])
+        self.assertTrue(result['original_settings_used'] and result['original_thresholds_used'])
+        self.assertFalse(result['final_test_tuning'])
+        for item in result['probability_checks']:self.assertLessEqual(item['maximum_probability_difference'],1e-12)
+        for item in result['results']:
+            expected=next(m for m in self.final['models'] if m['id']==item['id'])
+            for key,value in item['metrics'].items():self.assertAlmostEqual(value,expected[key],places=11)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

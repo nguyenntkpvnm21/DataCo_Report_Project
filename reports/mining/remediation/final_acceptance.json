@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "T14-T19 technical acceptance; publication is verified separately with Git",
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_dataco*.py -v",
+    "run": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "independent_reproduction": {
+    "status": "PASS",
+    "clean_environment": true,
+    "models_fitted": 8,
+    "maximum_probability_difference": 3.3306690738754696e-16,
+    "original_thresholds_used": true,
+    "test_tuning": false,
+    "source_cohort_split_feature_identities": "PASS",
+    "exit_code": 0
+  },
+  "notebooks": {
+    "executed": 2,
+    "fresh_kernels": 2,
+    "code_cells": 7,
+    "errors": 0
+  },
+  "official_evidence": {
+    "immutable_files": 107,
+    "unchanged": true,
+    "original_receipts_preserved": true
+  },
+  "report": {
+    "sections": 6,
+    "tables": 7,
+    "selected_figures": 10,
+    "supporting_figures": 27,
+    "section_6_2_supplied_correction": "verbatim"
+  },
+  "artifact_only": {
+    "status": "PASS",
+    "configurations": 8,
+    "metric_sets": 16,
+    "png_files": 37,
+    "source_data_required": false,
+    "model_binaries_required": false,
+    "standard_library_only": true
+  },
+  "historical_snapshots": {
+    "phase2_records_checked": 73,
+    "initial_records_checked": 196,
+    "original_phase2_mismatches": 2,
+    "original_initial_mismatches": 42,
+    "policy": "Exact approved transitions plus non-overridable immutable evidence; corruption tests executed"
+  },
+  "limitations": [
+    "Full independent reproduction requires the exact clean source CSV, excluded from the ZIP.",
+    "Windows CPython 3.13.11 tested; other platforms not verified.",
+    "Artifact hashes establish consistency with supplied provenance, not authorship.",
+    "Original binary/cohort identity tests require private local artifacts.",
+    "No new tuning, prospective validation, calibration, cost optimization or new modeling evidence is claimed."
+  ]
+}

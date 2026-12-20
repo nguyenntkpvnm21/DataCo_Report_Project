@@ -28,11 +28,9 @@ class MiningAcceptance(unittest.TestCase):
         self.assertFalse(any(self.audit['target_consistency'].values()))
 
     def test_existing_files_preserved(self):
-        original = json.loads((OUT/'initial_inventory.json').read_text(encoding='utf-8'))
-        authorized = json.loads((OUT/'authorized_pull.json').read_text(encoding='utf-8'))['updated_files']
-        for f in original['files']:
-            if f['path'] == '.gitignore': continue  # explicitly scoped ignore addition
-            self.assertEqual(sha(ROOT/f['path']), authorized.get(f['path'],f['sha256']), f['path'])
+        from scripts.dataco_mining.historical_integrity import verify_snapshot
+        checked=verify_snapshot('initial')
+        self.assertEqual(len(checked),196)
 
     def test_cohort_targets(self):
         o=self.o

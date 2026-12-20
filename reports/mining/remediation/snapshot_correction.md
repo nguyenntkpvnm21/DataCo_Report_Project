@@ -1,0 +1,9 @@
+# Historical integrity correction
+
+The unchanged Phase 2 snapshot covers 73 files. At baseline `bc05697`, two upstream notebooks differed: `notebooks/DataCo_Analysis_Validation.ipynb` and `notebooks/DataCo_Data_Preparation.ipynb`. The initial 196-record inventory additionally encountered 42 changes, including approved upstream documentation, SQL/validation documentation and retired member-specific files. Full per-file old/new hashes are in `repository_audit.json` and `provenance/approved_changes.json`.
+
+`historical_integrity.py` continues to visit every historical record. A replacement must match its exact approved target hash and historical hash and carry justification plus evidence. An approved deletion must stay absent. Text in upstream Git commits is compared after explicit CRLF/LF normalization; no arbitrary current local changes are accepted. Mining editorial transitions are byte-exact and tied to the handoff remediation. The original phase2 snapshot is untouched; original initial hash records are retained in a clean representation with source provenance.
+
+The 107-file immutable experiment list is checked separately and cannot be overridden through the ledger. Source/cohort/split identities and original saved-model inference are also checked by the original tests; isolated reproduction independently regenerates them. Deliberate tests demonstrate acceptance of an exact approved edit/deletion and rejection of another edit, resurrection, missing approval, changed metric, frozen threshold, anonymous prediction, corrupt figure and an attempted immutable-evidence ledger exemption.
+
+Automatic ledger generation refuses experimental changes and verifies other members' target states against the baseline Git commit. It is a maintenance action for this reviewed remediation; reviewers must inspect ledger diffs rather than regenerate approvals to bypass a failure.

@@ -1,0 +1,12 @@
+metric,actual,reference,difference,match,explanation
+original_rows,180519.0,180519.0,0.0,True,Recomputed from source
+original_columns,53.0,53.0,0.0,True,Recomputed from source
+unique_item_ids,180519.0,180519.0,0.0,True,Recomputed from source
+distinct_orders,65752.0,65752.0,0.0,True,Recomputed from source
+distinct_customers,20652.0,20652.0,0.0,True,Recomputed from source
+distinct_products,118.0,118.0,0.0,True,Recomputed from source
+shipping_canceled_orders,2855.0,2855.0,0.0,True,Recomputed from source
+eligible_orders,62897.0,62897.0,0.0,True,Recomputed from source
+late_orders,36048.0,36048.0,0.0,True,Recomputed from source
+non_late_orders,26849.0,26849.0,0.0,True,Recomputed from source
+late_rate_percent,57.31274941571141,57.31,0.0027494157114063,True,Reference percentage rounded to two decimals

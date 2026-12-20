@@ -1,0 +1,27 @@
+id,source_feature,importance
+lr_full,Customer Segment,0.882618744837394
+lr_full,Market,0.8826187448373394
+lr_full,Order Country,3.790308992706766
+lr_full,Order Region,1.584208280915171
+lr_full,Shipping Mode,9.77261852251609
+lr_full,Type,0.8826187448373866
+lr_full,category_count,0.04202189347407278
+lr_full,item_count,0.048504063611308997
+lr_full,order_hour,0.12605114987960614
+lr_full,order_month,0.0009396347371457783
+lr_full,order_weekday,0.0066662896130223115
+lr_full,product_count,0.09183361884775706
+lr_full,total_quantity,0.012986479348360138
+rf_full,Customer Segment,0.004201976223390652
+rf_full,Market,0.0022507980696116806
+rf_full,Order Country,0.009406033776111553
+rf_full,Order Region,0.007215349926458852
+rf_full,Shipping Mode,0.8817046199883247
+rf_full,Type,0.0050757226778394065
+rf_full,category_count,0.002807910103169621
+rf_full,item_count,0.003455138586725237
+rf_full,order_hour,0.06412410207971506
+rf_full,order_month,0.004932746159993243
+rf_full,order_weekday,0.0050346884476068065
+rf_full,product_count,0.0027670945542266753
+rf_full,total_quantity,0.007023819406826866

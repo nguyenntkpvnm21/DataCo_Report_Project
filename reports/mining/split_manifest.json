@@ -1,0 +1,109 @@
+{
+  "seed": 42,
+  "strategy": "chronological nominal 64/16/20, timestamp ties kept together; boundary purge",
+  "validation_start": "2017-01-06 17:53:00",
+  "test_start": "2017-07-10 00:38:00",
+  "partitions": {
+    "train": {
+      "n": 40006,
+      "order_min": "2015-01-01 00:00:00",
+      "order_max": "2017-01-04 17:32:00",
+      "late_n": 22936,
+      "late_rate": 0.573314002899565,
+      "delay_mean": 0.9273109033644953,
+      "delay_zero_n": 17070,
+      "delay_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 1.0,
+        "1.0": 4.0
+      },
+      "label_proxy_max": "2017-01-06 17:32:00",
+      "order_ids_sha256": "918a35cb70a5b6d99f7f4e29917030af4f5c660302976015e91145ac05c8cb3f"
+    },
+    "purged_train": {
+      "n": 248,
+      "order_min": "2016-12-30 19:07:00",
+      "order_max": "2017-01-06 16:50:00",
+      "late_n": 161,
+      "late_rate": 0.6491935483870968,
+      "delay_mean": 1.2137096774193548,
+      "delay_zero_n": 87,
+      "delay_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 2.0,
+        "1.0": 4.0
+      },
+      "label_proxy_max": "2017-01-13 15:47:00",
+      "order_ids_sha256": "82ac16c60032a91d10481a2aa8cffbfdb6357d43a10741cb2cb62c866addd7e2"
+    },
+    "validation": {
+      "n": 9816,
+      "order_min": "2017-01-06 17:53:00",
+      "order_max": "2017-07-08 11:51:00",
+      "late_n": 5546,
+      "late_rate": 0.5649959250203749,
+      "delay_mean": 0.9071923390383048,
+      "delay_zero_n": 4270,
+      "delay_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 1.0,
+        "1.0": 4.0
+      },
+      "label_proxy_max": "2017-07-10 00:28:00",
+      "order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    "purged_validation": {
+      "n": 247,
+      "order_min": "2017-07-03 02:13:00",
+      "order_max": "2017-07-10 00:17:00",
+      "late_n": 178,
+      "late_rate": 0.7206477732793523,
+      "delay_mean": 1.291497975708502,
+      "delay_zero_n": 69,
+      "delay_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 2.0,
+        "1.0": 4.0
+      },
+      "label_proxy_max": "2017-07-16 22:53:00",
+      "order_ids_sha256": "b85607279015ea660fd60845e032847ec05be096f9cb1217f3cc09435354ccce"
+    },
+    "test": {
+      "n": 12580,
+      "order_min": "2017-07-10 00:38:00",
+      "order_max": "2018-01-31 23:38:00",
+      "late_n": 7227,
+      "late_rate": 0.574483306836248,
+      "delay_mean": 0.93060413354531,
+      "delay_zero_n": 5353,
+      "delay_quantiles": {
+        "0.0": 0.0,
+        "0.25": 0.0,
+        "0.5": 1.0,
+        "0.75": 1.0,
+        "1.0": 4.0
+      },
+      "label_proxy_max": "2018-02-07 22:14:00",
+      "order_ids_sha256": "276aa58e656038a9b7dc7146091d15261c05f4ebda85f1aa91bb4463fd049632"
+    }
+  },
+  "nominal_counts": {
+    "train": 40254,
+    "test": 12580,
+    "validation": 10063
+  },
+  "split_file_sha256": "10aa3017cbae5b262530e70584ff77f19069be9ecc56604a296a8627ccd66a81",
+  "source_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "test_evaluated": false,
+  "label_proxy_rule": "max(shipping timestamp, order timestamp + actual calendar days) + 1 day; strict earlier than next cutoff",
+  "limitation": "No explicit label creation timestamp or receipt event. Conservative proxy enables retrospective temporal simulation, not a proven deployment-valid evaluation.",
+  "test_usage": "Audit counts/distributions and partition identity only. No test features or labels passed to pilot fit/predict/selection."
+}

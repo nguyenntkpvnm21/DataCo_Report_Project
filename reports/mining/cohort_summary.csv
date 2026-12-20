@@ -1,0 +1,6 @@
+stage,rows,grain
+source_items,180519,order item
+distinct_orders,65752,order
+excluded_shipping_canceled,2855,order
+eligible_orders,62897,order
+selected_predictors,13,feature

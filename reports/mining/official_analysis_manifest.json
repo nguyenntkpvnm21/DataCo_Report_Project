@@ -1,0 +1,9 @@
+{
+  "freeze_sha256": "b73291f6aa7384f1ba6bd8bbab62f98c4c18840f46ecb1c999babd20b9ce2b99",
+  "validation_permutation_repeats": 3,
+  "seed": 42,
+  "interpretation_data": "Validation for permutation; train-fitted coefficients and impurity importances",
+  "test_analysis": "Descriptive only; no fit, threshold selection or configuration changes",
+  "undefined_subgroup_metrics": "Blank where a denominator is zero or ROC-AUC has one class",
+  "permutation_limitation": "Marginal permutation can form unusual combinations; correlated/redundant inputs can mask contributions. Std across 3 permutations is not a confidence interval."
+}

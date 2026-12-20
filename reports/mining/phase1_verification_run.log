@@ -1,0 +1,77 @@
+{
+  "verified_utc": "2026-12-19T18:13:18.667843+00:00",
+  "task_status": {
+    "T00": "DONE",
+    "T01": "DONE",
+    "T02": "DONE",
+    "T03": "DONE",
+    "T04": "DONE",
+    "T05": "DONE",
+    "T06": "DONE",
+    "G1": "PENDING USER/TEAM APPROVAL",
+    "T07": "TODO",
+    "T08": "TODO",
+    "T09": "TODO",
+    "T10": "TODO",
+    "T11": "TODO",
+    "T12": "TODO",
+    "T13": "TODO"
+  },
+  "notebook": {
+    "path": "notebooks/DataCo_Mining_Exploration.ipynb",
+    "fresh_kernel": true,
+    "executed_code_cells": 5,
+    "status": "PASS"
+  },
+  "tests": {
+    "command": "C:\\Users\\Windows\\Documents\\BI\\DataCo_Report_Project\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_dataco_mining.py -v",
+    "exit_code": 0,
+    "tests_run": 9,
+    "status": "PASS",
+    "log": "reports/mining/phase1_tests.log"
+  },
+  "images_decoded": 21,
+  "figures": [
+    "delay_boxplot.png",
+    "delay_days.png",
+    "pilot_actual_predicted_linear_regression.png",
+    "pilot_actual_predicted_mean_baseline.png",
+    "pilot_actual_predicted_random_forest_regressor.png",
+    "pilot_cm_logistic_regression.png",
+    "pilot_cm_majority_baseline.png",
+    "pilot_cm_random_forest_classifier.png",
+    "pilot_precision_recall.png",
+    "pilot_residuals_linear_regression.png",
+    "pilot_residuals_mean_baseline.png",
+    "pilot_residuals_random_forest_regressor.png",
+    "pilot_roc.png",
+    "positive_delay.png",
+    "signed_delay.png",
+    "target_classes.png",
+    "train_market.png",
+    "train_monthly_late_rate.png",
+    "train_numeric_features.png",
+    "train_order_region.png",
+    "train_shipping_mode.png"
+  ],
+  "required_artifacts_checked": [
+    "input_audit.json",
+    "cohort_summary.csv",
+    "feature_manifest.csv",
+    "split_manifest.json",
+    "pilot_results.csv",
+    "pilot_recommendation.md",
+    "experiment_manifest.json",
+    "service_diagnostics.csv",
+    "environment.json",
+    "project_inventory.md",
+    "source_reconciliation.csv",
+    "order_consistency.csv"
+  ],
+  "final_test_evaluated": false,
+  "git_pull": "Only user-authorized git pull --ff-only to 3a17497; no add/commit/push.",
+  "scope": "Acceptance for Phase 1 only. Official-model tests and T12 remain TODO."
+}
+C:\Users\Windows\Documents\BI\DataCo_Report_Project\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.

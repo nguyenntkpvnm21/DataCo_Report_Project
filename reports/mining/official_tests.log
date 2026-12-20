@@ -1,0 +1,27 @@
+test_cohort_targets (test_dataco_mining.MiningAcceptance.test_cohort_targets) ... ok
+test_conflicting_orders_and_duplicate_items_rejected (test_dataco_mining.MiningAcceptance.test_conflicting_orders_and_duplicate_items_rejected) ... ok
+test_existing_files_preserved (test_dataco_mining.MiningAcceptance.test_existing_files_preserved) ... ok
+test_feature_contract (test_dataco_mining.MiningAcceptance.test_feature_contract) ... ok
+test_service_diagnostic_validation_cohort (test_dataco_mining.MiningAcceptance.test_service_diagnostic_validation_cohort) ... ok
+test_source_preserved_and_controls (test_dataco_mining.MiningAcceptance.test_source_preserved_and_controls) ... ok
+test_splits_temporal_and_purged (test_dataco_mining.MiningAcceptance.test_splits_temporal_and_purged) ... ok
+test_train_only_preprocessing_unknown_categories (test_dataco_mining.MiningAcceptance.test_train_only_preprocessing_unknown_categories) ... ok
+test_validation_predictions_and_metrics_independent (test_dataco_mining.MiningAcceptance.test_validation_predictions_and_metrics_independent) ... ok
+test_all_test_and_validation_metrics_independent (test_dataco_official.OfficialArtifacts.test_all_test_and_validation_metrics_independent) ... ok
+test_approval_and_chronological_freeze (test_dataco_official.OfficialArtifacts.test_approval_and_chronological_freeze) ... ok
+test_inference_loader_for_baseline_and_official_models (test_dataco_official.OfficialArtifacts.test_inference_loader_for_baseline_and_official_models) ... ok
+test_official_models_retrain_reproducibly_on_train (test_dataco_official.OfficialArtifacts.test_official_models_retrain_reproducibly_on_train) ... ok
+test_phase1_and_regression_preserved (test_dataco_official.OfficialArtifacts.test_phase1_and_regression_preserved) ... ok
+test_saved_models_predictions_and_training_identity (test_dataco_official.OfficialArtifacts.test_saved_models_predictions_and_training_identity) ... ok
+test_tampered_frozen_file_rejected (test_dataco_official.OfficialArtifacts.test_tampered_frozen_file_rejected) ... ok
+test_thresholds_learned_only_from_validation (test_dataco_official.OfficialArtifacts.test_thresholds_learned_only_from_validation) ... ok
+test_exact_thresholds_with_ties (test_dataco_official.OfficialUnit.test_exact_thresholds_with_ties) ... ok
+test_model_feature_sets_and_preprocessing (test_dataco_official.OfficialUnit.test_model_feature_sets_and_preprocessing) ... ok
+test_one_time_evaluation_guard (test_dataco_official.OfficialUnit.test_one_time_evaluation_guard) ... ok
+test_service_baseline_train_only_and_unknown (test_dataco_official.OfficialUnit.test_service_baseline_train_only_and_unknown) ... ok
+test_threshold_tie_prefers_fewer_alerts (test_dataco_official.OfficialUnit.test_threshold_tie_prefers_fewer_alerts) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 7.602s
+
+OK

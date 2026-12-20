@@ -1,0 +1,18 @@
+feature,dtype,missing,cardinality,included
+Shipping Mode,str,0,4,True
+Customer Segment,str,0,3,True
+Type,str,0,4,True
+Market,str,0,5,True
+Order Region,str,0,23,True
+Order Country,str,0,164,True
+order_month,int32,0,12,True
+order_weekday,int32,0,7,True
+order_hour,int32,0,24,True
+item_count,int64,0,5,True
+total_quantity,int64,0,24,True
+product_count,int64,0,5,True
+category_count,int64,0,5,True
+Days for shipment (scheduled),int64,0,4,False
+Order State,str,0,1064,False
+Order City,str,0,3495,False
+order_quarter,int32,0,4,False

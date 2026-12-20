@@ -1,0 +1,10 @@
+{
+  "partition": "train",
+  "n": 2163,
+  "shipping_interval_hours_counts": {
+    "12.0": 2163
+  },
+  "before_noon_late_n": 0,
+  "noon_or_later_non_late_n": 0,
+  "interpretation": "Empirical training regularity; possible calendar-boundary or construction artifact. Not provenance/causal proof. Descriptive investigation after locked evaluation; no model changed."
+}

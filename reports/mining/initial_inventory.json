@@ -1,0 +1,986 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 133,
+      "sha256": "7dcb8d7e5188818088d0b97611d31779cd9f28f97ae82ffeceebc701f520a86b"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 429,
+      "sha256": "aea766d1d4e81bfdc9cd513028d95e6ab7d6bf65848762e76e7743ee8d57049d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1107,
+      "sha256": "31416b8da57cd8ed02ccb2ad54ffae05e19636f5d97a6e14afe8aab8ad179efd"
+    },
+    {
+      "path": "taskdecomposition.md",
+      "bytes": 55571,
+      "sha256": "4af6954d423e589194556cb410bb3381519c7ee9b87c35f423755a3c4e7eb833"
+    },
+    {
+      "path": "docs/Chau_Change_Log.md",
+      "bytes": 7439,
+      "sha256": "cda1955310231d05adbb21ea8f87093a78dbe88922a0666691c736e7d4118b4e"
+    },
+    {
+      "path": "docs/Chau_SQL_Reconciliation.md",
+      "bytes": 6117,
+      "sha256": "db90d1103cc2ab5ab99518293a4b8803765f0b5f59999650f30227c87c78de27"
+    },
+    {
+      "path": "docs/Chau_Task_Status.md",
+      "bytes": 10897,
+      "sha256": "da937f956391fbe871697083258ef0a8d93b4fae6dd3e8b65f2afad4f89752b8"
+    },
+    {
+      "path": "docs/Chau_Validation_Run_Guide.md",
+      "bytes": 3373,
+      "sha256": "67b132ec70c9661c6a7d38fcd0200b872c47c493923a235efd4292d4da95df76"
+    },
+    {
+      "path": "docs/DataCo_Dashboard_Mapping.md",
+      "bytes": 3801,
+      "sha256": "38af930a0986e98db88a66047a3335fb283e92152319288d2659069584132b75"
+    },
+    {
+      "path": "docs/DataCo_DW_Review.md",
+      "bytes": 5227,
+      "sha256": "99b68f06ed5e975095a4a575977b2ffe5c58ecf65a39011b6f57a8aa816ffe7f"
+    },
+    {
+      "path": "docs/DataCo_Excel_Pivot_Guide.md",
+      "bytes": 3355,
+      "sha256": "ae2c6fae0acb8c2b2492b43aa0cd2b62d6d7be0399a80cbe7be98889b2c59944"
+    },
+    {
+      "path": "docs/DataCo_Mining_Review.md",
+      "bytes": 5006,
+      "sha256": "be384a38cc01ff1f03225444aef00eaed7cd9b15861298f117bb05dade405847"
+    },
+    {
+      "path": "docs/DataCo_Report_Results_Pack.md",
+      "bytes": 40880,
+      "sha256": "ce4b5a6f0bad73efec78051ef421d0d8f915fd77801898f58b6a8676acbddca7"
+    },
+    {
+      "path": "docs/DataCo_SSAS_Review.md",
+      "bytes": 13476,
+      "sha256": "9e50b464cf81da2a2cdfcab6ffaf20538263bf7808f83544ef10979ba0093a89"
+    },
+    {
+      "path": "docs/Source_to_Warehouse_Mapping.md",
+      "bytes": 8624,
+      "sha256": "6886ff158064f138b24b07177f59b19df79d6b3c77af7b394c08c8f3e47092dc"
+    },
+    {
+      "path": "docs/SSAS_Run_Guide.md",
+      "bytes": 1081,
+      "sha256": "9c98faa83a3d325cace4400499962934b603ca601d25c05346ce5397ae672025"
+    },
+    {
+      "path": "docs/SSAS_Validation_Notes.md",
+      "bytes": 9332,
+      "sha256": "531ce8223e8aaced23bef715646e36c546998ad6a5ab11cbc3adfecfece7d619"
+    },
+    {
+      "path": "docs/SSIS_Handoff_Files.txt",
+      "bytes": 1907,
+      "sha256": "6f0deb77fabfa2ebe820a3461331ab659a72dd0df31ce3f4ec607bc058971f48"
+    },
+    {
+      "path": "docs/SSIS_Run_Guide.md",
+      "bytes": 9123,
+      "sha256": "4eb0120d480a5a0de113db9d726c4b4f00c7e7e3bc766359461d2cc4d98f1f53"
+    },
+    {
+      "path": "docs/SSIS_Validation_Results.md",
+      "bytes": 7139,
+      "sha256": "cb6f477ff5e3840f3c397a5a90207dd3426244e394bfa74a45ae9944324f17f7"
+    },
+    {
+      "path": "excel/DataCo_Excel_Preparation.xlsx",
+      "bytes": 86912689,
+      "sha256": "2e8741bf5bd1da6cdb7addec41373f3c7dcd16404e1dcf30e8017c8bab87584a"
+    },
+    {
+      "path": "notebooks/DataCo_Analysis_Validation.ipynb",
+      "bytes": 21930,
+      "sha256": "2fb0208e4313f981372d714b056c2cea4ca9d4d3830d65d0193d0c7d6336f10f"
+    },
+    {
+      "path": "notebooks/DataCo_Data_Preparation.ipynb",
+      "bytes": 420265,
+      "sha256": "ac5798f7ea6e34bc0c376e2c57c603e7e6c9d0cede112784b6b82feba3f890d5"
+    },
+    {
+      "path": "reports/DataCo_Analysis_Validation.xlsx",
+      "bytes": 25830,
+      "sha256": "eca8fb660d72021387fef45ee22ae40249b0567a1be0a93db27f6ecbc35fc1d6"
+    },
+    {
+      "path": "reports/DataCo_Data_Preparation_Report.md",
+      "bytes": 4604,
+      "sha256": "0b87c395a8ae299ce75cf266ed645c608bfff4d35442128f695cb429dfc0631d"
+    },
+    {
+      "path": "reports/DataCo_Preparation_Summary.xlsx",
+      "bytes": 21474,
+      "sha256": "9c9e2991c405814da560ce8a775ab06f89a7518d38f72077c173094cdd2b5979"
+    },
+    {
+      "path": "scripts/chau_capture_ssas.ps1",
+      "bytes": 5503,
+      "sha256": "1c862760728bc3a7f571895d0456c26d57c27a9b3f421dee0ef52fd03f6804fa"
+    },
+    {
+      "path": "scripts/chau_compare_ssas.py",
+      "bytes": 4409,
+      "sha256": "7a146310ebe23100f5c68dbddea724bb8f175df2538d0a907a5c31f968325d32"
+    },
+    {
+      "path": "scripts/chau_compile_results.py",
+      "bytes": 30925,
+      "sha256": "6dbb2828dba7f2fc2d3e1fd315b69386d0a6b2eb31ae86bd5144182601e2088b"
+    },
+    {
+      "path": "scripts/chau_extend_ssas_workbook.py",
+      "bytes": 9361,
+      "sha256": "b2eb52098adb0653870316c9b6e50b77e069ee7c429e6cb2bbeba3d1973ba5c1"
+    },
+    {
+      "path": "scripts/chau_run_notebook.py",
+      "bytes": 1896,
+      "sha256": "ce6f1fa152d7bd214a4fc842fced02886fb8515f02e245facba711879e86d578"
+    },
+    {
+      "path": "scripts/chau_ssas_reference.py",
+      "bytes": 20742,
+      "sha256": "4e1cbbc2997dc1e44a230b174adeabf14ba557696dea4a02b25ffc7cb5054730"
+    },
+    {
+      "path": "scripts/chau_ssas_workbook.mjs",
+      "bytes": 2471,
+      "sha256": "50caf23ce3914b7259975cecb88f568c79e556354a45a9364bc13aee3ce2b4a9"
+    },
+    {
+      "path": "scripts/chau_update_workbook.py",
+      "bytes": 224,
+      "sha256": "8e7a94f61c85f001ebe005dac23e54f30f217d53cd8d162112834ecf53c47177"
+    },
+    {
+      "path": "scripts/chau_validate.py",
+      "bytes": 20395,
+      "sha256": "05646eea8889621be6fa61646ce5e929e2fa6cd7edf1915447258b569d34eae7"
+    },
+    {
+      "path": "scripts/chau_verify.py",
+      "bytes": 3006,
+      "sha256": "a5b8ffe74d2802770a9ee2b2a822a99877cf74291ada7e4e18e05562b2e754fa"
+    },
+    {
+      "path": "scripts/requirements-chau-validation.txt",
+      "bytes": 108,
+      "sha256": "c41b08c7f05a0f9d9e9fbba6d8602e44af43de2e7147315b89c23a32ea1db0d8"
+    },
+    {
+      "path": "scripts/ssis_acceptance.py",
+      "bytes": 23501,
+      "sha256": "adec7a3109a643782845bc099c52bac09691ff5159908fb0bd80c6e478b0ab80"
+    },
+    {
+      "path": "scripts/ssis_capture.ps1",
+      "bytes": 7001,
+      "sha256": "f7d92b477157f05cd85863633482f268123387001d08afd6311ea8c9b79fcdf8"
+    },
+    {
+      "path": "scripts/test_chau_ssas_validation.py",
+      "bytes": 5788,
+      "sha256": "22476760b8e17f8bdb0e444b34e7df1fed3c0cb7f6726c3655ec24a92d1b1eb6"
+    },
+    {
+      "path": "sql/01_Create_Staging.sql",
+      "bytes": 1679,
+      "sha256": "64ccb7a3990c3aa7ba7abec708d49ae013fd539b2f10f9f2bd51fbd805b9db1f"
+    },
+    {
+      "path": "sql/02_Validate_Staging.sql",
+      "bytes": 984,
+      "sha256": "e98708b971d0d828c3b46868cf6824aaed31c2ef7eaef6c1805102cbbefc6a68"
+    },
+    {
+      "path": "sql/03_Create_DW.sql",
+      "bytes": 9432,
+      "sha256": "0af08534539e21a950f3cff67c0fd9a50f8b98382bfec9730e95521d8ac9cec5"
+    },
+    {
+      "path": "sql/04_Load_DimDate.sql",
+      "bytes": 1232,
+      "sha256": "2996014de40b3db5b0a5809d45171d18189cd5b3e4a27d9f3a246d704fe2bdc1"
+    },
+    {
+      "path": "sql/05_Validate_Dimensions.sql",
+      "bytes": 2563,
+      "sha256": "79a66570df3939e5cc6f33b5497ac0b5d0a3882c1db0912482f2c4c200200220"
+    },
+    {
+      "path": "sql/06_Validate_Fact_Inputs.sql",
+      "bytes": 2340,
+      "sha256": "9e37096a27c3756ac832be6ccb08025eaa1a720bc7a5245c849040e5b7f2e7b7"
+    },
+    {
+      "path": "sql/07_Load_FactOrderItem_Source.sql",
+      "bytes": 1948,
+      "sha256": "43d71cd81bdfd581556c9c5137b8313a371330999787d2c1c391d779610c04b0"
+    },
+    {
+      "path": "sql/08_Validate_Facts.sql",
+      "bytes": 2408,
+      "sha256": "00dde4b813b585ca4dfe1492bb7d7549112002a9f3210b107433163250af3c11"
+    },
+    {
+      "path": "sql/09_Load_FactOrderDelivery_Source.sql",
+      "bytes": 2309,
+      "sha256": "c2d25e80e771c4ab1ed53fc1e641224e792c3bb2bf77ac2082596a62dc62b600"
+    },
+    {
+      "path": "sql/10_Chau_Validation_ReadOnly.sql",
+      "bytes": 10035,
+      "sha256": "4f9bf49dcf55e102c93fee9bb7cd41133e4067e424fe58cb9de2a02036cc3e94"
+    },
+    {
+      "path": "sql/11_Repair_ShippingMode_CRLF.sql",
+      "bytes": 4071,
+      "sha256": "39617c74ab975ae29faf611f0f4deebcab0298813ed2b20efdd6047f2f656bc2"
+    },
+    {
+      "path": "sql/12_Staging_32Field_Hashes.sql",
+      "bytes": 6231,
+      "sha256": "f5a7c6b80556e7c1eddf522aa59d71d45b38f9afef455d07aab2f4533ac703ee"
+    },
+    {
+      "path": "sql/13_Chau_SSAS_Reference_ReadOnly.sql",
+      "bytes": 18301,
+      "sha256": "79951dc81dab636b79d81c4ba07ca9838252b60d70dda23d7d22326d0402b7b1"
+    },
+    {
+      "path": "sql/14_Export_DW_NaturalKeys.sql",
+      "bytes": 20532,
+      "sha256": "f67c170d13284f91703607b83b9f06c9ad2ed3e670c730bab4d64b43f94483ff"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS.slnx",
+      "bytes": 308,
+      "sha256": "ab528c5d5e0f06e262ed9ec7cf4617cecc9251f4d7dfb09bfe7b2849b75429d0"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/CM_DataCoDW.conmgr",
+      "bytes": 624,
+      "sha256": "f190a032907852fcb750f0744df6cc5110b80614808a14598427e9cde1f2deca"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/DataCo_SSIS.database",
+      "bytes": 1699,
+      "sha256": "19708c643cd591adb88c643fbfb5a669ccfb5ffefb16149764d3a8717c57bb48"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/DataCo_SSIS.dtproj",
+      "bytes": 65048,
+      "sha256": "c69be21f0df3eb1dbe8dab5228a78270f7cc286f8171eddce24ca2231bc958dd"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/LAPTOP-7TQ0MSKS.DataCoDW_NaturalKeys.conmgr",
+      "bytes": 770,
+      "sha256": "b06a82004afd7d9c9ae1a0e3e707c8f6b9b0a056d33bcdd85a800744c09dc268"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_Dimensions.dtsx",
+      "bytes": 253372,
+      "sha256": "55780cc5e25e65c1f8963b43c30389fc469faf026f1be7cf2258490cb87d9ce5"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_Dimensions_NaturalKeys.dtsx",
+      "bytes": 1740925,
+      "sha256": "356da6414071fe117170a0be7282f56e2cf0fdcab945a8ab36227f80e30617e3"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_FactOrderItem_NaturalKeys.dtsx",
+      "bytes": 197460,
+      "sha256": "fc277b1fad95cfc64798a676a1d0b063907bed506d29401b8c36c06222fc5e77"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_Facts.dtsx",
+      "bytes": 135135,
+      "sha256": "48287f281b5318ed87dacd30490cbc02412fccb607d8293070db2db630f35b38"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Load_StgDataCo.dtsx",
+      "bytes": 199237,
+      "sha256": "12764b2c7c5b3ec4b27a3428d05a2c05caca2eefd4305e4eb1f279d6da343f31"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Master_ETL.dtsx",
+      "bytes": 7032,
+      "sha256": "cc7ed6c7fbfb5cb39bc08ddf846026bd8e8b70f1600b1dc02da1ea7b0f79b751"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Master_ETL_NaturalKeys.dtsx",
+      "bytes": 5011,
+      "sha256": "815463f9411661acca92c12e1c7bebf9daf249ff74cfef6f2165746153b2c8f1"
+    },
+    {
+      "path": "ssis/DataCo_SSIS/DataCo_SSIS/Project.params",
+      "bytes": 91,
+      "sha256": "e3f1ec57ea5841db2a2a97a0478901a5deec71793c5dcff03b433158605eca4f"
+    },
+    {
+      "path": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "bytes": 5288,
+      "sha256": "94a54ccbbbbfedc6bfb9f5b016eff08ebd7b3a37be118b540dcc41a6f4d2ae4a"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DataCo.cube",
+      "bytes": 81756,
+      "sha256": "fa821a40c15b02a7821510f2687c963062ab87ca5fda16c2fe7b6541873eb9a2"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DataCo.partitions",
+      "bytes": 4051,
+      "sha256": "9f9d872d401c13191051bd63e0dc9beb8d7fa46a28f96d889a4ecf8194ed6fed"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DataCo_SSAS.database",
+      "bytes": 1699,
+      "sha256": "e8efe6d4348d168072e989a975632a24d0350c3f12a6975f67c8807ddbaa207d"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DataCo_SSAS.dwproj",
+      "bytes": 5369,
+      "sha256": "885e4f98b12051fed2ac1fb43d9edb2ccebf22880afa8a1d217cb91833edac7c"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DataCo_SSAS.slnx",
+      "bytes": 280,
+      "sha256": "d67e9dc8cf405518f3299da5a90dd0dac665fa36843c9c0eaf4948b250ca54a0"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimCustomer.dim",
+      "bytes": 8743,
+      "sha256": "d2d1a6b81b8acd18637f61b477f38c5236739c8921824934e1ac71b000781428"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimDate.dim",
+      "bytes": 13665,
+      "sha256": "65d9dc83ef1b2dde8e2d39283fcca713f995ec46aa3a43a4d01d84e763363dcf"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimDeliveryStatus.dim",
+      "bytes": 4657,
+      "sha256": "f076852e09408c9dfa0348874cff7ac9842547d02c768af9521bcd8dcb51bc21"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimDestination.dim",
+      "bytes": 17183,
+      "sha256": "f876a992f8326f72df9e3322330b0342d173e2bf9135afe94e11872a9c5e8e68"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimOrderStatus.dim",
+      "bytes": 4633,
+      "sha256": "2a82ac9d2691ba71eb41748e0cb1dbc63a8fdd06638fbc053ff4f29dab3caae2"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimProduct.dim",
+      "bytes": 12254,
+      "sha256": "174de1ca074dd28a2f23128e7684e0be6af43ca4f19f36ec6c027fbcc9412929"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimShippingMode.dim",
+      "bytes": 4641,
+      "sha256": "bfc697f4b000ac0ff550fc3356d888d201e2ad372e1ad75214f340c5ed1eae65"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DimTransactionType.dim",
+      "bytes": 4665,
+      "sha256": "32f58c39d26629a9fab7c18f33954a58bac6e74d33a9e8b12ff7f113888d4062"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DSV_DataCoDW.dsv",
+      "bytes": 70817,
+      "sha256": "25d9c0e15be242a460fd23bc77c3982b0ddd4c661f05ed694ca61215abe1dd72"
+    },
+    {
+      "path": "ssas/DataCo_SSAS/DS_DataCoDW.ds",
+      "bytes": 1832,
+      "sha256": "53ec527105952b935006975df8fe4eb96b2c8c85417535c53d800f672b7330de"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DataCo.cube",
+      "bytes": 92451,
+      "sha256": "2f32e96778f6a48cc54d5fefa0a76ccc15083051a7eced66edea6b75b1bf1472"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DataCo.partitions",
+      "bytes": 4064,
+      "sha256": "3e49c9c76ef445b0b027c4d8533279177c705f5162ff39f916b84e79acf9a6aa"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DataCo_SSAS_NaturalKeys.database",
+      "bytes": 1723,
+      "sha256": "f5b7b733e65781b258114c3e5ae95ee668d7a7313e914f6f3ae7c910a90d1790"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DataCo_SSAS_NaturalKeys.dwproj",
+      "bytes": 5501,
+      "sha256": "5326c13e4d0fad63d79a85076973403b8b2dbc4493e290075167fa841c9ddb79"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DataCo_SSAS_NaturalKeys.slnx",
+      "bytes": 292,
+      "sha256": "062bad6e2b0af5da3752f4c24a83a95cbb0a212ffaf49b15783aab6679e733cf"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimCustomer.dim",
+      "bytes": 8434,
+      "sha256": "cd995b12cbf8a8695bf82bbbd2a7f9b9127b2245b9c80de591455c5d3ded5b0f"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimDate.dim",
+      "bytes": 13978,
+      "sha256": "5bcf7528c90b5b73b7ec6bcd8e684f692b6a2e4b2a918df7ee00e34379e11443"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimDeliveryStatus.dim",
+      "bytes": 4330,
+      "sha256": "db79f4518467e0e337d90d299d99d69b8ba63217de23ac6e0380d0c1512fce1e"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimDestination.dim",
+      "bytes": 18969,
+      "sha256": "de7355af044f84297dc6a5f7acbf2b5b7349098da9743716007b1317f5c97861"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimOrderStatus.dim",
+      "bytes": 4312,
+      "sha256": "4d7cf478dcaaed8b8dbd6b3d421f559ce109ed931678d78fd643d87e4641892b"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimProduct.dim",
+      "bytes": 15944,
+      "sha256": "f32c438c1c6c92c04aa61c51aabba28406ccd01889ab4bd47a2f790deda1de39"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimShippingMode.dim",
+      "bytes": 4318,
+      "sha256": "e70981e468137068eb6d2fef943e1493b5599d1458f144946bc76e09a6e533b0"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DimTransactionType.dim",
+      "bytes": 4336,
+      "sha256": "aaa924185edd1ecf923fc065155572d0ec14a363b3b6a78f37e4b5c25b1db383"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DSV_DataCoDW_NaturalKeys.dsv",
+      "bytes": 83146,
+      "sha256": "6fcf2034021cdee30d7f6e966ce279c1386388b43b39efe49e47e21654cc6292"
+    },
+    {
+      "path": "ssas/DataCo_SSAS_NaturalKeys/DS_DataCoDW_NaturalKeys.ds",
+      "bytes": 1868,
+      "sha256": "cc53140bb7dc4c5ef1e9a1f3325c967705c0d4e58daa8f91cd5cd9e4fc55042a"
+    },
+    {
+      "path": "ssas/validation/DataCo_Cube_Validation.mdx",
+      "bytes": 1449,
+      "sha256": "09b76abf0184e843dd3f294fb0e41338022cd1ae9795aaf5c27508241cb7c240"
+    },
+    {
+      "path": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "bytes": 3799,
+      "sha256": "c93c6bddba50cf613e05c11c28e3abc7a1de98d418adce78dbff2cc04fa6c5f9"
+    },
+    {
+      "path": "ssas/validation/Validate_Date_Roles.sql",
+      "bytes": 288,
+      "sha256": "54206ba53301c9e0e3d601933e53c14f01eea4a0622d86ff29b5cf677055ec17"
+    },
+    {
+      "path": "reports/ssas_validation/approved_question_specification.json",
+      "bytes": 14268,
+      "sha256": "51b3d70d9af1e5b48043bd7e0731b71fe605b7f342c4aa2827dc04e3bec39159"
+    },
+    {
+      "path": "reports/ssas_validation/c1_cleaning_evidence.json",
+      "bytes": 1705,
+      "sha256": "c40013850c156179f7bdfc4a3521cd85b0f356f439451a7548bdb3f8d1e8f0d6"
+    },
+    {
+      "path": "reports/ssas_validation/dataset_citation.json",
+      "bytes": 391,
+      "sha256": "4513865455cecda1d9d5dd629865d5813e1c888474728e08a27778c7dfa7e6eb"
+    },
+    {
+      "path": "reports/ssas_validation/final_preservation.json",
+      "bytes": 481,
+      "sha256": "51843f16d00cd384be00555b9241ba765d02551207a17a24ac19b4313aa63ca0"
+    },
+    {
+      "path": "reports/ssas_validation/reference_provenance.json",
+      "bytes": 9971,
+      "sha256": "140def775e81f98f9c0c67aaf83b3927f0417cfef7d5f6cdc9ad35dc03a188ab"
+    },
+    {
+      "path": "reports/ssas_validation/reference_tests.csv",
+      "bytes": 27504,
+      "sha256": "cd78ca47ab92a8e1f0fbb177ae2e8515ae1514ba48c35bc905dc7cf4c2879f6b"
+    },
+    {
+      "path": "reports/ssas_validation/reference_tests.json",
+      "bytes": 74064,
+      "sha256": "5dfe0641579d57771add5c59c0c92c2ed62d37574f2285a2783359c0c3768c97"
+    },
+    {
+      "path": "reports/ssas_validation/source_hierarchy_checks.json",
+      "bytes": 3853,
+      "sha256": "f5d2c2c8b99915c3617e83d3379d1cb2d8babb8fff7ccc7faa7cbeac9fbb364f"
+    },
+    {
+      "path": "reports/ssas_validation/workbook_preservation.json",
+      "bytes": 1376,
+      "sha256": "71a951bf1223155ec780b2289597ba4e11b197033e30cbc43604a9f1181f550a"
+    },
+    {
+      "path": "reports/ssas_validation/workflow_status.json",
+      "bytes": 1427,
+      "sha256": "2d6b00da7c944ed9db0a594eba700eee467f7e83ef3150415b89c6e716b562a4"
+    },
+    {
+      "path": "reports/validation/baseline.json",
+      "bytes": 99559,
+      "sha256": "eac666b831036724502da5be7e62a7d4ffa68212a19261605a53aac068317f1c"
+    },
+    {
+      "path": "reports/validation/csv_checks.csv",
+      "bytes": 6249,
+      "sha256": "bfc907dfbb8a4ea630768172eb6291f783505fe44705a03abf25765a21ad09c5"
+    },
+    {
+      "path": "reports/validation/csv_sql_reconciliation.csv",
+      "bytes": 10770,
+      "sha256": "9294045deecc90f01e06a6a844b9b1fda2ebc692f80cbc9ce525864381d39b85"
+    },
+    {
+      "path": "reports/validation/environment.json",
+      "bytes": 2938,
+      "sha256": "eb744db56b1a2f379806f82556852a2595051d7340ac8e67b9d5f723a0ca5eb6"
+    },
+    {
+      "path": "reports/validation/final_checks.json",
+      "bytes": 336,
+      "sha256": "6d379541493da4be261588a0b08aa98e909659327b9a9dbdddaf7c7e8dd4d59e"
+    },
+    {
+      "path": "reports/validation/Q08_countries_csv.csv",
+      "bytes": 21959,
+      "sha256": "d773824e5905e7bc2b437ffc9fd84e7d55482cc6a272948e4c85b307cb855461"
+    },
+    {
+      "path": "reports/validation/Q08_regions_csv.csv",
+      "bytes": 3567,
+      "sha256": "63ec289786d44360a4eb58395b475db558b682b354dbc439e0220052801f07bb"
+    },
+    {
+      "path": "reports/validation/Q09_monthly_csv.csv",
+      "bytes": 3929,
+      "sha256": "dd1fab064df08387af151c7afbccd3bd1bc29c2d3841f049121662d24a47846d"
+    },
+    {
+      "path": "reports/validation/Q10_cancellations_csv.csv",
+      "bytes": 2595,
+      "sha256": "fbb9e5a9e4dca7b6fe70f6a31c64eacc8efe656a3775c8914f5591717fb3be33"
+    },
+    {
+      "path": "reports/validation/shipping_baseline.csv",
+      "bytes": 700,
+      "sha256": "189d13ccc0e2992f47634722398929ba852afaaa52e09eb1f8e96bb7c87a40aa"
+    },
+    {
+      "path": "reports/validation/workbook_structure_sha256.json",
+      "bytes": 1304,
+      "sha256": "1ec15e1097d29abd4e0912d7733ea423d2573e4f1004e1cc699a3c8b11526070"
+    },
+    {
+      "path": "reports/validation/workbook_verification.json",
+      "bytes": 227,
+      "sha256": "f09c095089a5f7670ba97451fdc76eba25521f3aca5246409969aff6e77a3b96"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/acceptance_summary.json",
+      "bytes": 13579,
+      "sha256": "9890a59750f540b093e9321ddaef3978e53adf4d75d65a305206871773d78e6d"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/after_run1.json",
+      "bytes": 81915,
+      "sha256": "9a28cfb867483025565b4ca5421efee9e82deba08b15246b0bd86db553bf774c"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/after_run1_staging_hashes.csv",
+      "bytes": 13066804,
+      "sha256": "76260a255b1f512bc8b08ef13025b34a3369e4873c79f607381dd1e721fe5ea7"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/after_run1_validation.json",
+      "bytes": 10650,
+      "sha256": "bad581e7c5d113f2654e683d01674faef5a012242ffb0536d7268509334292b1"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/before_repair.json",
+      "bytes": 80170,
+      "sha256": "ac7b193bfd6da88e538e0c79299920e0f3985dcc4366a9e9c073ec0b1708ad97"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/build.log",
+      "bytes": 327,
+      "sha256": "e520f4047ad77f24fbc4894f3de343be1470bb1d44d77aca83b99ecc07a5d02b"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/manual_run1_provenance.json",
+      "bytes": 490,
+      "sha256": "1c91aeee553df52dfc9220f89d8b8b34ca8cfc3629906a3fd900cb42c507e662"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/repair.log",
+      "bytes": 737,
+      "sha256": "4b8fa96e4beafc281d05b7c6b3370cb99e61e58ce39dd21f9c22d9032dbf7f9a"
+    },
+    {
+      "path": "reports/validation/ssis_acceptance/repair_repeat_final.log",
+      "bytes": 713,
+      "sha256": "db1b62dfa34b84ca574fe2852ee806775f9feaee1f43d2f14770918d261841aa"
+    },
+    {
+      "path": "docs/images/DataCo_DW_NaturalKeys_Schema.png",
+      "bytes": 47643,
+      "sha256": "8f6583415d93a2df7daae360c4c095b190d9dbf884daeaca78c9314da77daeda"
+    },
+    {
+      "path": "docs/images/DataCo_DW_Schema.png",
+      "bytes": 61789,
+      "sha256": "c044076c37279f5ae3b27525fa667c1914910cf936f583d65ceffb0753d91b5b"
+    },
+    {
+      "path": "docs/images/Excel_AfterRemoveDuplicates.png",
+      "bytes": 77818,
+      "sha256": "b04d9156b9983ce4c3aae429e141df326577a809346a34840c48f72280bda6f5"
+    },
+    {
+      "path": "docs/images/Excel_BeforeRemoveDuplicates.png",
+      "bytes": 48120,
+      "sha256": "fd3b5a5e9a3dabbe37c7a5f6769b3791d26092af6dd97e933b9388ff1b35e561"
+    },
+    {
+      "path": "docs/images/Excel_CopyColumns.png",
+      "bytes": 152996,
+      "sha256": "b9eae0a11542fdec48be6ca9b6dba03b5a4d904fa72ec3a21e9bebbfaae0c9ee"
+    },
+    {
+      "path": "docs/images/Excel_DimensionResult.png",
+      "bytes": 40792,
+      "sha256": "d9eaef1811ee1f57ff14f75a9b4b957a0735fee04f1da75927be329308e39b1a"
+    },
+    {
+      "path": "docs/images/Excel_DimensionSheets.png",
+      "bytes": 151938,
+      "sha256": "0b1cb87f9e78f3ab2ff8f4c327e490f47f11040154ecc132c2ea52b5326ed50e"
+    },
+    {
+      "path": "docs/images/Excel_PivotSalesByMarket.png",
+      "bytes": 126648,
+      "sha256": "6b941495dff6d9ab5dffd19419c8981de7d9e29ffa0e9668a7e8804c33512a58"
+    },
+    {
+      "path": "docs/images/Excel_RemoveDuplicates.png",
+      "bytes": 86675,
+      "sha256": "c9a8ce3b53704ff98829b835a205b4d7169922e0c420c5e7cea349c8ddc29663"
+    },
+    {
+      "path": "docs/images/Excel_SourceData.png",
+      "bytes": 191969,
+      "sha256": "7764c76764f8096e03a8845ff4515bf0332a84b01421eaf6fc1adeca1714523d"
+    },
+    {
+      "path": "docs/images/Q01_MDX.png",
+      "bytes": 161528,
+      "sha256": "33e46542da43a556d2a64a884d45944bb2d0dae3c69db95774ce6eec0aa9daca"
+    },
+    {
+      "path": "docs/images/Q01_SSAS_Manual.png",
+      "bytes": 159614,
+      "sha256": "9079b0f2d8cf22e46fb926f3fa5ffc4654601eb0ae0b1cf08c31d5229d9856dd"
+    },
+    {
+      "path": "docs/images/Q02_MDX.png",
+      "bytes": 167849,
+      "sha256": "99e25a760fbde1e51d64f7fb7265e553a054455915a77eec2338dbdc45abc833"
+    },
+    {
+      "path": "docs/images/Q02_SSAS_Manual.png",
+      "bytes": 145505,
+      "sha256": "0385838007a3196ddd03d4b68f0e2e260bae84f348e907709de450c01529182e"
+    },
+    {
+      "path": "docs/images/Q03_MDX.png",
+      "bytes": 129083,
+      "sha256": "f112accb9c960f78b26638452d24fe4f1f470b6fab9e5ae3f3666f51a7bf5424"
+    },
+    {
+      "path": "docs/images/Q03_SSAS_Manual.png",
+      "bytes": 162938,
+      "sha256": "76d6f8eb606f182d7dce4639f621b2b5e2833fe18e13adde6a31c566e84530c4"
+    },
+    {
+      "path": "docs/images/Q04_MDX.png",
+      "bytes": 176680,
+      "sha256": "caff0685d65c4829bc6da117f7e9d6a03c6f2b1d282d961167cf3f9821b43ec9"
+    },
+    {
+      "path": "docs/images/Q04_SSAS_Manual.png",
+      "bytes": 175809,
+      "sha256": "4e0e72bb370ea0b142e96207a0fafa53bae1d0684aac06eabf579667ce5d1062"
+    },
+    {
+      "path": "docs/images/Q05_MDX.png",
+      "bytes": 117391,
+      "sha256": "70c49a93f8df4c209edbdbd6803c2eb88b688550fee9da116c413317b1f5780d"
+    },
+    {
+      "path": "docs/images/Q05_SSAS_Manual.png",
+      "bytes": 72216,
+      "sha256": "d58f86ff9046623a8cd5c32be2e6d7dbbd9a8173cb125a0796b3bc1cc4b32f52"
+    },
+    {
+      "path": "docs/images/Q06_MDX.png",
+      "bytes": 119213,
+      "sha256": "a1cecf110333665cadff1ee181433572f6f55515d9e06bbc472792265dec08ad"
+    },
+    {
+      "path": "docs/images/Q06_SSAS_Manual.png",
+      "bytes": 70565,
+      "sha256": "52f0f52c53e6593946733c1a5f6f9708c9335d21368c72ede3ace5c6677fd2f2"
+    },
+    {
+      "path": "docs/images/Q07_MDX.png",
+      "bytes": 110168,
+      "sha256": "4eb5a09def830a3d027fe2a408b39f89615d1c781c3d4950c681a8bc81a03556"
+    },
+    {
+      "path": "docs/images/Q07_SSAS_Manual.png",
+      "bytes": 71439,
+      "sha256": "7892fe95b6c4452628b3e25d787a5218de46923fb31cfc6785795fb0ef32c364"
+    },
+    {
+      "path": "docs/images/Q08_MDX.png",
+      "bytes": 188114,
+      "sha256": "aed40634d3580ad324b60435fb3d24872157e7756d32ca2efe000044d878e9b2"
+    },
+    {
+      "path": "docs/images/Q08_SSAS_Manual.png",
+      "bytes": 149936,
+      "sha256": "c899b773511bc1227cccd63199b2ff911723190aeb664917ff5bf0ee3002b17a"
+    },
+    {
+      "path": "docs/images/Q09_MDX.png",
+      "bytes": 162575,
+      "sha256": "21819438c9a2421fcf5f95936f061bd715a2f38d60bf756adf0027adacca5519"
+    },
+    {
+      "path": "docs/images/Q09_SSAS_Manual.png",
+      "bytes": 146834,
+      "sha256": "25f1e2906fcd74dfca3d6b66c2a831057b1a56e52e5c120480a7a99a36eb3104"
+    },
+    {
+      "path": "docs/images/Q10_MDX.png",
+      "bytes": 165534,
+      "sha256": "abee28efa4fd046b5a9deb300580c73661fce41df9877fa7bac735180629aadd"
+    },
+    {
+      "path": "docs/images/Q10_SSAS_Manual.png",
+      "bytes": 135627,
+      "sha256": "85a458f9d7dcb9e6de8194a4acdc2deb0b7215e10344b39c1a0bff36dcc21dee"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_CalculatedMeasures.png",
+      "bytes": 115170,
+      "sha256": "1ec7d2379af0934c20d2108c08ba2fa4a9342ef113352e52dc618aad11c3c81d"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_Calculations.png",
+      "bytes": 157003,
+      "sha256": "f197d262cd13de825f965d4e1cd1ee95537e2e833c2b2c7c15f62f7bd55aa220"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DateHierarchy.png",
+      "bytes": 39077,
+      "sha256": "663004a67f391254455948fb11fcf911c84f509bea366cf7206b4b2534100d3e"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DateRolesValidation.png",
+      "bytes": 104885,
+      "sha256": "46764e6a4bf815344b69cae0ac41a8b82bad84cc95a1da68fdb44ca146181dbf"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DeliveryValidation.png",
+      "bytes": 111503,
+      "sha256": "e814cd33a2efd689c7d280761984c9912f765a51eecdb4665abec133deefad4c"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_Deployment.png",
+      "bytes": 61977,
+      "sha256": "e42ed49d2025597bb13015e3988c97bee73188f7acc5839d4ac65a719a7823d8"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DestinationDrilldown.png",
+      "bytes": 146924,
+      "sha256": "2b17909f6d6d7ea7a960f41cb6c344154e2dddb65ed86bbd5d1249b82155f0f5"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DestinationHierarchy.png",
+      "bytes": 40650,
+      "sha256": "10e9a9d867638d845cd8b8686c52490711ada14ba99321a36e5cf410f17978a2"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DimensionUsage.png",
+      "bytes": 56781,
+      "sha256": "2786879a0c7dbeb3fc0b741138fde8d1377fa81cae9fd64cb23b48f95f95842e"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_DSV.png",
+      "bytes": 68500,
+      "sha256": "c3f5e22f104a69830b94f92a87de66ed4740d11151346b9b4898f209c7525f2a"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_FilteredValidation.png",
+      "bytes": 95168,
+      "sha256": "fecfc59f08157632a90f7fb100ce0436f17eb101f8e96ca15ae81e9325ea770d"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_FinancialValidation.png",
+      "bytes": 127830,
+      "sha256": "97112d88d0cd17dec322cc62c95e738f1a946dda3b78cab2b8b0b392fe8bfe09"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_GenerateTopCount.png",
+      "bytes": 144430,
+      "sha256": "67265efc12d07404a183f10e253f306f0ac18cb15fd4673a5e370e13f2ba60b9"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_ProductHierarchy.png",
+      "bytes": 43566,
+      "sha256": "b5c5fc09e7fc4700a774d28781d5c0deeff9a7c66d3ab2986cd0ef88f9ca703d"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_ProductScope_TopCount.png",
+      "bytes": 104657,
+      "sha256": "6421a8e57c9879a2a1c15609b200618ddf847b667dfefcb7a7f4fd8b6d0bb259"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_ShippingModeValidation.png",
+      "bytes": 107446,
+      "sha256": "db2dbd53b61c3af608683efc0504ffce45ae7db718e5e5418e72326b3aa2acac"
+    },
+    {
+      "path": "docs/images/SSAS_NaturalKeys_YearMonthCrossJoin.png",
+      "bytes": 133455,
+      "sha256": "46a17dc40d5419bd43124fba5eff43e098e509b5bce59367f1b619d86a9b1c30"
+    },
+    {
+      "path": "docs/images/SSIS_10Dims_ControlFlow.png",
+      "bytes": 117450,
+      "sha256": "61f0a390d1f7c4d746d264cabba42e3f47fa119222247ceb8a2bfa00f4c466d3"
+    },
+    {
+      "path": "docs/images/SSIS_10Dims_Counts.png",
+      "bytes": 84064,
+      "sha256": "712da85828f063847826d10bfbaa6464e441e6195851de66a61469fc3e0a9fd4"
+    },
+    {
+      "path": "docs/images/SSIS_10Dims_DataFlow.png",
+      "bytes": 184530,
+      "sha256": "7d2c37c7b754dbb21f141714f8e8fb966c5a3e54584d79770a838070d25ff360"
+    },
+    {
+      "path": "docs/images/SSIS_Dimensions_Validation.png",
+      "bytes": 183998,
+      "sha256": "a0e028c7200bd10ef52de634650595cb85c709be260c1b95ca0a484d9bd60ba7"
+    },
+    {
+      "path": "docs/images/SSIS_FactOrderItem_Counts.png",
+      "bytes": 93279,
+      "sha256": "0fe7b65fb3230e3955e68ffabdb94dbdb3e833ec125310111c7d1c7e8d34261b"
+    },
+    {
+      "path": "docs/images/SSIS_FactOrderItem_DataFlow.png",
+      "bytes": 104906,
+      "sha256": "f83b678a57e37d327ee2915d331a17fcb2a0ba2abb6614689454dcc8ae93e716"
+    },
+    {
+      "path": "docs/images/SSIS_FactOrderItem_DeliveryValidation.png",
+      "bytes": 186902,
+      "sha256": "f25d8ec4640b3813386f653befc5c129d6ddafee4d446022764e96d70fb2d091"
+    },
+    {
+      "path": "docs/images/SSIS_FactOrderItem_FinancialValidation.png",
+      "bytes": 148123,
+      "sha256": "ee20fd4a89d1daed732e84ab6455788c5e7e7598a13459d0b9768bf9e644119a"
+    },
+    {
+      "path": "docs/images/SSIS_Facts_Validation.png",
+      "bytes": 219721,
+      "sha256": "c75e56e7189a28c4990aae31afe77e94153049c9d3b06f1ab7197a66dd5a63fc"
+    },
+    {
+      "path": "docs/images/SSIS_Master_ETL_Success.png",
+      "bytes": 235204,
+      "sha256": "f95ef752834547a98f58393885d81472ae4c8cdb81d8d78aa367832ebb9194ef"
+    },
+    {
+      "path": "docs/images/SSIS_Master_NaturalKeys_Success.png",
+      "bytes": 95617,
+      "sha256": "70cf7a9fa586578c246cd978e46fd79b7553e97892bf17d466d4041421bb7c89"
+    },
+    {
+      "path": "docs/images/SSIS_NaturalKeys_IdentityValidation.png",
+      "bytes": 99834,
+      "sha256": "4f2e60f9abc968aca27d7dfe3346a327944e0bb8690723602e28a108c7095d87"
+    },
+    {
+      "path": "docs/images/SSIS_Staging_Validation.png",
+      "bytes": 208803,
+      "sha256": "b14133423b7318d9c8f772751d83347c20caf189db6e5354da4bdfd3e06cb734"
+    },
+    {
+      "path": "data/processed/DataCoSupplyChainDataset_clean.csv",
+      "bytes": 98054521,
+      "sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652"
+    },
+    {
+      "path": "data/raw/DataCoSupplyChainDataset.csv",
+      "bytes": 95910149,
+      "sha256": "fa6d022ed437155e1a2f0378710602848703c8a7f203f7ff5d77805bf8480aa6"
+    },
+    {
+      "path": "data/raw/DescriptionDataCoSupplyChain.csv",
+      "bytes": 3444,
+      "sha256": "9828e34669bd6d77e3b4463364cc44a5d52446b5e246fc258758cfe592566c4b"
+    },
+    {
+      "path": "analysis/mdx/README.md",
+      "bytes": 2359,
+      "sha256": "dcfefd5704842fdf267f6494ceb7d38f902c844fe50bb7b0763fb6867fc4afcd"
+    }
+  ],
+  "git_status": " M docs/Chau_Task_Status.md\n M notebooks/DataCo_Analysis_Validation.ipynb\n",
+  "git_head": "e99bf4a2fe74623c0b65cb3970bb08633b797244"
+}

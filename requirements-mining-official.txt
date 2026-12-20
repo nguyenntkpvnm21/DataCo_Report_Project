@@ -1,0 +1,4 @@
+-r requirements-mining.txt
+pillow==13.0.0
+jupyter-client==8.10.0
+ipython==9.19.1

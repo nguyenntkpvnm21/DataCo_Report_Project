@@ -1,0 +1,7 @@
+{
+  "opened_utc": "2026-12-19T18:31:54.040343+00:00",
+  "freeze_sha256": "b73291f6aa7384f1ba6bd8bbab62f98c4c18840f46ecb1c999babd20b9ce2b99",
+  "models_frozen": true,
+  "test_n": 12580,
+  "purpose": "One locked evaluation of all baselines/ablation/official models"
+}

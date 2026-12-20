@@ -1,0 +1,5 @@
+{
+  "command": ".venv/Scripts/python.exe -m scripts.dataco_mining.verify_phase1",
+  "exit_code": 0,
+  "stdout_and_stderr": "reports/mining/phase1_verification_run.log"
+}

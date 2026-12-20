@@ -1,0 +1,54 @@
+column,dtype,missing,dictionary_match
+Type,str,0,True
+Days for shipping (real),int64,0,True
+Days for shipment (scheduled),int64,0,True
+Benefit per order,float64,0,True
+Sales per customer,float64,0,True
+Delivery Status,str,0,True
+Late_delivery_risk,int64,0,True
+Category Id,int64,0,True
+Category Name,str,0,True
+Customer City,str,0,True
+Customer Country,str,0,True
+Customer Email,str,0,True
+Customer Fname,str,0,True
+Customer Id,int64,0,True
+Customer Lname,str,8,True
+Customer Password,str,0,True
+Customer Segment,str,0,True
+Customer State,str,0,True
+Customer Street,str,0,True
+Customer Zipcode,float64,3,True
+Department Id,int64,0,True
+Department Name,str,0,True
+Latitude,float64,0,True
+Longitude,float64,0,True
+Market,str,0,True
+Order City,str,0,True
+Order Country,str,0,True
+Order Customer Id,int64,0,True
+order date (DateOrders),str,0,True
+Order Id,int64,0,True
+Order Item Cardprod Id,int64,0,True
+Order Item Discount,str,0,True
+Order Item Discount Rate,float64,0,True
+Order Item Id,int64,0,True
+Order Item Product Price,float64,0,True
+Order Item Profit Ratio,float64,0,True
+Order Item Quantity,int64,0,True
+Sales,str,0,True
+Order Item Total,str,0,True
+Order Profit Per Order,float64,0,True
+Order Region,str,0,True
+Order State,str,0,True
+Order Status,str,0,True
+Order Zipcode,float64,155679,False
+Product Card Id,int64,0,True
+Product Category Id,int64,0,True
+Product Description,float64,180519,True
+Product Image,str,0,True
+Product Name,str,0,True
+Product Price,float64,0,True
+Product Status,int64,0,True
+shipping date (DateOrders),str,0,True
+Shipping Mode,str,0,True

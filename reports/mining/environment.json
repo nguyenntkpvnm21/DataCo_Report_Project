@@ -1,0 +1,16 @@
+{
+  "python": "3.13.11",
+  "packages": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0"
+  },
+  "git_head": "e99bf4a2fe74623c0b65cb3970bb08633b797244",
+  "completed_utc": "2026-12-19T18:07:38.554387+00:00"
+}

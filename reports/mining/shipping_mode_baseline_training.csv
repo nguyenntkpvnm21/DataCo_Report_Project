@@ -1,0 +1,5 @@
+Shipping Mode,train_orders,late_probability
+First Class,6151,1.0
+Same Day,2163,0.459546925566343
+Second Class,7789,0.8004878675054564
+Standard Class,23903,0.39978245408526125

@@ -1,0 +1,145 @@
+{
+  "stage": "T06 pilot only; G1 pending",
+  "seed": 42,
+  "features": [
+    "Shipping Mode",
+    "Customer Segment",
+    "Type",
+    "Market",
+    "Order Region",
+    "Order Country",
+    "order_month",
+    "order_weekday",
+    "order_hour",
+    "item_count",
+    "total_quantity",
+    "product_count",
+    "category_count"
+  ],
+  "models": [
+    {
+      "model": "Majority baseline",
+      "direction": "classification",
+      "estimator": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "most_frequent"
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    {
+      "model": "Logistic Regression",
+      "direction": "classification",
+      "estimator": {
+        "C": "deprecated",
+        "alpha": 1,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    {
+      "model": "Random Forest Classifier",
+      "direction": "classification",
+      "estimator": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    {
+      "model": "Mean baseline",
+      "direction": "regression",
+      "estimator": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "mean"
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    {
+      "model": "Linear Regression",
+      "direction": "regression",
+      "estimator": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    },
+    {
+      "model": "Random Forest Regressor",
+      "direction": "regression",
+      "estimator": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 12,
+        "max_features": 0.7,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "encoded_feature_count": 86,
+      "fitted_training_rows": 40006,
+      "validation_order_ids_sha256": "24cd24b2aaf9c779126ead3dc4b4c09582d1c7bcb12f511b8df70a61762ca5a9"
+    }
+  ],
+  "classification_threshold": 0.5,
+  "regression_postprocessing": "clip to non-negative before metrics; fixed prior to pilot",
+  "baseline_objective": "Mean for RMSE; MAE secondary; no resampling or class weighting",
+  "preprocessing": "Training-only imputation, sparse OHE min_frequency=30/max_categories=40, numerical scaling. Shared fixed feature list. Forests bounded to 2 workers.",
+  "test_evaluated": false,
+  "source_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "split_sha256": "10aa3017cbae5b262530e70584ff77f19069be9ecc56604a296a8627ccd66a81"
+}

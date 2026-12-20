@@ -1,0 +1,71 @@
+{
+  "source": "data/processed/DataCoSupplyChainDataset_clean.csv",
+  "sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "reference_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "encoding": "UTF-8 decoded strictly (optional BOM accepted)",
+  "clean_versions": [
+    {
+      "path": "data/processed/DataCoSupplyChainDataset_clean.csv",
+      "sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652"
+    }
+  ],
+  "counts": {
+    "original_rows": 180519,
+    "original_columns": 53,
+    "unique_item_ids": 180519,
+    "distinct_orders": 65752,
+    "distinct_customers": 20652,
+    "distinct_products": 118,
+    "shipping_canceled_orders": 2855,
+    "eligible_orders": 62897,
+    "late_orders": 36048,
+    "non_late_orders": 26849,
+    "late_rate_percent": 57.31274941571141
+  },
+  "exact_duplicate_rows": 0,
+  "delivery_status_orders": {
+    "Late delivery": 36048,
+    "Advance shipping": 15127,
+    "Shipping on time": 11722,
+    "Shipping canceled": 2855
+  },
+  "late_flag_orders": {
+    "1": 36048,
+    "0": 29704
+  },
+  "actual_days": {
+    "0": 1844,
+    "1": 1727,
+    "2": 20554,
+    "3": 10408,
+    "4": 10423,
+    "5": 10336,
+    "6": 10460
+  },
+  "scheduled_days": {
+    "0": 3571,
+    "1": 10079,
+    "2": 12778,
+    "4": 39324
+  },
+  "date_ranges": {
+    "order date (DateOrders)": {
+      "min": "2015-01-01 00:00:00",
+      "max": "2018-01-31 23:38:00"
+    },
+    "shipping date (DateOrders)": {
+      "min": "2015-01-03 00:00:00",
+      "max": "2018-02-06 22:14:00"
+    }
+  },
+  "target_consistency": {
+    "flag_vs_status_all_orders": 0,
+    "flag_vs_positive_delay_eligible": 0,
+    "real_days_vs_calendar_date_difference": 0,
+    "negative_shipping_intervals": 0
+  },
+  "source_unchanged_after_read": true,
+  "reference_controls_all_match": true,
+  "financial_rule": "Sum original decimal strings once per item, never recompute net sales; no assumed currency.",
+  "reference_hash_match": true
+}

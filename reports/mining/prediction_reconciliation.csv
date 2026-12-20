@@ -1,0 +1,9 @@
+id,prediction_rows,expected_rows,ids_match,confusion_total_matches,frozen_model_hash_matches,independent_metric_check
+majority,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+shipping_rate,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+lr_mode_only,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+lr_full,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+lr_without_mode,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+rf_mode_only,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+rf_full,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests
+rf_without_mode,12580,12580,True,True,True,PASS; 11 definitions checked in executed tests

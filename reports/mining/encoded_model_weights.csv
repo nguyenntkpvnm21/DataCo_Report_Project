@@ -1,0 +1,173 @@
+id,encoded_feature,source_feature,value,absolute_value,method
+lr_full,cat__Shipping Mode_First Class,Shipping Mode,5.327618633676702,5.327618633676702,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Shipping Mode_Same Day,Shipping Mode,-1.9148818451733094,1.9148818451733094,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Shipping Mode_Second Class,Shipping Mode,-0.3617629382215229,0.3617629382215229,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Shipping Mode_Standard Class,Shipping Mode,-2.168355105444555,2.168355105444555,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Customer Segment_Consumer,Customer Segment,0.30326591736225655,0.30326591736225655,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Customer Segment_Corporate,Customer Segment,0.2986134579821687,0.2986134579821687,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Customer Segment_Home Office,Customer Segment,0.28073936949296874,0.28073936949296874,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Type_CASH,Type,0.19470754833424994,0.19470754833424994,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Type_DEBIT,Type,0.23265389717543958,0.23265389717543958,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Type_PAYMENT,Type,0.23005635254574142,0.23005635254574142,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Type_TRANSFER,Type,0.22520094678195568,0.22520094678195568,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Market_Africa,Market,0.18324422382310596,0.18324422382310596,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Market_Europe,Market,0.19824704370741594,0.19824704370741594,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Market_LATAM,Market,0.19891928642293416,0.19891928642293416,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Market_Pacific Asia,Market,0.2086327802364076,0.2086327802364076,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Market_USCA,Market,0.09357541064747574,0.09357541064747574,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Canada,Order Region,-0.07033405871954536,0.07033405871954536,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Caribbean,Order Region,0.011454076844978643,0.011454076844978643,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Central Africa,Order Region,-0.03581813427834935,0.03581813427834935,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Central America,Order Region,0.029416086457603872,0.029416086457603872,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Central Asia,Order Region,-0.015060865571670672,0.015060865571670672,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_East Africa,Order Region,0.17407350706765465,0.17407350706765465,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_East of USA,Order Region,0.04321965030866894,0.04321965030866894,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Eastern Asia,Order Region,-0.01859699595367539,0.01859699595367539,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Eastern Europe,Order Region,-0.0020957026218416186,0.0020957026218416186,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_North Africa,Order Region,0.004186725956402843,0.004186725956402843,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Northern Europe,Order Region,0.1571836731216735,0.1571836731216735,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Oceania,Order Region,0.03558134225190668,0.03558134225190668,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_South America,Order Region,0.15804912312036448,0.15804912312036448,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_South Asia,Order Region,0.014774580635813054,0.014774580635813054,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_South of  USA,Order Region,0.1063335566891479,0.1063335566891479,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Southeast Asia,Order Region,0.1280791214131925,0.1280791214131925,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Southern Africa,Order Region,0.11609643420186036,0.11609643420186036,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Southern Europe,Order Region,-0.12789800969009946,0.12789800969009946,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_US Center,Order Region,-0.005696692079253337,0.005696692079253337,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_West Africa,Order Region,-0.07529430912446096,0.07529430912446096,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_West Asia,Order Region,0.06385559746084864,0.06385559746084864,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_West of USA,Order Region,0.02005295444846712,0.02005295444846712,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Region_Western Europe,Order Region,0.17105708289769161,0.17105708289769161,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Alemania,Order Country,-0.006854234522338322,0.006854234522338322,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Arabia Saudí,Order Country,0.031411924851156826,0.031411924851156826,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Argentina,Order Country,0.06787205699979301,0.06787205699979301,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Australia,Order Country,0.07440613946505321,0.07440613946505321,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Austria,Order Country,0.04940056325190448,0.04940056325190448,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Brasil,Order Country,-0.08566389287141932,0.08566389287141932,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Canada,Order Country,-0.07033405871954536,0.07033405871954536,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_China,Order Country,0.11709701380773134,0.11709701380773134,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Colombia,Order Country,-0.27237354788946805,0.27237354788946805,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Cuba,Order Country,-0.010185307758079782,0.010185307758079782,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Egipto,Order Country,0.1620911142678415,0.1620911142678415,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_El Salvador,Order Country,0.10452753385333953,0.10452753385333953,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_España,Order Country,0.20174576106350806,0.20174576106350806,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Estados Unidos,Order Country,0.1639094693670214,0.1639094693670214,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Filipinas,Order Country,-0.007051726834936362,0.007051726834936362,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Francia,Order Country,-0.050279510080051194,0.050279510080051194,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Guatemala,Order Country,-0.00868080427796187,0.00868080427796187,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Honduras,Order Country,0.0872288577658488,0.0872288577658488,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_India,Order Country,0.05075859825485693,0.05075859825485693,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Indonesia,Order Country,-0.08648263332337418,0.08648263332337418,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Irak,Order Country,-0.15373027159406105,0.15373027159406105,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Irán,Order Country,0.0941749555734639,0.0941749555734639,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Italia,Order Country,0.07864239943356885,0.07864239943356885,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Marruecos,Order Country,0.04469482854531736,0.04469482854531736,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_México,Order Country,0.06537275659013177,0.06537275659013177,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Nicaragua,Order Country,0.13380898834869456,0.13380898834869456,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Nigeria,Order Country,0.012632416808413418,0.012632416808413418,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Nueva Zelanda,Order Country,-0.004184179752760183,0.004184179752760183,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Pakistán,Order Country,0.022785838969970353,0.022785838969970353,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Panamá,Order Country,-0.3176835896350645,0.3176835896350645,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Países Bajos,Order Country,-0.15933951519521353,0.15933951519521353,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Reino Unido,Order Country,-0.20945742666888634,0.20945742666888634,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_República Democrática del Congo,Order Country,0.4485250082859664,0.4485250082859664,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_República Dominicana,Order Country,0.15363090787178554,0.15363090787178554,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Rusia,Order Country,0.0021841096063758307,0.0021841096063758307,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_SudAfrica,Order Country,-0.010327803200317587,0.010327803200317587,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Tailandia,Order Country,-0.0012166216112195595,0.0012166216112195595,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Turquía,Order Country,0.02348622045619611,0.02348622045619611,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_Ucrania,Order Country,0.10139911773486743,0.10139911773486743,log-odds coefficient; numerical inputs scaled
+lr_full,cat__Order Country_infrequent_sklearn,Order Country,0.04467728759926227,0.04467728759926227,log-odds coefficient; numerical inputs scaled
+lr_full,num__order_month,order_month,-0.0009396347371457783,0.0009396347371457783,log-odds coefficient; numerical inputs scaled
+lr_full,num__order_weekday,order_weekday,-0.0066662896130223115,0.0066662896130223115,log-odds coefficient; numerical inputs scaled
+lr_full,num__order_hour,order_hour,0.12605114987960614,0.12605114987960614,log-odds coefficient; numerical inputs scaled
+lr_full,num__item_count,item_count,-0.048504063611308997,0.048504063611308997,log-odds coefficient; numerical inputs scaled
+lr_full,num__total_quantity,total_quantity,-0.012986479348360138,0.012986479348360138,log-odds coefficient; numerical inputs scaled
+lr_full,num__product_count,product_count,0.09183361884775706,0.09183361884775706,log-odds coefficient; numerical inputs scaled
+lr_full,num__category_count,category_count,-0.04202189347407278,0.04202189347407278,log-odds coefficient; numerical inputs scaled
+rf_full,cat__Shipping Mode_First Class,Shipping Mode,0.3027517992909064,0.3027517992909064,impurity importance
+rf_full,cat__Shipping Mode_Same Day,Shipping Mode,0.06655232661207824,0.06655232661207824,impurity importance
+rf_full,cat__Shipping Mode_Second Class,Shipping Mode,0.11557715177734099,0.11557715177734099,impurity importance
+rf_full,cat__Shipping Mode_Standard Class,Shipping Mode,0.39682334230799904,0.39682334230799904,impurity importance
+rf_full,cat__Customer Segment_Consumer,Customer Segment,0.0017932515665945734,0.0017932515665945734,impurity importance
+rf_full,cat__Customer Segment_Corporate,Customer Segment,0.0014166174396269058,0.0014166174396269058,impurity importance
+rf_full,cat__Customer Segment_Home Office,Customer Segment,0.000992107217169173,0.000992107217169173,impurity importance
+rf_full,cat__Type_CASH,Type,0.000816625171852062,0.000816625171852062,impurity importance
+rf_full,cat__Type_DEBIT,Type,0.0016152147673268499,0.0016152147673268499,impurity importance
+rf_full,cat__Type_PAYMENT,Type,0.0013302272869036994,0.0013302272869036994,impurity importance
+rf_full,cat__Type_TRANSFER,Type,0.0013136554517567951,0.0013136554517567951,impurity importance
+rf_full,cat__Market_Africa,Market,0.00030607781139505697,0.00030607781139505697,impurity importance
+rf_full,cat__Market_Europe,Market,0.0005070251914842035,0.0005070251914842035,impurity importance
+rf_full,cat__Market_LATAM,Market,0.0005139289544275728,0.0005139289544275728,impurity importance
+rf_full,cat__Market_Pacific Asia,Market,0.0005812374114318751,0.0005812374114318751,impurity importance
+rf_full,cat__Market_USCA,Market,0.00034252870087297216,0.00034252870087297216,impurity importance
+rf_full,cat__Order Region_Canada,Order Region,0.000184173385009679,0.000184173385009679,impurity importance
+rf_full,cat__Order Region_Caribbean,Order Region,0.00028510505318995793,0.00028510505318995793,impurity importance
+rf_full,cat__Order Region_Central Africa,Order Region,0.0002078251647179417,0.0002078251647179417,impurity importance
+rf_full,cat__Order Region_Central America,Order Region,0.00038302443518241087,0.00038302443518241087,impurity importance
+rf_full,cat__Order Region_Central Asia,Order Region,3.682078571898966e-05,3.682078571898966e-05,impurity importance
+rf_full,cat__Order Region_East Africa,Order Region,0.00028671923324213183,0.00028671923324213183,impurity importance
+rf_full,cat__Order Region_East of USA,Order Region,0.0004046474944764884,0.0004046474944764884,impurity importance
+rf_full,cat__Order Region_Eastern Asia,Order Region,0.0003795456154843102,0.0003795456154843102,impurity importance
+rf_full,cat__Order Region_Eastern Europe,Order Region,0.00032083206669153576,0.00032083206669153576,impurity importance
+rf_full,cat__Order Region_North Africa,Order Region,0.00025055985188245116,0.00025055985188245116,impurity importance
+rf_full,cat__Order Region_Northern Europe,Order Region,0.00044930296486930577,0.00044930296486930577,impurity importance
+rf_full,cat__Order Region_Oceania,Order Region,0.00032059157658240786,0.00032059157658240786,impurity importance
+rf_full,cat__Order Region_South America,Order Region,0.00027922696693537035,0.00027922696693537035,impurity importance
+rf_full,cat__Order Region_South Asia,Order Region,0.0003285415597363225,0.0003285415597363225,impurity importance
+rf_full,cat__Order Region_South of  USA,Order Region,0.0003483833001054006,0.0003483833001054006,impurity importance
+rf_full,cat__Order Region_Southeast Asia,Order Region,0.0003582962612109371,0.0003582962612109371,impurity importance
+rf_full,cat__Order Region_Southern Africa,Order Region,0.00012266446895039973,0.00012266446895039973,impurity importance
+rf_full,cat__Order Region_Southern Europe,Order Region,0.0003532834772477649,0.0003532834772477649,impurity importance
+rf_full,cat__Order Region_US Center,Order Region,0.00036120374541663986,0.00036120374541663986,impurity importance
+rf_full,cat__Order Region_West Africa,Order Region,0.0004708091130959623,0.0004708091130959623,impurity importance
+rf_full,cat__Order Region_West Asia,Order Region,0.0002366430846651788,0.0002366430846651788,impurity importance
+rf_full,cat__Order Region_West of USA,Order Region,0.0004292963221702981,0.0004292963221702981,impurity importance
+rf_full,cat__Order Region_Western Europe,Order Region,0.00041785399987696707,0.00041785399987696707,impurity importance
+rf_full,cat__Order Country_Alemania,Order Country,0.0003224694413030501,0.0003224694413030501,impurity importance
+rf_full,cat__Order Country_Arabia Saudí,Order Country,8.925910224418123e-05,8.925910224418123e-05,impurity importance
+rf_full,cat__Order Country_Argentina,Order Country,0.00010859222676553606,0.00010859222676553606,impurity importance
+rf_full,cat__Order Country_Australia,Order Country,0.0002959078387886428,0.0002959078387886428,impurity importance
+rf_full,cat__Order Country_Austria,Order Country,7.86225468458242e-05,7.86225468458242e-05,impurity importance
+rf_full,cat__Order Country_Brasil,Order Country,0.00025820377756440146,0.00025820377756440146,impurity importance
+rf_full,cat__Order Country_Canada,Order Country,0.00019042927820288886,0.00019042927820288886,impurity importance
+rf_full,cat__Order Country_China,Order Country,0.00022120856563611935,0.00022120856563611935,impurity importance
+rf_full,cat__Order Country_Colombia,Order Country,0.000265554586358609,0.000265554586358609,impurity importance
+rf_full,cat__Order Country_Cuba,Order Country,0.0004068797508988684,0.0004068797508988684,impurity importance
+rf_full,cat__Order Country_Egipto,Order Country,0.00015644928457933912,0.00015644928457933912,impurity importance
+rf_full,cat__Order Country_El Salvador,Order Country,0.000187486821263311,0.000187486821263311,impurity importance
+rf_full,cat__Order Country_España,Order Country,0.00013248845691550274,0.00013248845691550274,impurity importance
+rf_full,cat__Order Country_Estados Unidos,Order Country,0.0003664516571932981,0.0003664516571932981,impurity importance
+rf_full,cat__Order Country_Filipinas,Order Country,0.0001279584922809752,0.0001279584922809752,impurity importance
+rf_full,cat__Order Country_Francia,Order Country,0.0002753176395532344,0.0002753176395532344,impurity importance
+rf_full,cat__Order Country_Guatemala,Order Country,0.00030186414284758575,0.00030186414284758575,impurity importance
+rf_full,cat__Order Country_Honduras,Order Country,0.00015574255644151448,0.00015574255644151448,impurity importance
+rf_full,cat__Order Country_India,Order Country,0.00026828182059199343,0.00026828182059199343,impurity importance
+rf_full,cat__Order Country_Indonesia,Order Country,0.00033330174303832443,0.00033330174303832443,impurity importance
+rf_full,cat__Order Country_Irak,Order Country,0.00014871277606202306,0.00014871277606202306,impurity importance
+rf_full,cat__Order Country_Irán,Order Country,0.00018796525610090663,0.00018796525610090663,impurity importance
+rf_full,cat__Order Country_Italia,Order Country,0.00046655911837390114,0.00046655911837390114,impurity importance
+rf_full,cat__Order Country_Marruecos,Order Country,0.00011768480637490327,0.00011768480637490327,impurity importance
+rf_full,cat__Order Country_México,Order Country,0.0003904762166610413,0.0003904762166610413,impurity importance
+rf_full,cat__Order Country_Nicaragua,Order Country,0.0001771479719969329,0.0001771479719969329,impurity importance
+rf_full,cat__Order Country_Nigeria,Order Country,0.0003028871672607119,0.0003028871672607119,impurity importance
+rf_full,cat__Order Country_Nueva Zelanda,Order Country,0.00015169931207156798,0.00015169931207156798,impurity importance
+rf_full,cat__Order Country_Pakistán,Order Country,9.182458674762483e-05,9.182458674762483e-05,impurity importance
+rf_full,cat__Order Country_Panamá,Order Country,0.00040663013361765487,0.00040663013361765487,impurity importance
+rf_full,cat__Order Country_Países Bajos,Order Country,0.0001622313940040964,0.0001622313940040964,impurity importance
+rf_full,cat__Order Country_Reino Unido,Order Country,0.00035585298972245165,0.00035585298972245165,impurity importance
+rf_full,cat__Order Country_República Democrática del Congo,Order Country,0.00035255699806206227,0.00035255699806206227,impurity importance
+rf_full,cat__Order Country_República Dominicana,Order Country,0.00013463931932167239,0.00013463931932167239,impurity importance
+rf_full,cat__Order Country_Rusia,Order Country,0.0001924630762066154,0.0001924630762066154,impurity importance
+rf_full,cat__Order Country_SudAfrica,Order Country,0.0001033545318636353,0.0001033545318636353,impurity importance
+rf_full,cat__Order Country_Tailandia,Order Country,9.087802979780537e-05,9.087802979780537e-05,impurity importance
+rf_full,cat__Order Country_Turquía,Order Country,0.00012613120650866957,0.00012613120650866957,impurity importance
+rf_full,cat__Order Country_Ucrania,Order Country,8.856683184833936e-05,8.856683184833936e-05,impurity importance
+rf_full,cat__Order Country_infrequent_sklearn,Order Country,0.000815302324195737,0.000815302324195737,impurity importance
+rf_full,num__order_month,order_month,0.004932746159993243,0.004932746159993243,impurity importance
+rf_full,num__order_weekday,order_weekday,0.0050346884476068065,0.0050346884476068065,impurity importance
+rf_full,num__order_hour,order_hour,0.06412410207971506,0.06412410207971506,impurity importance
+rf_full,num__item_count,item_count,0.003455138586725237,0.003455138586725237,impurity importance
+rf_full,num__total_quantity,total_quantity,0.007023819406826866,0.007023819406826866,impurity importance
+rf_full,num__product_count,product_count,0.0027670945542266753,0.0027670945542266753,impurity importance
+rf_full,num__category_count,category_count,0.002807910103169621,0.002807910103169621,impurity importance

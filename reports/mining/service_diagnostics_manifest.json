@@ -1,0 +1,102 @@
+{
+  "reason": "Updated review at 3a17497 requests simple service baselines and consideration of ablation",
+  "seed": 42,
+  "classification_threshold": 0.5,
+  "training_rows": 40006,
+  "validation_rows": 9816,
+  "test_evaluated": false,
+  "without_service_predictors": [
+    "Customer Segment",
+    "Type",
+    "Market",
+    "Order Region",
+    "Order Country",
+    "order_month",
+    "order_weekday",
+    "order_hour",
+    "item_count",
+    "total_quantity",
+    "product_count",
+    "category_count"
+  ],
+  "models": [
+    {
+      "name": "Logistic Regression without service",
+      "params": {
+        "C": "deprecated",
+        "alpha": 1,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "name": "Random Forest Classifier without service",
+      "params": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "name": "Linear Regression without service",
+      "params": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      }
+    },
+    {
+      "name": "Random Forest Regressor without service",
+      "params": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 12,
+        "max_features": 0.7,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  ],
+  "warnings": []
+}

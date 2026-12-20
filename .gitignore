@@ -23,3 +23,6 @@ reports/validation/environment.json
 
 # Local review notes and diagnostic experiments; excluded from the handoff.
 /.local-review/
+
+# Local mining cohort, audit IDs, predictions and fitted models.
+/data/mining/

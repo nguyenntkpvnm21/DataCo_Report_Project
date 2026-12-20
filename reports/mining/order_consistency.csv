@@ -1,0 +1,16 @@
+field,conflicting_orders
+order date (DateOrders),0
+shipping date (DateOrders),0
+Customer Id,0
+Customer Segment,0
+Market,0
+Order Region,0
+Order Country,0
+Order State,0
+Order City,0
+Shipping Mode,0
+Type,0
+Delivery Status,0
+Days for shipping (real),0
+Days for shipment (scheduled),0
+Late_delivery_risk,0

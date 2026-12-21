@@ -35,9 +35,7 @@ reports/validation/ssis_acceptance/acceptance_summary.json
 reports/validation/ssis_acceptance/after_run1.json
 reports/validation/ssis_acceptance/after_run1_staging_hashes.csv
 
-IN-PROGRESS AND PROTECTED
-excel/DataCo_OLAP_Analysis.xlsx
-docs/images/Q01_Excel.png
-docs/images/Q02_Excel.png
+SEPARATE CONNECTED ANALYSIS
+See docs/Final_Submission_Checklist.md for the completed Excel OLAP and Power BI inputs.
 
 Internal coordination, local review files, temporary files, caches and build outputs are excluded. Current Natural Keys execution evidence is identified by the images listed in SSIS_Validation_Results.md. The old staging repeat was accepted from operator confirmation, with no second-run artifact or independent post-repeat data verification. That history is not attributed to the Natural Keys packages.

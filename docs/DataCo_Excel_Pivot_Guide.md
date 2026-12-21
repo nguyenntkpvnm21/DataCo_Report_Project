@@ -4,7 +4,7 @@ Owner: Nguyen (all Q01-Q10 and Chapter 5). Official workbook: `excel/DataCo_OLAP
 
 ## Current state
 
-Q01_SalesTrend and Q02_MarketSales contain cube-connected PivotTables and cached values; corresponding Excel screenshots exist. Q03_Top10Products is a prepared sheet with no result values. Q03-Q10 remain unfinished. No workbook edit or refresh is performed by the documentation/validation generators. The current workbook and Q01/Q02 images must be preserved.
+The workbook has ten cube-connected PivotTables with cached Q01-Q10 values and screenshots `docs/images/Q01_Excel.png` through `docs/images/Q10_Excel.png`. The validation generators use it as a read-only input.
 
 ## Field contract
 
@@ -23,8 +23,8 @@ Q01_SalesTrend and Q02_MarketSales contain cube-connected PivotTables and cached
 
 Use the actual cube measure names above. Retain year with month and use Order Date by default. Shipping Date is a separate explicit analysis role. Do not connect Product slicers to delivery PivotTables. Recalculate aggregate rates through cube measures rather than averaging rows.
 
-For Q02, duplicate Sales After Discount as a percentage of the grand total within the selected analytical scope. Both region rows and market rows refer to that denominator, not the parent-market subtotal. Do not add subtotal and detail rows together. Verify selected-market behavior and Excel OLAP total settings before claiming filtered parity. In the current cached Q02 sheet B contains sales amounts while its caption reads Sales Contribution; relabel that amount column as Sales After Discount when next editing Excel. Column C is the contribution ratio. This cosmetic correction has not been applied automatically.
+For Q02, duplicate Sales After Discount as a percentage of the grand total within the selected analytical scope. Both region rows and market rows refer to that denominator, not the parent-market subtotal. Do not add subtotal and detail rows together. Verify selected-market behavior and Excel OLAP total settings before claiming filtered parity. The current Q02 cache labels the numeric columns Sales After Discount and Sales Contribution.
 
 For Q03, show ten eligible unique products by sales descending and check ties at the boundary after filtering. Extra profit/quantity and a mandatory ID tie-break are not part of acceptance. Q04 uses sales/profit/margin only. Q08 applies >=100 eligible orders to Region; hierarchy display order by Market is allowed, while the MDX query ranks globally by late rate.
 
-For each completed sheet, save exact filters, native connection/PivotTable, reopen/refresh results and a genuine screenshot. Current Q01-Q02 evidence does not establish all future filtered scopes or completion of the other eight sheets.
+To verify refresh, open a copy in Excel, point the workbook connection at the accessible DataCo_SSAS_NaturalKeys / DataCo cube, refresh and compare using the same filters. Check Q02 with Africa selected and Q08 when some regions fall below the threshold. The saved workbook and screenshots cover the completed configurations and visible results.

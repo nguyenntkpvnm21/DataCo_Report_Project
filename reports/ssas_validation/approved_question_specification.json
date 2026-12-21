@@ -168,7 +168,7 @@
   ],
   "mining": {
     "owner": "Chau",
-    "status": "Classification selected; official experiment artifacts pending",
+    "status": "Official classification results and reproduction artifacts published under reports/mining",
     "algorithms": [
       "Logistic Regression",
       "Random Forest Classifier"

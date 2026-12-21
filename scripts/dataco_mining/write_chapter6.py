@@ -11,13 +11,15 @@ from .artifact_verify import sha,load,rows
 ROOT=Path(__file__).resolve().parents[2]
 
 def table(data,columns):
-    def value(s):
+    def value(s, column):
         if s is None or s=='':return 'Undefined'
+        if column in {'report_table', 'section'}:
+            return str(s)
         try:
             n=float(s)
             return str(int(n)) if n.is_integer() else f'{n:.4f}'
         except (ValueError,TypeError):return str(s).replace('|','/')
-    return '| '+' | '.join(columns)+' |\n|'+'|'.join(['---']*len(columns))+'|\n'+'\n'.join('| '+' | '.join(value(r.get(c)) for c in columns)+' |' for r in data)
+    return '| '+' | '.join(columns)+' |\n|'+'|'.join(['---']*len(columns))+'|\n'+'\n'.join('| '+' | '.join(value(r.get(c), c) for c in columns)+' |' for r in data)
 
 def generate(root=ROOT,notebooks=True):
     root=Path(root);out=root/'reports/mining';templates=Path(__file__).parent/'templates'

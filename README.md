@@ -259,30 +259,30 @@ Châu performs the entire data mining experiment independently in Python using t
 
 Use one observation per order and exclude Delivery Status = Shipping canceled (62,897 eligible orders). **Classification is the selected official task**, comparing **Logistic Regression and Random Forest Classifier**, both owned by Châu.
 
-Exploration considered classification and regression. Châu reported preliminary Random Forest classifier Balanced Accuracy 74.39% and ROC-AUC 0.769, and regressor MAE 0.665 days / R-squared 0.279. These are member-reported preliminary findings, not independently reproduced final results. Regression remains selection background, not a second official prediction task.
+Regression was used for task selection. On the held-out test set, Logistic Regression achieved 73.82% balanced accuracy and 0.7544 ROC-AUC, and Random Forest achieved 74.92% and 0.7787. Both models were compared with two baselines and feature ablations.
 
-Official work still requires leakage review, order-level preparation, common train/validation/test partitions, a Shipping Mode-only baseline, incremental feature value, validation-only threshold tuning and held-out test evaluation. No final model metrics are inferred from the preliminary report. See `docs/DataCo_Mining_Review.md`.
+Start with `reports/mining/REPRODUCIBILITY.md` for artifact-only verification and separate reproduction using the exact clean CSV and pinned Python 3.13 environment. `reports/mining/Chapter6_Evidence.md` records the executed protocol and limitations.
 
 ## 10. Repository Artifacts and Reproduction
 
-The repository contains or is intended to receive the following technical work products. An artifact listed here is a deliverable, not proof that it has already been committed. The full active/legacy/in-progress classification is in `docs/Repository_Artifacts.md`; current progress is in `docs/Project_Status.md`.
+The repository contains the technical products below. See `docs/Repository_Artifacts.md` for classification and `docs/Project_Status.md` for acceptance scope.
 
 | Artifact | Purpose |
 | --- | --- |
 | Original CSV, data dictionary and cleaned CSV | Data source and preparation |
-| DataCo_Excel_Preparation.xlsx | Excel dimensional preparation evidence |
+| `excel/DataCo_Excel_Preparation.xlsx` | Excel dimensional preparation evidence |
 | Natural Keys SQL scripts and three SSIS packages | Final warehouse and ETL |
 | `ssas/DataCo_SSAS_NaturalKeys/` | Final SSAS multidimensional project |
 | `ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx` | Final cube validation queries |
 | Business-analysis MDX queries for Q01–Q10 | Reproducible analysis |
 | `docs/images/` | Recorded technical and analytical screenshots |
-| DataCo_OLAP_Analysis.xlsx | Excel workbook connected to the cube |
-| Power BI .pbix file | Cube-connected business report |
+| `excel/DataCo_OLAP_Analysis.xlsx` | Excel workbook connected to the cube |
+| `powerbi/DataCo_Business_Analysis.pbix` | Cube-connected business report |
 | DataCo_Mining_Review.md | Agreed scope, review and experimental plan |
-| Python source, notebooks, figures and results | Data mining deliverables |
+| `DataCo_Mining_Handoff.zip` and `.sha256` sidecar | Mining code, notebooks, metrics, figures and reproduction instructions |
 | Report on Google Docs | Working report; final DOCX/PDF are exported for Google Drive submission, outside this Git repository |
 
-Current Excel OLAP progress: Q01-Q02 have saved results; Q03-Q10 are unfinished. Power BI is not started. The three local Excel artifacts remain untracked until reviewed for publication.
+Excel contains ten connected PivotTables with cached results and ten screenshots. Power BI contains three pages and sixteen screenshots. Power BI configuration and saved evidence were accepted. Independent runtime verification remains PARTIAL.
 
 ### Local setup
 
@@ -295,7 +295,7 @@ Required tools include SQL Server Database Engine, SSIS, SSAS in Multidimensiona
 5. Verify that the project DSV contains OrderDelivery as a Named Query. No second physical fact or SQL Server view named OrderDelivery is required. Build, deploy and process the final cube.
 6. Run the Natural Keys validation MDX statements, then the Q01–Q10 business-analysis queries. Connect the query window to DataCo_SSAS_NaturalKeys and select the DataCo cube.
 7. Connect Excel and Power BI to that same deployed cube and compare results using the approved filters and measures.
-8. Reproduce the offline controls using `docs/Chau_Validation_Run_Guide.md`. The separate mining experiment is owned by Châu; its official model artifacts are still pending.
+8. Reproduce offline controls with `docs/Chau_Validation_Run_Guide.md`. Verify or reproduce Mining with `reports/mining/REPRODUCIBILITY.md`.
 
 Excel and Power BI reports connect to a local Analysis Services instance in Nguyên's working environment. To refresh live data on another computer, an accessible instance with the corresponding cube and compatible connection settings is required. Copying the report files alone does not deploy the cube.
 
@@ -329,6 +329,6 @@ The official submission is a Google Drive folder shared with `phungntk@uit.edu.v
 5. Data mining Python file(s) and related artifacts.
 6. Videos, if prepared for bonus credit.
 
-A presentation slide deck is not part of the group's agreed submission work.
+See `docs/Final_Submission_Checklist.md` for the active file list, setup and export checks. Videos are optional.
 
 This README records the stable technical design, requirements and responsibilities. Actual completion and experiment results are determined from the committed artifacts and validated report rather than inferred from a planned deliverable list.

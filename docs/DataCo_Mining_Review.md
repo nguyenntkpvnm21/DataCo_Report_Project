@@ -4,7 +4,7 @@
 **Owner:** Châu  
 **Scope:** Official early late-delivery classification using Logistic Regression and Random Forest Classifier; both models and Chapter 6 are owned by Châu.
 
-Classification and the two official algorithms are decided. This document records the experimental requirements and clearly distinguishes member-reported exploration from independently reproducible final training/evaluation artifacts, which are still pending.
+This document records the planned protocol. The official classification experiment is complete. See `reports/mining/Chapter6_Evidence.md`, `reports/mining/final_metrics.json` and `reports/mining/REPRODUCIBILITY.md` for the executed protocol, final metrics and reproduction limits.
 
 ## 1. Purpose and Responsibilities
 
@@ -67,7 +67,7 @@ The exploratory stage considered the following alternatives; only the classifica
 
 The team selected Classification for early operational warning, with Logistic Regression and Random Forest Classifier. Regression is exploratory background only; four final models are not required.
 
-Châu reports preliminary exploration on 62,897 eligible orders: Random Forest Classification Balanced Accuracy 74.39%, ROC-AUC 0.769; Random Forest Regression MAE 0.665 days, R-squared 0.279. These are member-reported preliminary results. The corresponding code, split and experiment artifacts have not yet been supplied for independent reproduction; do not describe these as final test results. Task selection is justified by operational usefulness and feasibility, not by directly comparing ROC-AUC with R-squared.
+Châu reports preliminary exploration on 62,897 eligible orders: Random Forest Classification Balanced Accuracy 74.39%, ROC-AUC 0.769; Random Forest Regression MAE 0.665 days, R-squared 0.279. These are member-reported preliminary results. The pilot values are separate from the held-out results in `reports/mining/model_comparison.csv`. Task selection is justified by operational usefulness and feasibility, not by directly comparing ROC-AUC with R-squared.
 
 ### 3.1. Classification: late-delivery occurrence
 
@@ -230,11 +230,11 @@ Discuss the observed target and feature distributions, data quality and possible
 - [ ] Binary-class distribution and delay-day distribution investigated.
 - [ ] Prediction time, features, and target leakage reviewed.
 - [ ] Both agreed directions considered through exploratory analysis and preliminary experiments.
-- [x] Team decision confirmed: Classification with Logistic Regression and Random Forest Classifier; final experiments remain pending.
+- [x] Team decision confirmed: Classification with Logistic Regression and Random Forest Classifier.
 - [ ] Fair, reproducible comparison with a baseline and held-out evaluation.
 - [ ] Actual metrics, plots, results, interpretation and limitations supplied.
 - [ ] Runnable Python source and supporting experiment artifacts available for submission.
 - [ ] Chapter 6 reflects the experiments actually executed.
 - [ ] Relevant results delivered for Chapter 7.
 
-These are acceptance requirements, not claims of completed work. The final project contains two official algorithms for the selected direction.
+This checklist records the design requirements. See `docs/Project_Status.md` for current acceptance.

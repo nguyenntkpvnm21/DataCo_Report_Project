@@ -1,6 +1,6 @@
 # Project Status and Responsibilities
 
-Active architecture: DataCoDW_NaturalKeys / DataCo_SSAS_NaturalKeys / cube DataCo. Status distinguishes implementation, saved evidence, offline checks and current runtime access. The latest supplied working-document export was reread: its corrected Chapter 1.1-1.2 workflow and updated Chapter 5-6 allocation are retained, not sent back for rework.
+Active architecture: `DataCoDW_NaturalKeys`, `DataCo_SSAS_NaturalKeys` and cube `DataCo`. The December 18 task establishes ownership. The December 21 task covers final review, report compilation and submission.
 
 ## Ownership
 
@@ -11,37 +11,25 @@ Active architecture: DataCoDW_NaturalKeys / DataCo_SSAS_NaturalKeys / cube DataC
 
 ## Delivery status
 
-- Warehouse, SSIS and SSAS Natural Keys projects exist with recorded execution/validation screenshots. No additional deploy/process/ETL is performed in this review.
-- MDX Q01-Q10 implements the official specification. Q02 selected-market variants still require separate filtered-scope verification; the saved full-scope result remains valid.
-- SSAS Manual Q02 is missing contribution values. Manual Q03 does not yet demonstrate a restricted Top 10. Preserve the existing images and add corrected evidence after the operator performs the missing analyses.
-- Excel Q01-Q02 contains connected cached values and images. Q03 is an empty prepared sheet; Q03-Q10 remains unfinished. Correct the Q02 sales-amount caption when next editing Excel.
-- Power BI is NOT STARTED. No placeholder PBIX is supplied.
-- Classification is selected: Logistic Regression and Random Forest Classifier, both owned by Chau. Preliminary exploration metrics are member-reported; final code/split/evaluation artifacts and Chapter 6 are pending.
-- The working report is on Google Docs; final DOCX/PDF export goes into the separate Google Drive submission, at most 100 pages. No slide task is assigned.
+- Natural Keys SQL, SSIS and SSAS source projects and saved execution evidence are available. The official path loads the clean CSV directly into ten dimensions and `FactOrderItem`. SSAS `OrderDelivery` is an order-level Named Query.
+- Manual and MDX evidence covers Q01-Q10. Manual Q02 shows underlying sales, and Manual Q03 shows product sales before ranking. MDX, Excel and Power BI implement contribution and Top 10.
+- Excel OLAP contains ten connected PivotTables with cached results and ten screenshots. The source-based dimensional preparation workbook and the validation workbook have separate roles.
+- Power BI contains three pages, eleven analytical visuals and seven slicers, with sixteen screenshots. Configuration and saved evidence are accepted. Independent runtime verification is PARTIAL.
+- The official Mining classification uses Logistic Regression and Random Forest. Frozen metrics, Chapter 6 evidence, notebooks and the handoff ZIP are available. Artifact-only verification can run without the clean CSV or fitted binaries. The producer's full reproduction and test receipts are separate from artifact verification.
+- See `Final_Submission_Checklist.md` for the assembled report corrections, submission file list and remaining export checks.
 
-## Q01-Q10 consistency matrix
+## Q01-Q10 evidence
 
-PASS below is bounded to the stated method. SAVED means reviewed visible historical output, not fresh runtime or every hidden row/filter.
+The scope below is based on static definitions, Excel caches and saved images. The detailed per-question mapping is in `../reports/ssas_validation/workflow_status.json`.
 
-| Q | Official specification | Workbook | MDX | SSAS Manual | Excel | Power BI |
-| --- | --- | --- | --- | --- | --- | --- |
-| Q01 | Monthly Sales Trend | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | SAVED Q01-Q02; filtered refresh not independently verified | NOT STARTED |
-| Q02 | Sales and Sales Contribution by Market and Region | PASS (offline contract) | PASS (static contract); saved displayed results available | PARTIAL | SAVED Q01-Q02; filtered refresh not independently verified | NOT STARTED |
-| Q03 | Top 10 Products by Sales | PASS (offline contract) | PASS (static contract); saved displayed results available | PARTIAL | NOT STARTED (result) | NOT STARTED |
-| Q04 | Sales and Profitability by Product Category | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q05 | Average Order Value by Customer Segment | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q06 | Shipping Volume and Delivery Time by Shipping Mode | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q07 | Late Delivery Rate by Shipping Mode | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q08 | Late Delivery Rate by Region | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q09 | Monthly Late Delivery Trend | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
-| Q10 | Shipping Cancellation Rate by Market and Transaction Type | PASS (offline contract) | PASS (static contract); saved displayed results available | SAVED (visible results) | NOT STARTED (result) | NOT STARTED |
+| Questions | Manual | MDX | Excel | Power BI |
+| --- | --- | --- | --- | --- |
+| Q01, Q04-Q10 | Saved visible results | Static contract and saved evidence | Connected PivotTables and cached values | Configuration and saved evidence |
+| Q02 | Underlying Market/Region sales | Full-scope contribution | Sales and contribution on the same scope | Matrix and Donut, with Africa-filter evidence |
+| Q03 | Underlying Product sales | Top 10 by Sales After Discount | Top 10 value filter | Top N = 10 |
 
 ## Verification boundaries
 
-SSAS Validation has ninety contexts; see docs/SSAS_Validation_Notes.md and reports/ssas_validation/saved_comparisons.json for per-test evidence and group totals. Exact visible counts pass from saved evidence; rounded financial/ratio displays remain partial; unmatched contexts remain NOT VERIFIED.
+The ninety SSAS Validation contexts have 25 PASS from exact visible saved counts, 21 PARTIAL from rounded saved displays and 44 NOT VERIFIED. See `SSAS_Validation_Notes.md`. The warehouse and cube connection attempts in the final audit stopped before query results because the Windows security package could not establish the connection. Current database integrity and new MDX results therefore remain unverified. Excel refresh and Power BI interactive runtime are also unverified in this environment.
 
-Current SQL and SSAS read-only connection attempts failed before results were returned (SQL encryption/security-package initialization; SSAS authentication). No current database integrity, fresh full-precision cube result, interactive client refresh, or Natural Keys rerun stability is asserted. Historical staging acceptance remains separately scoped.
-
-## Working-document synchronization
-
-The supplied updated outline already assigns all Chapter 5 to Nguyen and all Chapter 6 to Chau. Chapter 1.1-1.2 already describes the direct Natural Keys workflow; Chapters 2-4 match the actual models. No architectural or allocation rewrite is required. The latest supplied snapshot still describes the mining selection process and leaves 6.4/6.5 as generic algorithm headings to be named later. Record the newer confirmed classification decision in the mining outline/section 6.1 and name 6.4 Logistic Regression / 6.5 Random Forest Classifier. The existing section 1.2 exploration description may remain as process background; a brief confirmed-decision sentence can be added without rewriting it. Do not repeat updates already present on the current shared Google Docs.
+The Natural Keys execution images and historical DataCoDW staging acceptance retain separate scopes. The 100-page requirement applies to the final exported PDF.

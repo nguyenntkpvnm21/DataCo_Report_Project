@@ -66,13 +66,13 @@ Caption: All 2,163 training Same Day shipments occur exactly 12 hours after plac
 
 | report_table | title | section | path |
 |---|---|---|---|
-| 6.1000 | Classification and Regression validation pilots | 6.1000 | reports/mining/pilot_results.csv |
-| 6.2000 | Source-to-order preparation and cohort exclusions | 6.2000 | reports/mining/cohort_summary.csv |
-| 6.3000 | Chronological partitions and boundary exclusions | 6.3000 | reports/mining/split_summary.csv |
-| 6.4000 | Validation operating points | 6.3000 | reports/mining/official_validation_metrics.csv |
-| 6.5000 | Final-test baseline and full-model comparison | 6.6000 | reports/mining/model_comparison.csv |
-| 6.6000 | Final-test algorithm-level ablation | 6.6000 | reports/mining/ablation_comparison.csv |
-| 6.7000 | Forest final-test shipping-service errors | 6.6000 | reports/mining/test_error_analysis.csv |
+| 6.1 | Classification and Regression validation pilots | 6.1 | reports/mining/pilot_results.csv |
+| 6.2 | Source-to-order preparation and cohort exclusions | 6.2 | reports/mining/cohort_summary.csv |
+| 6.3 | Chronological partitions and boundary exclusions | 6.3 | reports/mining/split_summary.csv |
+| 6.4 | Validation operating points | 6.3 | reports/mining/official_validation_metrics.csv |
+| 6.5 | Final-test baseline and full-model comparison | 6.6 | reports/mining/model_comparison.csv |
+| 6.6 | Final-test algorithm-level ablation | 6.6 | reports/mining/ablation_comparison.csv |
+| 6.7 | Forest final-test shipping-service errors | 6.6 | reports/mining/test_error_analysis.csv |
 
 ## Supporting figures
 

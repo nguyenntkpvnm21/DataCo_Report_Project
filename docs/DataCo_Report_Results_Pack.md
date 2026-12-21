@@ -69,9 +69,9 @@ Data quality, missingness, formula discrepancies and preservation results are re
 
 ## Progress and ownership
 
-Nguyen owns Chapter 1.1-1.2, Chapters 2-5 and 7, and all warehouse/SSIS/SSAS/MDX/Excel OLAP/Power BI work. Chau owns Chapter 1.3-1.6, both classification algorithms and Chapter 6, plus final report compilation. Excel Q01-Q02 has saved connected results; Q03-Q10 remain unfinished. Power BI is not started.
+Nguyen owns Chapter 1.1-1.2, Chapters 2-5 and 7, and all warehouse/SSIS/SSAS/MDX/Excel OLAP/Power BI work. Chau owns Chapter 1.3-1.6, both classification algorithms and Chapter 6, plus final report compilation. Excel and Power BI cover Q01-Q10 with cached Excel values and saved images. See docs/Project_Status.md for live-check limits.
 
-Classification with Logistic Regression and Random Forest Classifier is decided. The team-member-reported exploratory metrics are documented in docs/DataCo_Mining_Review.md; official reproducible experiment artifacts are still pending. No training or final metric is inferred by this compiler.
+Official Logistic Regression and Random Forest Classifier results are published in reports/mining/final_metrics.json. See reports/mining/REPRODUCIBILITY.md for artifact verification and full reproduction.
 
 ## Evidence boundaries and reproduction
 

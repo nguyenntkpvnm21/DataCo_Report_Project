@@ -44,8 +44,8 @@
     },
     {
       "path": "reports/mining/Chapter6_Insertion_Guide.md",
-      "sha256": "8f12b227a13210c15ebb728909e480dd2f33d185cda0822af3fdfa372bde5f25",
-      "bytes": 8481
+      "sha256": "7731b4f824e221defc2094ef2c87305f448fba1df84f44bbb5f41787592474c3",
+      "bytes": 8439
     },
     {
       "path": "reports/mining/class_distribution.csv",
@@ -404,8 +404,8 @@
     },
     {
       "path": "reports/mining/provenance/approved_changes.json",
-      "sha256": "2471a8072568eec6b422376fc7da4222b06f19cd4f17afcddfc4a1366d4041df",
-      "bytes": 36903
+      "sha256": "7373365bebf9d1fc7b5865027d6052a0e545923133d16adbe1e2631563c26d7e",
+      "bytes": 46767
     },
     {
       "path": "reports/mining/provenance/experiment_decision.json",
@@ -474,8 +474,8 @@
     },
     {
       "path": "reports/mining/REPRODUCIBILITY.md",
-      "sha256": "ca331771b0bf854c63a6d8eaeaa83f6db1327f75bc2c9f2c1082dd32f4c9b1bc",
-      "bytes": 8795
+      "sha256": "51d2605d40ba7eaca6f00235e33eac368e0ef3348bb52bf99088d473732ab7ee",
+      "bytes": 9354
     },
     {
       "path": "reports/mining/service_diagnostics.csv",
@@ -744,8 +744,8 @@
     },
     {
       "path": "scripts/dataco_mining/write_chapter6.py",
-      "sha256": "15c95580836396f17f3cc4019420235e3ebf3f7c7e2fabe3fcbe4910cafc2def",
-      "bytes": 6916
+      "sha256": "0e4c8d8b14bfb0f003b498cc5b62495cf9c0fcbdb17424b3c2c257b1f3e0457a",
+      "bytes": 7005
     },
     {
       "path": "tests/test_dataco_handoff.py",

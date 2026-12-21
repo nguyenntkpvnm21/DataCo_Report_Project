@@ -2,8 +2,8 @@
 /data/processed/DataCoSupplyChainDataset_clean.csv text eol=crlf
 
 # Preserve recorded mining source/artifact hashes across Windows checkouts.
-/reports/mining/** -text
-/scripts/dataco_mining/** -text
+/reports/mining/** -text whitespace=cr-at-eol
+/scripts/dataco_mining/** -text whitespace=cr-at-eol
 /tests/test_dataco*.py -text
 /notebooks/DataCo_Mining_*.ipynb -text
 /requirements-mining*.txt -text

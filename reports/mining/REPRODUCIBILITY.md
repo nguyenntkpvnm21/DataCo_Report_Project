@@ -110,7 +110,9 @@ This is reproduction of an already fixed experiment, and does not establish a ne
 
 - Integrity mismatch: restore the accepted file or investigate an explicitly approved change. Do not regenerate the historical snapshot or blanket-update hashes to pass.
 
-- Original full tests requiring private local binaries/cohorts: use artifact verification for a package-only review, or perform isolated reproduction first. Original binary equivalence checks are available only when the original private artifacts are present.
+- The public artifact verifier runs from the ZIP. Repository-wide snapshot tests run from a full checkout, where the external technical files referenced by the snapshots are available. The published ZIP intentionally omits those unrelated files.
+
+- The full historical suite requires the original private cohorts, predictions and fitted binaries. A reproduction creates new fit artifacts for an equivalence check, so it cannot substitute its new binaries for the originals in hash-based assertions.
 
 
-The original 22-test acceptance remains historical. Current remediation commands, counts, exits and independent reproduction findings are recorded separately under `reports/mining/remediation/`.
+The original 22-test acceptance and the 35-test remediation run remain historical. Their receipts and the saved independent reproduction findings are under `reports/mining/remediation/`. The final synchronization preserved the original snapshots. Its per-file ledger records exact hashes for unchanged text across checkout line endings, the absence of the two ignored context files, and the reviewed documentation replacements. The published dataset, model code and experimental evidence still require exact bytes.

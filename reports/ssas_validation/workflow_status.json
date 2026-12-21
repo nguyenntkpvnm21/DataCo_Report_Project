@@ -3,16 +3,18 @@
   "architecture": "Natural Keys",
   "warehouse": "DataCoDW_NaturalKeys",
   "ssas_catalog": "DataCo_SSAS_NaturalKeys",
-  "working_document_snapshot": "Latest supplied export reviewed; Chapter 1.1-1.2 and updated report allocation already match the Natural Keys architecture.",
+  "working_document_snapshot": "December 21 export: assembled Chapters 1-7 reviewed separately from task text and drafts. See docs/Final_Submission_Checklist.md for export corrections.",
   "runtime_review": {
     "sql_query_attempted": true,
     "sql_results_available": false,
     "sql_limitation": "ODBC 17 encryption/security-package initialization failed before connection.",
     "ssas_query_attempted": true,
     "ssas_results_available": false,
-    "ssas_limitation": "Authentication failed before query execution.",
+    "ssas_limitation": "Windows security package had no credentials before query execution.",
     "etl_executed": false,
-    "cube_processed_or_deployed": false
+    "cube_processed_or_deployed": false,
+    "excel_refresh_verified": false,
+    "power_bi_independent_verification": "PARTIAL"
   },
   "business_questions": [
     {
@@ -22,10 +24,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "SAVED Q01-Q02; filtered refresh not independently verified",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q01_MDX.png",
-      "manual_image": "docs/images/Q01_SSAS_Manual.png"
+      "manual_image": "docs/images/Q01_SSAS_Manual.png",
+      "excel_image": "docs/images/Q01_Excel.png",
+      "power_bi_image": "docs/images/Q01_PowerBI.png"
     },
     {
       "question": "Q02",
@@ -34,10 +38,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "PARTIAL",
       "manual_limitation": "Sales values visible; Sales Contribution missing.",
-      "excel": "SAVED Q01-Q02; filtered refresh not independently verified",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q02_MDX.png",
-      "manual_image": "docs/images/Q02_SSAS_Manual.png"
+      "manual_image": "docs/images/Q02_SSAS_Manual.png",
+      "excel_image": "docs/images/Q02_Excel.png",
+      "power_bi_image": "docs/images/Q02_PowerBI.png"
     },
     {
       "question": "Q03",
@@ -46,10 +52,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "PARTIAL",
       "manual_limitation": "Unrestricted product list; Top 10 not demonstrated.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q03_MDX.png",
-      "manual_image": "docs/images/Q03_SSAS_Manual.png"
+      "manual_image": "docs/images/Q03_SSAS_Manual.png",
+      "excel_image": "docs/images/Q03_Excel.png",
+      "power_bi_image": "docs/images/Q03_PowerBI.png"
     },
     {
       "question": "Q04",
@@ -58,10 +66,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q04_MDX.png",
-      "manual_image": "docs/images/Q04_SSAS_Manual.png"
+      "manual_image": "docs/images/Q04_SSAS_Manual.png",
+      "excel_image": "docs/images/Q04_Excel.png",
+      "power_bi_image": "docs/images/Q04_PowerBI.png"
     },
     {
       "question": "Q05",
@@ -70,10 +80,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q05_MDX.png",
-      "manual_image": "docs/images/Q05_SSAS_Manual.png"
+      "manual_image": "docs/images/Q05_SSAS_Manual.png",
+      "excel_image": "docs/images/Q05_Excel.png",
+      "power_bi_image": "docs/images/Q05_PowerBI.png"
     },
     {
       "question": "Q06",
@@ -82,10 +94,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q06_MDX.png",
-      "manual_image": "docs/images/Q06_SSAS_Manual.png"
+      "manual_image": "docs/images/Q06_SSAS_Manual.png",
+      "excel_image": "docs/images/Q06_Excel.png",
+      "power_bi_image": "docs/images/Q06_PowerBI.png"
     },
     {
       "question": "Q07",
@@ -94,10 +108,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q07_MDX.png",
-      "manual_image": "docs/images/Q07_SSAS_Manual.png"
+      "manual_image": "docs/images/Q07_SSAS_Manual.png",
+      "excel_image": "docs/images/Q07_Excel.png",
+      "power_bi_image": "docs/images/Q07_PowerBI.png"
     },
     {
       "question": "Q08",
@@ -106,10 +122,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q08_MDX.png",
-      "manual_image": "docs/images/Q08_SSAS_Manual.png"
+      "manual_image": "docs/images/Q08_SSAS_Manual.png",
+      "excel_image": "docs/images/Q08_Excel.png",
+      "power_bi_image": "docs/images/Q08_PowerBI.png"
     },
     {
       "question": "Q09",
@@ -118,10 +136,12 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q09_MDX.png",
-      "manual_image": "docs/images/Q09_SSAS_Manual.png"
+      "manual_image": "docs/images/Q09_SSAS_Manual.png",
+      "excel_image": "docs/images/Q09_Excel.png",
+      "power_bi_image": "docs/images/Q09_PowerBI.png"
     },
     {
       "question": "Q10",
@@ -130,17 +150,19 @@
       "mdx": "PASS (static contract); saved displayed results available",
       "manual": "SAVED (visible results)",
       "manual_limitation": "Saved image reviewed; no fresh runtime or all-filter verification.",
-      "excel": "NOT STARTED (result)",
-      "power_bi": "NOT STARTED",
+      "excel": "PASS (cached values in reviewed scope); live refresh not verified",
+      "power_bi": "PASS (configuration and saved evidence); independent runtime PARTIAL",
       "mdx_image": "docs/images/Q10_MDX.png",
-      "manual_image": "docs/images/Q10_SSAS_Manual.png"
+      "manual_image": "docs/images/Q10_SSAS_Manual.png",
+      "excel_image": "docs/images/Q10_Excel.png",
+      "power_bi_image": "docs/images/Q10_PowerBI.png"
     }
   ],
-  "excel_status": "Q01-Q02 have cached connected results; Q03 prepared without results; Q04-Q10 pending",
-  "power_bi_status": "Not started",
+  "excel_status": "Ten connected PivotTables and ten saved screenshots; live refresh not verified",
+  "power_bi_status": "Three live-connected pages and sixteen saved screenshots; configuration and evidence accepted; independent runtime PARTIAL",
   "mining": {
     "owner": "Chau",
-    "status": "Classification selected; official experiment artifacts pending",
+    "status": "Official results and reproduction artifacts published; full refit documented by the producer",
     "algorithms": [
       "Logistic Regression",
       "Random Forest Classifier"

@@ -1,0 +1,1391 @@
+{
+  "tested_commit": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+  "reference_sha256": "fa522b1eeb69f07a6708c4547534cb1eefcb7a1fffb8032c05250813f1bb41c6",
+  "capture_file": "ssas_runtime.json",
+  "status_counts": {
+    "PASS": 75,
+    "PARTIAL": 14,
+    "FAIL": 1
+  },
+  "observations": [
+    {
+      "test_id": "SV-01-01",
+      "context_sha256": "1dde216840685f432afe61ac79a9821eebe96c3d2be8d9c4e2937975179c8acd",
+      "status": "PASS",
+      "expected": "180519",
+      "actual": "180519",
+      "absolute_delta": "0",
+      "capture": "C01",
+      "measure": "LineCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.UInt32"
+    },
+    {
+      "test_id": "SV-01-02",
+      "context_sha256": "090798b18f067086c663bc0946c21ef7e5965586e854a7d03e26a4314d67ab50",
+      "status": "PASS",
+      "expected": "65752",
+      "actual": "65752",
+      "absolute_delta": "0",
+      "capture": "C01",
+      "measure": "DistinctOrderId",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-01-03",
+      "context_sha256": "3de7c716f465c8de657a8bf2ec69e32f579a012b7396d65ed69830c9008e44bc",
+      "status": "PASS",
+      "expected": "384079",
+      "actual": "384079",
+      "absolute_delta": "0",
+      "capture": "C01",
+      "measure": "Quantity",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-01-04",
+      "context_sha256": "f0ca4399443f358229a912d5a5bf11922d227e85b6a77cde49e77da49da85f35",
+      "status": "PARTIAL",
+      "expected": "36784735.013379846",
+      "actual": "36784735.013380617",
+      "absolute_delta": "7.71E-7",
+      "capture": "C01",
+      "measure": "SalesBeforeDiscount",
+      "context": {},
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-01-05",
+      "context_sha256": "78c1b0e9823b65d8fcca90f00c7284f90fcb568c7516cd4c7d784cee318e2b87",
+      "status": "PARTIAL",
+      "expected": "3730378.402592569",
+      "actual": "3730378.4025924844",
+      "absolute_delta": "8.46E-8",
+      "capture": "C01",
+      "measure": "DiscountAmount",
+      "context": {},
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-01-06",
+      "context_sha256": "be46f1882050da06c02bb3ee159ef03f034c286370acecc2bc64b5d66e740c40",
+      "status": "PARTIAL",
+      "expected": "33054402.380216615",
+      "actual": "33054402.380216189",
+      "absolute_delta": "4.26E-7",
+      "capture": "C01",
+      "measure": "SalesAfterDiscount",
+      "context": {},
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-01-07",
+      "context_sha256": "c9b62ea649b04474ab2feafbc267779cb5e1652aa34c6fc0a9463c65318a3b7b",
+      "status": "PARTIAL",
+      "expected": "3966902.974050357",
+      "actual": "3966902.9740502862",
+      "absolute_delta": "7.08E-8",
+      "capture": "C01",
+      "measure": "ProfitAmount",
+      "context": {},
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-01-08",
+      "context_sha256": "9d91d6a826c54386b782257e67edefcb8fd1ec18817e7c5605875df1e7063769",
+      "status": "PASS",
+      "expected": "65752",
+      "actual": "65752",
+      "absolute_delta": "0",
+      "capture": "C01",
+      "measure": "OrderCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-02-01",
+      "context_sha256": "e1a562dc3c3d196d05e2c9cfa0c3743c4480cea67f562d319bf170adfa7541a7",
+      "status": "PARTIAL",
+      "expected": "35214429.653478296",
+      "actual": "35214429.653478056",
+      "absolute_delta": "2.40E-7",
+      "capture": "C02",
+      "measure": "SalesBeforeDiscount",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-02-02",
+      "context_sha256": "c844fd80a2b4f32b046989f2afa9ca0a6f488fa6453962c0bdf24f773e427f00",
+      "status": "PARTIAL",
+      "expected": "3569808.322443083",
+      "actual": "3569808.3224430769",
+      "absolute_delta": "6.1E-9",
+      "capture": "C02",
+      "measure": "DiscountAmount",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-02-03",
+      "context_sha256": "3691dd42f6728d5ec8d5779a377dc23b12fdc492d8d4c26f49689698f813ed79",
+      "status": "PARTIAL",
+      "expected": "31644665.075944044",
+      "actual": "31644665.075944092",
+      "absolute_delta": "4.8E-8",
+      "capture": "C02",
+      "measure": "SalesAfterDiscount",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-02-04",
+      "context_sha256": "d9883ee29ff4d3d328573c47883d25336e06e6caf7bcf650f5b63a8ef088845b",
+      "status": "PARTIAL",
+      "expected": "3806420.633869131",
+      "actual": "3806420.6338691344",
+      "absolute_delta": "3.4E-9",
+      "capture": "C02",
+      "measure": "ProfitAmount",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-02-05",
+      "context_sha256": "c16bd470a49b109a5e0ef1aa084b866c9d4e77bab1d6ae74f1a21ad6b0faec19",
+      "status": "PASS",
+      "expected": "62897",
+      "actual": "62897",
+      "absolute_delta": "0",
+      "capture": "C02",
+      "measure": "DistinctOrderId",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-02-06",
+      "context_sha256": "49f26efc5b61f17d8a6e29a901575cb12dd7219715447d12476bf3f58a32d648",
+      "status": "PASS",
+      "expected": "503.1188304043761069685358602",
+      "actual": "503.11883040437687",
+      "absolute_delta": "7.630314641398E-13",
+      "capture": "C02",
+      "measure": "AOV",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-01",
+      "context_sha256": "47f67a143567cc097ab8afa5e2ebe6454ead0932c64e3008f9ee2ecfe1da06f8",
+      "status": "PARTIAL",
+      "expected": "892168.549436225",
+      "actual": "892168.54943622043",
+      "absolute_delta": "4.57E-9",
+      "capture": "C03",
+      "measure": "SalesAfterDiscount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-02",
+      "context_sha256": "1ea76c91336063b22bdf08bd7ee417dd6d56d924101c03c7fce900ea6f24aa1e",
+      "status": "PARTIAL",
+      "expected": "113146.160261576",
+      "actual": "113146.16026157617",
+      "absolute_delta": "1.7E-10",
+      "capture": "C03",
+      "measure": "ProfitAmount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-03",
+      "context_sha256": "76ef90bf40dc69e39e7a4d6de22a54ec0fee365f84b074a27a41df01b3f0f2c6",
+      "status": "PASS",
+      "expected": "1685",
+      "actual": "1685",
+      "absolute_delta": "0",
+      "capture": "C03",
+      "measure": "DistinctOrderId",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-04",
+      "context_sha256": "2477101b74d6cdb3ba1762072dbe15f54d9ef87c9889f2f552977817cb84d15a",
+      "status": "PASS",
+      "expected": "1745",
+      "actual": "1745",
+      "absolute_delta": "0",
+      "capture": "C04",
+      "measure": "OrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-05",
+      "context_sha256": "d0dc2ad004531690c19526552b63a5c80d01e9668048443493f5f768cdbdc431",
+      "status": "PASS",
+      "expected": "1685",
+      "actual": "1685",
+      "absolute_delta": "0",
+      "capture": "C04",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-06",
+      "context_sha256": "2b8e8cc74228f352811b0640324db85c6932c1ffe40904a573ee2019da5199c8",
+      "status": "PASS",
+      "expected": "940",
+      "actual": "940",
+      "absolute_delta": "0",
+      "capture": "C04",
+      "measure": "LateOrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-07",
+      "context_sha256": "5c2fc54cdf9e36084ac3cd657978ab2565e0f99d54b3f6e1733a17a7e134d65c",
+      "status": "PASS",
+      "expected": "0.5578635014836795252225519288",
+      "actual": "0.55786350148367958",
+      "absolute_delta": "5.47774480712E-17",
+      "capture": "C04",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "order date (DateOrders)"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-08",
+      "context_sha256": "b28625a46c27fa994b25c6b4a84898bd2fcda80210ce802e3ed6be28f901574d",
+      "status": "PARTIAL",
+      "expected": "896972.599743865",
+      "actual": "896972.59974386054",
+      "absolute_delta": "4.46E-9",
+      "capture": "C05",
+      "measure": "SalesAfterDiscount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-09",
+      "context_sha256": "9228a355bc083abd43324454bc89364fbd9fa4f3240b6ca8f88e8079e5f6e098",
+      "status": "PARTIAL",
+      "expected": "108056.860272741",
+      "actual": "108056.86027274124",
+      "absolute_delta": "2.4E-10",
+      "capture": "C05",
+      "measure": "ProfitAmount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-03-10",
+      "context_sha256": "617f8a075dc79f82e14b4cc3ec2de0a4197e6a213501338f8c11ce6db4887d90",
+      "status": "PASS",
+      "expected": "1682",
+      "actual": "1682",
+      "absolute_delta": "0",
+      "capture": "C05",
+      "measure": "DistinctOrderId",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-11",
+      "context_sha256": "f334310d7241019711df4ac9ec35d78e905599501fb01f8ed5c41ee7015780a2",
+      "status": "PASS",
+      "expected": "1746",
+      "actual": "1746",
+      "absolute_delta": "0",
+      "capture": "C06",
+      "measure": "OrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-12",
+      "context_sha256": "8a5bdc5f9cd4b43ae55cd720b0425342e36964e90f52e61a3bc474b97d06a244",
+      "status": "PASS",
+      "expected": "1682",
+      "actual": "1682",
+      "absolute_delta": "0",
+      "capture": "C06",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-13",
+      "context_sha256": "114b4a309b32a64f10054beca9397936de7c4a9c53404e4c0dda517142e6bb3c",
+      "status": "PASS",
+      "expected": "938",
+      "actual": "938",
+      "absolute_delta": "0",
+      "capture": "C06",
+      "measure": "LateOrderCount",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-03-14",
+      "context_sha256": "0a56587bc0c0223813d1d8d5341aed6140a17063096b78f9d3e5dd8e12d3a840",
+      "status": "PASS",
+      "expected": "0.5576694411414982164090368609",
+      "actual": "0.55766944114149819",
+      "absolute_delta": "2.64090368609E-17",
+      "capture": "C06",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "date_month": "2017-01",
+        "date_role": "shipping date (DateOrders)"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-04-01",
+      "context_sha256": "a0f41500f6efc3c50fdeb75d9fe1933c8ef602dc47696db95f88df73d8a606a9",
+      "status": "PARTIAL",
+      "expected": "2483852.701568040",
+      "actual": "2483852.7015680908",
+      "absolute_delta": "5.08E-8",
+      "capture": "C07",
+      "measure": "SalesAfterDiscount",
+      "context": {
+        "Product Card Id": "403",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-04-02",
+      "context_sha256": "3555b71fb38b0b8b8b143050ef0d04f9feeb5d2b52e89b1fa7f7e0b34925763f",
+      "status": "PARTIAL",
+      "expected": "296711.090172701",
+      "actual": "296711.09017270122",
+      "absolute_delta": "2.2E-10",
+      "capture": "C07",
+      "measure": "ProfitAmount",
+      "context": {
+        "Product Card Id": "403",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "money",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-04-03",
+      "context_sha256": "81167d71e13b6d0060498a72258276d955f2fe2e1beda4d32a9752f522656609",
+      "status": "PASS",
+      "expected": "21263",
+      "actual": "21263",
+      "absolute_delta": "0",
+      "capture": "C07",
+      "measure": "Quantity",
+      "context": {
+        "Product Card Id": "403",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-04-04",
+      "context_sha256": "8607110c4d209ca1070539310e48edcd10e5ea53b4470d3be8473263dcdd5454",
+      "status": "PASS",
+      "expected": "17954",
+      "actual": "17954",
+      "absolute_delta": "0",
+      "capture": "C07",
+      "measure": "DistinctOrderId",
+      "context": {
+        "Product Card Id": "403",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-04-05",
+      "context_sha256": "fb90567bf948475c6549b44d529a8216d18d02272a9d0446e6c5c767eeb411c6",
+      "status": "FAIL",
+      "expected": "138.3453660225041773420964688",
+      "actual": "138.345366022507",
+      "absolute_delta": "2.8226579035312E-12",
+      "capture": "C07",
+      "measure": "AOV",
+      "context": {
+        "Product Card Id": "403",
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-04-06",
+      "context_sha256": "6859fa14decf5b87d1b2e2284dc32b0a90fd8ceaf474ccea7be785b440c0ed57",
+      "status": "PASS",
+      "expected": null,
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "absolute_delta": null,
+      "capture": "C08",
+      "measure": "DeliveryMeasuresUnderProduct",
+      "context": {
+        "Product Card Id": "403"
+      },
+      "reference_kind": "behavior",
+      "actual_type": null
+    },
+    {
+      "test_id": "SV-05-01",
+      "context_sha256": "44adcb49f6f1c5588eb81fe66e86b1649cd2f982d9906f5bd0cf0e386311eed5",
+      "status": "PASS",
+      "expected": "2323",
+      "actual": "2323",
+      "absolute_delta": "0",
+      "capture": "C09",
+      "measure": "OrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "East of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-02",
+      "context_sha256": "168e49d07f2f4040f24a798f96037e39e30d721ee6ff05d1b97e46dc6eb00c58",
+      "status": "PASS",
+      "expected": "2219",
+      "actual": "2219",
+      "absolute_delta": "0",
+      "capture": "C09",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "East of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-03",
+      "context_sha256": "f30d455e0211ab3dfdfd0f1a8a5ecad454ae1ff6d859c9019f26b7925b7b0a7b",
+      "status": "PASS",
+      "expected": "1276",
+      "actual": "1276",
+      "absolute_delta": "0",
+      "capture": "C09",
+      "measure": "LateOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "East of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-04",
+      "context_sha256": "5b307adb834c396dff09e14f7db75233a72416a0b2259ab4379f9338346c8de6",
+      "status": "PASS",
+      "expected": "0.5750337990085624155024785940",
+      "actual": "0.57503379900856244",
+      "absolute_delta": "2.44975214060E-17",
+      "capture": "C09",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "East of USA"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-05-05",
+      "context_sha256": "a79fe056466bde265a30da80c950172e7106b54fb97e96c1a19e854ee8e9940e",
+      "status": "PASS",
+      "expected": "1345",
+      "actual": "1345",
+      "absolute_delta": "0",
+      "capture": "C10",
+      "measure": "OrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "South of  USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-06",
+      "context_sha256": "ff018ea53377866ec7a3e5e1578999be2237cfa1b135d6a3077fa07d421bd668",
+      "status": "PASS",
+      "expected": "1280",
+      "actual": "1280",
+      "absolute_delta": "0",
+      "capture": "C10",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "South of  USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-07",
+      "context_sha256": "ed467209deaa092bf18e70c0434c81cbbd3f78ee80ffe7ae8250b98f05aeec5f",
+      "status": "PASS",
+      "expected": "753",
+      "actual": "753",
+      "absolute_delta": "0",
+      "capture": "C10",
+      "measure": "LateOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "South of  USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-08",
+      "context_sha256": "c7cb41e086f6fc3c2e42755c05857fe31f954f7c6d71b6f8d4d0325ce521645f",
+      "status": "PASS",
+      "expected": "0.58828125",
+      "actual": "0.58828125",
+      "absolute_delta": "0E-8",
+      "capture": "C10",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "South of  USA"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-05-09",
+      "context_sha256": "2f475a027d2060dfd40a57b65c6b5f0a05a3d3b0b934c351541a6694c905aadc",
+      "status": "PASS",
+      "expected": "1935",
+      "actual": "1935",
+      "absolute_delta": "0",
+      "capture": "C11",
+      "measure": "OrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "US Center"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-10",
+      "context_sha256": "368d589344802c2285e96d2518a1609779e411850cf675b465be33a199350960",
+      "status": "PASS",
+      "expected": "1852",
+      "actual": "1852",
+      "absolute_delta": "0",
+      "capture": "C11",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "US Center"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-11",
+      "context_sha256": "5778b7ae7f34e2152eb55efaa5edb45356a4e4eb649518ec1ba6c631bf458ff1",
+      "status": "PASS",
+      "expected": "1071",
+      "actual": "1071",
+      "absolute_delta": "0",
+      "capture": "C11",
+      "measure": "LateOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "US Center"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-12",
+      "context_sha256": "734a49a02ff86e27b301a3890a6306768f2b12ea7b6f23438a31d4664c432e44",
+      "status": "PASS",
+      "expected": "0.5782937365010799136069114471",
+      "actual": "0.57829373650108",
+      "absolute_delta": "8.63930885529E-17",
+      "capture": "C11",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "US Center"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-05-13",
+      "context_sha256": "4458df4375e4a22adfb409dc126c5792fcce82cf58f0eff13e1cb8b1c753b9b4",
+      "status": "PASS",
+      "expected": "2667",
+      "actual": "2667",
+      "absolute_delta": "0",
+      "capture": "C12",
+      "measure": "OrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "West of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-14",
+      "context_sha256": "c17231e2e4ed84caa6673ef91ddf2c6039a575e240ae42837235b747d99ed55b",
+      "status": "PASS",
+      "expected": "2536",
+      "actual": "2536",
+      "absolute_delta": "0",
+      "capture": "C12",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "West of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-15",
+      "context_sha256": "d42fba168761a2855380567bb65ac61d3978f08f021f93be9c67b7676617697b",
+      "status": "PASS",
+      "expected": "1451",
+      "actual": "1451",
+      "absolute_delta": "0",
+      "capture": "C12",
+      "measure": "LateOrderCount",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "West of USA"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-05-16",
+      "context_sha256": "d6d43cc550ec40281b092876d030784cc9ea268a6b3ffd03900dd268a7510d69",
+      "status": "PASS",
+      "expected": "0.5721608832807570977917981073",
+      "actual": "0.57216088328075709",
+      "absolute_delta": "7.7917981073E-18",
+      "capture": "C12",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Market": "USCA",
+        "Order Country": "Estados Unidos",
+        "Order Region": "West of USA"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-01",
+      "context_sha256": "ccfadebda6a240429afd46a1a3de1a24b0730fe4f66f602c9964519be4b9af79",
+      "status": "PASS",
+      "expected": "10079",
+      "actual": "10079",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "OrderCount",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-02",
+      "context_sha256": "aed4516ba72c995f33c573194fb4c92313f10a48d82f3dd00e8082ffc53cda04",
+      "status": "PASS",
+      "expected": "477",
+      "actual": "477",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "CanceledOrderCount",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-03",
+      "context_sha256": "fe12d0630ee2803f5c0c512b698ea20cfea3933ef189d982bd08d8ac4a6a5abd",
+      "status": "PASS",
+      "expected": "9602",
+      "actual": "9602",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-04",
+      "context_sha256": "2b5a6fbbe42ae87f06747a48f3478d7cc7dbfc96c621e4666751fc7c96322067",
+      "status": "PASS",
+      "expected": "9602",
+      "actual": "9602",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "LateOrderCount",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-05",
+      "context_sha256": "1e4da265de057fcc6932e627f05538b24834102c5b76ab9cedc568c14285cb9c",
+      "status": "PASS",
+      "expected": "1",
+      "actual": "1",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-06",
+      "context_sha256": "27e7bfea87912736d19f73655effb04179c70db3656c944084a4c6d4cbffe415",
+      "status": "PASS",
+      "expected": "2",
+      "actual": "2",
+      "absolute_delta": "0",
+      "capture": "C13",
+      "measure": "AverageActualShippingDays",
+      "context": {
+        "Shipping Mode": "First Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-07",
+      "context_sha256": "070e9632138289da0d57900f6560174ac6187abc76fb00444d7bcc3bd1ed0cf0",
+      "status": "PASS",
+      "expected": "3571",
+      "actual": "3571",
+      "absolute_delta": "0",
+      "capture": "C14",
+      "measure": "OrderCount",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-08",
+      "context_sha256": "7469f52c166e8628c95c1f5ee48830281ce58b27c39578a0a9cb995e4fce9648",
+      "status": "PASS",
+      "expected": "164",
+      "actual": "164",
+      "absolute_delta": "0",
+      "capture": "C14",
+      "measure": "CanceledOrderCount",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-09",
+      "context_sha256": "6204cc1400525bd160daa5904039fbd3965f342d50f615c991252ab3a74641b7",
+      "status": "PASS",
+      "expected": "3407",
+      "actual": "3407",
+      "absolute_delta": "0",
+      "capture": "C14",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-10",
+      "context_sha256": "f6bab05872de05a8e05717896a5b3339e5395e3aa642dbe3bd440759031336a5",
+      "status": "PASS",
+      "expected": "1648",
+      "actual": "1648",
+      "absolute_delta": "0",
+      "capture": "C14",
+      "measure": "LateOrderCount",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-11",
+      "context_sha256": "2e95ed9865b06487d19a8b10586dd40a70e0439c03c465735c41c6f3fc90118f",
+      "status": "PASS",
+      "expected": "0.4837100088054006457293806868",
+      "actual": "0.48371000880540066",
+      "absolute_delta": "1.42706193132E-17",
+      "capture": "C14",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-12",
+      "context_sha256": "7020b8cc7afdbb3fd8d2a45f27a15d4f52b1f223de44963477acd239dd4145db",
+      "status": "PASS",
+      "expected": "0.4837100088054006457293806868",
+      "actual": "0.48371000880540066",
+      "absolute_delta": "1.42706193132E-17",
+      "capture": "C14",
+      "measure": "AverageActualShippingDays",
+      "context": {
+        "Shipping Mode": "Same Day"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-13",
+      "context_sha256": "4608d08e8e5e8638a10872478317d572aa246995cbb6705ed4034c225d8eed2f",
+      "status": "PASS",
+      "expected": "12778",
+      "actual": "12778",
+      "absolute_delta": "0",
+      "capture": "C15",
+      "measure": "OrderCount",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-14",
+      "context_sha256": "c0793d48bfe8701458d7c78d0bdba0459ab055bcae9b49c7d623aeda8b7efdfb",
+      "status": "PASS",
+      "expected": "522",
+      "actual": "522",
+      "absolute_delta": "0",
+      "capture": "C15",
+      "measure": "CanceledOrderCount",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-15",
+      "context_sha256": "17c73ab96b0a542ee55fd3e24a99d12852b5222d85ce2a03f2d3dcb9aca16656",
+      "status": "PASS",
+      "expected": "12256",
+      "actual": "12256",
+      "absolute_delta": "0",
+      "capture": "C15",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-16",
+      "context_sha256": "be09097e7e71d626f8aea432a286413f937a3ebae364bb9c573c588a194998f9",
+      "status": "PASS",
+      "expected": "9803",
+      "actual": "9803",
+      "absolute_delta": "0",
+      "capture": "C15",
+      "measure": "LateOrderCount",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-17",
+      "context_sha256": "734b5b23b47452aca8b30f64124fcbef7c3f03bdf1231a75fbf87aa348291681",
+      "status": "PASS",
+      "expected": "0.7998531331592689295039164491",
+      "actual": "0.799853133159269",
+      "absolute_delta": "7.04960835509E-17",
+      "capture": "C15",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-18",
+      "context_sha256": "325c59ed1d2fd9e24b27e6191eeb38a9500e15494c073b9e0c8e50271e0e1aab",
+      "status": "PASS",
+      "expected": "4.002937336814621409921671018",
+      "actual": "4.0029373368146217",
+      "absolute_delta": "2.90078328982E-16",
+      "capture": "C15",
+      "measure": "AverageActualShippingDays",
+      "context": {
+        "Shipping Mode": "Second Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-19",
+      "context_sha256": "fb6fcbe4d599915029b74d537a1d8eb93ff17fa1936799d4ab51a3b31a058943",
+      "status": "PASS",
+      "expected": "39324",
+      "actual": "39324",
+      "absolute_delta": "0",
+      "capture": "C16",
+      "measure": "OrderCount",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-20",
+      "context_sha256": "848e2042a273aab2e1bf49a402976a44d222756060c2ddbdbb3df7ab0bbf770e",
+      "status": "PASS",
+      "expected": "1692",
+      "actual": "1692",
+      "absolute_delta": "0",
+      "capture": "C16",
+      "measure": "CanceledOrderCount",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-21",
+      "context_sha256": "cfc808ccfd17e849f3c13ee0715ae71a7b6d9cd2b8ba064075baebd60dd3e13b",
+      "status": "PASS",
+      "expected": "37632",
+      "actual": "37632",
+      "absolute_delta": "0",
+      "capture": "C16",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-22",
+      "context_sha256": "abdd943f66dc08e3d3c78a25c791dccdfdca81be74c04cde638acbc5ff1cda5e",
+      "status": "PASS",
+      "expected": "14995",
+      "actual": "14995",
+      "absolute_delta": "0",
+      "capture": "C16",
+      "measure": "LateOrderCount",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-23",
+      "context_sha256": "03335d1b8994a12f8dbe4a4ce15f9f7f716f936e90c043a1ad99addf2762b1dd",
+      "status": "PASS",
+      "expected": "0.3984640731292517006802721088",
+      "actual": "0.39846407312925169",
+      "absolute_delta": "1.06802721088E-17",
+      "capture": "C16",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-24",
+      "context_sha256": "dc506bcc49131f647b77f4dca5d87736bd95215906f72d19cf000b5223bf14f1",
+      "status": "PASS",
+      "expected": "3.994552508503401360544217687",
+      "actual": "3.9945525085034013",
+      "absolute_delta": "6.0544217687E-17",
+      "capture": "C16",
+      "measure": "AverageActualShippingDays",
+      "context": {
+        "Shipping Mode": "Standard Class"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-25",
+      "context_sha256": "9d91d6a826c54386b782257e67edefcb8fd1ec18817e7c5605875df1e7063769",
+      "status": "PASS",
+      "expected": "65752",
+      "actual": "65752",
+      "absolute_delta": "0",
+      "capture": "C17",
+      "measure": "OrderCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-26",
+      "context_sha256": "925f8b54476045ce94cd42a970e973c0bff1cb18e9722e69e22a5876ef5c8274",
+      "status": "PASS",
+      "expected": "2855",
+      "actual": "2855",
+      "absolute_delta": "0",
+      "capture": "C17",
+      "measure": "CanceledOrderCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-27",
+      "context_sha256": "65453222e84582990f3640e8de43964bc2105612ddb4178c0f12cb7ae0b2480e",
+      "status": "PASS",
+      "expected": "62897",
+      "actual": "62897",
+      "absolute_delta": "0",
+      "capture": "C17",
+      "measure": "EligibleOrderCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-28",
+      "context_sha256": "5039deebeb570676e07e6c351a286740716dd5e411b26bcd15c510272c8b06c0",
+      "status": "PASS",
+      "expected": "36048",
+      "actual": "36048",
+      "absolute_delta": "0",
+      "capture": "C17",
+      "measure": "LateOrderCount",
+      "context": {},
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-06-29",
+      "context_sha256": "533a33d8786dc70a3f801287b86bda2e1dc25202be9e56acdd63a55fd2fef669",
+      "status": "PASS",
+      "expected": "0.5731274941571140117970650428",
+      "actual": "0.57312749415711406",
+      "absolute_delta": "4.82029349572E-17",
+      "capture": "C17",
+      "measure": "LateDeliveryRate",
+      "context": {},
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-06-30",
+      "context_sha256": "ec29690d291fb6ab81e2c828478d0a9ec480594ee94ce65f52674ad31073e3c7",
+      "status": "PASS",
+      "expected": "3.501518355406458177655532060",
+      "actual": "3.5015183554064584",
+      "absolute_delta": "2.22344467940E-16",
+      "capture": "C17",
+      "measure": "AverageActualShippingDays",
+      "context": {},
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-01",
+      "context_sha256": "f7fb695e66dc8866d140d5e05fde15d1ab6c3ff42e6d361b7e7677f9c633523c",
+      "status": "PASS",
+      "expected": "0.1202863302466340106034017376",
+      "actual": "0.12028633024663393",
+      "absolute_delta": "8.06034017376E-17",
+      "capture": "C18",
+      "measure": "ProfitMargin",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-02",
+      "context_sha256": "49f26efc5b61f17d8a6e29a901575cb12dd7219715447d12476bf3f58a32d648",
+      "status": "PASS",
+      "expected": "503.1188304043761069685358602",
+      "actual": "503.11883040437687",
+      "absolute_delta": "7.630314641398E-13",
+      "capture": "C18",
+      "measure": "AOV",
+      "context": {
+        "exclude_shipping_canceled": true
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-03",
+      "context_sha256": "533a33d8786dc70a3f801287b86bda2e1dc25202be9e56acdd63a55fd2fef669",
+      "status": "PASS",
+      "expected": "0.5731274941571140117970650428",
+      "actual": "0.57312749415711406",
+      "absolute_delta": "4.82029349572E-17",
+      "capture": "C19",
+      "measure": "LateDeliveryRate",
+      "context": {},
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-04",
+      "context_sha256": "ec29690d291fb6ab81e2c828478d0a9ec480594ee94ce65f52674ad31073e3c7",
+      "status": "PASS",
+      "expected": "3.501518355406458177655532060",
+      "actual": "3.5015183554064584",
+      "absolute_delta": "2.22344467940E-16",
+      "capture": "C19",
+      "measure": "AverageActualShippingDays",
+      "context": {},
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-05",
+      "context_sha256": "b25a6e5bda2b9e742c87d56a8ca5fee19cdc487f12c97d0ed69eb42c0bc4138b",
+      "status": "PASS",
+      "expected": "0.04342073244920306606643143935",
+      "actual": "0.043420732449203067",
+      "absolute_delta": "9.3356856065E-19",
+      "capture": "C19",
+      "measure": "ShippingCancellationRate",
+      "context": {},
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    },
+    {
+      "test_id": "SV-07-06",
+      "context_sha256": "1540be753e1fdcfbaee117a9bee1ba7e3e4a5a293fa8d10766b2d9627ad37f2c",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "absolute_delta": "0",
+      "capture": "C20",
+      "measure": "EligibleOrderCount",
+      "context": {
+        "Delivery Status": "Shipping canceled"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-07-07",
+      "context_sha256": "4f4660c7bf6f1658918d06f81371e8376d5169b7e50a4f57770ad83f7518a2ce",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "absolute_delta": "0",
+      "capture": "C20",
+      "measure": "LateOrderCount",
+      "context": {
+        "Delivery Status": "Shipping canceled"
+      },
+      "reference_kind": "count",
+      "actual_type": "System.Int32"
+    },
+    {
+      "test_id": "SV-07-08",
+      "context_sha256": "c4d8a533daa5b149399202612124863240ce3b5b29a0fa600829f11f583c58dd",
+      "status": "PASS",
+      "expected": null,
+      "actual": null,
+      "absolute_delta": null,
+      "capture": "C20",
+      "measure": "LateDeliveryRate",
+      "context": {
+        "Delivery Status": "Shipping canceled"
+      },
+      "reference_kind": "ratio",
+      "actual_type": null
+    },
+    {
+      "test_id": "SV-07-09",
+      "context_sha256": "a3d7000457336b6560008613e065a3139d07a88c98491b4a2820b9cddd3c8949",
+      "status": "PASS",
+      "expected": null,
+      "actual": null,
+      "absolute_delta": null,
+      "capture": "C20",
+      "measure": "AverageActualShippingDays",
+      "context": {
+        "Delivery Status": "Shipping canceled"
+      },
+      "reference_kind": "ratio",
+      "actual_type": null
+    },
+    {
+      "test_id": "SV-07-10",
+      "context_sha256": "8ad0ca8896e8f8b601fdfc09fca3a6ebe141b031dd23089a2b927e73d33a0881",
+      "status": "PASS",
+      "expected": "1",
+      "actual": "1",
+      "absolute_delta": "0",
+      "capture": "C20",
+      "measure": "ShippingCancellationRate",
+      "context": {
+        "Delivery Status": "Shipping canceled"
+      },
+      "reference_kind": "ratio",
+      "actual_type": "System.Double"
+    }
+  ]
+}

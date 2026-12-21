@@ -59,9 +59,9 @@ Saved SQL evidence: docs/images/SSIS_FactOrderItem_DeliveryValidation.png. Corre
 
 ## Structural checks and limitations
 
-The exported schema statically defines eleven PKs, eleven FKs, zero IDENTITY columns and one LineCount CHECK. Actual enabled/trusted constraint state, orphan rows, current CSV-to-warehouse row equality and Natural Keys rerun stability require authenticated read-only database checks; they were not independently measured in this synchronization. SQL and SSAS authentication probes returned no result data. No earlier staging-only capture is substituted for these checks.
+The exported schema defines eleven PKs, eleven FKs, zero IDENTITY columns and one LineCount CHECK. The [21 December runtime capture](../reports/runtime_acceptance/2026-12-21/README.md) confirmed the project table counts, enablement and trust of the current FKs and CHECK, and the aggregate warehouse controls. All three packages passed `DTExec /Validate`. The review did not independently compare every warehouse row against the CSV or test Natural Keys rerun stability.
 
-Offline source labels have no hidden controls or edge whitespace. The package delimiter metadata is CRLF. Fresh database label-byte checks are provided in sql/15_Validate_NaturalKeys_ReadOnly.sql.
+Offline source labels have no hidden controls or edge whitespace. The package delimiter metadata is CRLF. The live SQL capture also confirmed the exact bytes of the four standard Shipping Mode labels.
 
 ## Historical staging implementation
 

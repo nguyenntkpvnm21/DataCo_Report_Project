@@ -1,0 +1,1634 @@
+{
+  "tested_commit": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+  "approval_status": "PROPOSED_NOT_APPLIED",
+  "baseline_sha256": "f26e46c9b6d959854831fd0e373e59ac3465ea3b8cac817a7be885dd7969d093",
+  "source_sha256": "9b1ec4caaedcfb08a2bcf26864ddb50893e49f1a98634a0bff9f25f03b153652",
+  "original_status_counts": {
+    "PASS": 75,
+    "PARTIAL": 14,
+    "FAIL": 1
+  },
+  "preview_counts": {
+    "original_PASS_unchanged": 75,
+    "numerical_match_and_display_match": 15
+  },
+  "unit_roundoff": "1.1102230246251565404236316680908203125E-16",
+  "absolute_ceiling": "0.001",
+  "evaluations": [
+    {
+      "test_id": "SV-01-01",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-01-02",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-01-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-01-04",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 180519,
+      "sum_abs": "36784735.013379846",
+      "source_money_field": "SalesBeforeDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "7.71E-7",
+      "tolerance": "0.000737230317321248509099577337451442782363024092248357311733274",
+      "uncapped_tolerance": "0.000737230317321248509099577337451442782363024092248357311733274"
+    },
+    {
+      "test_id": "SV-01-05",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 180519,
+      "sum_abs": "3730378.402592569",
+      "source_money_field": "DiscountAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "8.46E-8",
+      "tolerance": "0.0000747632965813490397909274608093730646568917414675883411822855",
+      "uncapped_tolerance": "0.0000747632965813490397909274608093730646568917414675883411822855"
+    },
+    {
+      "test_id": "SV-01-06",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 180519,
+      "sum_abs": "33054402.380216615",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "4.26E-7",
+      "tolerance": "0.000662467938039178700024271211225055537746880476931872967904597",
+      "uncapped_tolerance": "0.000662467938039178700024271211225055537746880476931872967904597"
+    },
+    {
+      "test_id": "SV-01-07",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 180519,
+      "sum_abs": "11733997.665587691",
+      "source_money_field": "ProfitAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "7.08E-8",
+      "tolerance": "0.000235169801258632608292132677268881456689239959407971180812816",
+      "uncapped_tolerance": "0.000235169801258632608292132677268881456689239959407971180812816"
+    },
+    {
+      "test_id": "SV-01-08",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-02-01",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 172765,
+      "sum_abs": "35214429.653478296",
+      "source_money_field": "SalesBeforeDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "2.40E-7",
+      "tolerance": "0.000675443718026694228231909795105404784327916041571837262629052",
+      "uncapped_tolerance": "0.000675443718026694228231909795105404784327916041571837262629052"
+    },
+    {
+      "test_id": "SV-02-02",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 172765,
+      "sum_abs": "3569808.322443083",
+      "source_money_field": "DiscountAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "6.1E-9",
+      "tolerance": "0.0000684720618701097152113467653242965854929488660351205368869624",
+      "uncapped_tolerance": "0.0000684720618701097152113467653242965854929488660351205368869624"
+    },
+    {
+      "test_id": "SV-02-03",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 172765,
+      "sum_abs": "31644665.075944044",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "4.8E-8",
+      "tolerance": "0.000606972495222392373716412610300251466836211427504579874301822",
+      "uncapped_tolerance": "0.000606972495222392373716412610300251466836211427504579874301822"
+    },
+    {
+      "test_id": "SV-02-04",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 172765,
+      "sum_abs": "11223206.985520543",
+      "source_money_field": "ProfitAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "3.4E-9",
+      "tolerance": "0.000215270976388918637561254767180608265098787353633908680621047",
+      "uncapped_tolerance": "0.000215270976388918637561254767180608265098787353633908680621047"
+    },
+    {
+      "test_id": "SV-02-05",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-02-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-01",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 5033,
+      "sum_abs": "892168.549436225",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "4.57E-9",
+      "tolerance": "4.98620753338004563878483156866235269012628775569441150012497E-7",
+      "uncapped_tolerance": "4.98620753338004563878483156866235269012628775569441150012497E-7"
+    },
+    {
+      "test_id": "SV-03-02",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 5033,
+      "sum_abs": "311641.219651920",
+      "source_money_field": "ProfitAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "1.7E-10",
+      "tolerance": "1.74171999015442453755735800736937510138181400101812857391449E-7",
+      "uncapped_tolerance": "1.74171999015442453755735800736937510138181400101812857391449E-7"
+    },
+    {
+      "test_id": "SV-03-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-04",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-05",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-07",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-08",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 5026,
+      "sum_abs": "896972.599743865",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "4.46E-9",
+      "tolerance": "5.00608583355313764767627567031148190654861805043920551826936E-7",
+      "uncapped_tolerance": "5.00608583355313764767627567031148190654861805043920551826936E-7"
+    },
+    {
+      "test_id": "SV-03-09",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 5026,
+      "sum_abs": "316394.999732661",
+      "source_money_field": "ProfitAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "2.4E-10",
+      "tolerance": "1.76582933126498368082127544386888834978059136268483919982366E-7",
+      "uncapped_tolerance": "1.76582933126498368082127544386888834978059136268483919982366E-7"
+    },
+    {
+      "test_id": "SV-03-10",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-11",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-12",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-13",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-03-14",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-04-01",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 21263,
+      "sum_abs": "2483852.70156804",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "5.08E-8",
+      "tolerance": "0.00000586382540815527552518815632462607656051188352774680420013520",
+      "uncapped_tolerance": "0.00000586382540815527552518815632462607656051188352774680420013520"
+    },
+    {
+      "test_id": "SV-04-02",
+      "original_status": "PARTIAL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 21263,
+      "sum_abs": "889927.229719225",
+      "source_money_field": "ProfitAmount",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "2.2E-10",
+      "tolerance": "0.00000210092083872062955548660262060288363074317393913982541804784",
+      "uncapped_tolerance": "0.00000210092083872062955548660262060288363074317393913982541804784"
+    },
+    {
+      "test_id": "SV-04-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-04-04",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-04-05",
+      "original_status": "FAIL",
+      "preview_outcome": "NUMERICAL_MATCH",
+      "input_rows": 21263,
+      "sum_abs": "2483852.70156804",
+      "source_money_field": "SalesAfterDiscount",
+      "exact_denominator": 17954,
+      "observed_ratio_reconstruction_delta": "6.795143143589172329285952990976941071627492E-15",
+      "exact_match": false,
+      "numerical_match": true,
+      "displayed_precision_match": true,
+      "absolute_delta": "2.8226579035312E-12",
+      "tolerance": "3.26633448493209712171250626604161176563538327593955612318649E-10",
+      "uncapped_tolerance": "3.26633448493209712171250626604161176563538327593955612318649E-10"
+    },
+    {
+      "test_id": "SV-04-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-01",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-02",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-04",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-05",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-07",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-08",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-09",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-10",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-11",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-12",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-13",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-14",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-15",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-05-16",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-01",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-02",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-04",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-05",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-07",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-08",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-09",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-10",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-11",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-12",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-13",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-14",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-15",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-16",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-17",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-18",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-19",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-20",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-21",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-22",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-23",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-24",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-25",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-26",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-27",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-28",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-29",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-06-30",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-01",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-02",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-03",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-04",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-05",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-06",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-07",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-08",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-09",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    },
+    {
+      "test_id": "SV-07-10",
+      "original_status": "PASS",
+      "preview_outcome": "ORIGINAL_CRITERION_UNCHANGED"
+    }
+  ],
+  "guard_checks": {
+    "over_budget_one_cent_above_cap_nonfinite_rejected": [
+      "SV-01-04",
+      "SV-01-05",
+      "SV-01-06",
+      "SV-01-07",
+      "SV-02-01",
+      "SV-02-02",
+      "SV-02-03",
+      "SV-02-04",
+      "SV-03-01",
+      "SV-03-02",
+      "SV-03-08",
+      "SV-03-09",
+      "SV-04-01",
+      "SV-04-02",
+      "SV-04-05"
+    ],
+    "same_display_but_outside_tolerance_rejected": {
+      "test_id": "SV-01-07",
+      "simulated_value": "3966902.973040357"
+    },
+    "one_order_difference_rejected": true,
+    "wrong_geography_ratio_rejected": true
+  },
+  "official_evaluation": {
+    "policy_status": "APPROVED_FOR_CAPTURE",
+    "approval_basis": "Project owner approved the proposed formula and the 19-file runtime evidence scope after the preview.",
+    "scope": "The archived 90 runtime observations. The generic comparator and historical workbook are outside this approval.",
+    "source_assessment": "ssas_90_original.json",
+    "source_assessment_sha256": "2defdb798ca4aa7a1f210d41912845b7cf8f878c76c4d532efd3fed25fc0fb82",
+    "applied_counts": {
+      "PASS_EXACT": 56,
+      "PASS_NUMERICAL_TOLERANCE": 34
+    },
+    "numerical_pass_breakdown": {
+      "approved Double sum bound": 14,
+      "existing ratio tolerance": 19,
+      "approved AOV propagation with exact denominator": 1
+    },
+    "failed": 0,
+    "guard_checks_rerun": 60,
+    "results": [
+      {
+        "test_id": "SV-01-01",
+        "context_sha256": "1dde216840685f432afe61ac79a9821eebe96c3d2be8d9c4e2937975179c8acd",
+        "capture": "C01",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-01-02",
+        "context_sha256": "090798b18f067086c663bc0946c21ef7e5965586e854a7d03e26a4314d67ab50",
+        "capture": "C01",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-01-03",
+        "context_sha256": "3de7c716f465c8de657a8bf2ec69e32f579a012b7396d65ed69830c9008e44bc",
+        "capture": "C01",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-01-04",
+        "context_sha256": "f0ca4399443f358229a912d5a5bf11922d227e85b6a77cde49e77da49da85f35",
+        "capture": "C01",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "7.71E-7",
+        "absolute_tolerance": "0.000737230317321248509099577337451442782363024092248357311733274"
+      },
+      {
+        "test_id": "SV-01-05",
+        "context_sha256": "78c1b0e9823b65d8fcca90f00c7284f90fcb568c7516cd4c7d784cee318e2b87",
+        "capture": "C01",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "8.46E-8",
+        "absolute_tolerance": "0.0000747632965813490397909274608093730646568917414675883411822855"
+      },
+      {
+        "test_id": "SV-01-06",
+        "context_sha256": "be46f1882050da06c02bb3ee159ef03f034c286370acecc2bc64b5d66e740c40",
+        "capture": "C01",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "4.26E-7",
+        "absolute_tolerance": "0.000662467938039178700024271211225055537746880476931872967904597"
+      },
+      {
+        "test_id": "SV-01-07",
+        "context_sha256": "c9b62ea649b04474ab2feafbc267779cb5e1652aa34c6fc0a9463c65318a3b7b",
+        "capture": "C01",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "7.08E-8",
+        "absolute_tolerance": "0.000235169801258632608292132677268881456689239959407971180812816"
+      },
+      {
+        "test_id": "SV-01-08",
+        "context_sha256": "9d91d6a826c54386b782257e67edefcb8fd1ec18817e7c5605875df1e7063769",
+        "capture": "C01",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-02-01",
+        "context_sha256": "e1a562dc3c3d196d05e2c9cfa0c3743c4480cea67f562d319bf170adfa7541a7",
+        "capture": "C02",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "2.40E-7",
+        "absolute_tolerance": "0.000675443718026694228231909795105404784327916041571837262629052"
+      },
+      {
+        "test_id": "SV-02-02",
+        "context_sha256": "c844fd80a2b4f32b046989f2afa9ca0a6f488fa6453962c0bdf24f773e427f00",
+        "capture": "C02",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "6.1E-9",
+        "absolute_tolerance": "0.0000684720618701097152113467653242965854929488660351205368869624"
+      },
+      {
+        "test_id": "SV-02-03",
+        "context_sha256": "3691dd42f6728d5ec8d5779a377dc23b12fdc492d8d4c26f49689698f813ed79",
+        "capture": "C02",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "4.8E-8",
+        "absolute_tolerance": "0.000606972495222392373716412610300251466836211427504579874301822"
+      },
+      {
+        "test_id": "SV-02-04",
+        "context_sha256": "d9883ee29ff4d3d328573c47883d25336e06e6caf7bcf650f5b63a8ef088845b",
+        "capture": "C02",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "3.4E-9",
+        "absolute_tolerance": "0.000215270976388918637561254767180608265098787353633908680621047"
+      },
+      {
+        "test_id": "SV-02-05",
+        "context_sha256": "c16bd470a49b109a5e0ef1aa084b866c9d4e77bab1d6ae74f1a21ad6b0faec19",
+        "capture": "C02",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-02-06",
+        "context_sha256": "49f26efc5b61f17d8a6e29a901575cb12dd7219715447d12476bf3f58a32d648",
+        "capture": "C02",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "7.630314641398E-13",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-03-01",
+        "context_sha256": "47f67a143567cc097ab8afa5e2ebe6454ead0932c64e3008f9ee2ecfe1da06f8",
+        "capture": "C03",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "4.57E-9",
+        "absolute_tolerance": "4.98620753338004563878483156866235269012628775569441150012497E-7"
+      },
+      {
+        "test_id": "SV-03-02",
+        "context_sha256": "1ea76c91336063b22bdf08bd7ee417dd6d56d924101c03c7fce900ea6f24aa1e",
+        "capture": "C03",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "1.7E-10",
+        "absolute_tolerance": "1.74171999015442453755735800736937510138181400101812857391449E-7"
+      },
+      {
+        "test_id": "SV-03-03",
+        "context_sha256": "76ef90bf40dc69e39e7a4d6de22a54ec0fee365f84b074a27a41df01b3f0f2c6",
+        "capture": "C03",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-04",
+        "context_sha256": "2477101b74d6cdb3ba1762072dbe15f54d9ef87c9889f2f552977817cb84d15a",
+        "capture": "C04",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-05",
+        "context_sha256": "d0dc2ad004531690c19526552b63a5c80d01e9668048443493f5f768cdbdc431",
+        "capture": "C04",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-06",
+        "context_sha256": "2b8e8cc74228f352811b0640324db85c6932c1ffe40904a573ee2019da5199c8",
+        "capture": "C04",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-07",
+        "context_sha256": "5c2fc54cdf9e36084ac3cd657978ab2565e0f99d54b3f6e1733a17a7e134d65c",
+        "capture": "C04",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "5.47774480712E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-03-08",
+        "context_sha256": "b28625a46c27fa994b25c6b4a84898bd2fcda80210ce802e3ed6be28f901574d",
+        "capture": "C05",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "4.46E-9",
+        "absolute_tolerance": "5.00608583355313764767627567031148190654861805043920551826936E-7"
+      },
+      {
+        "test_id": "SV-03-09",
+        "context_sha256": "9228a355bc083abd43324454bc89364fbd9fa4f3240b6ca8f88e8079e5f6e098",
+        "capture": "C05",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "2.4E-10",
+        "absolute_tolerance": "1.76582933126498368082127544386888834978059136268483919982366E-7"
+      },
+      {
+        "test_id": "SV-03-10",
+        "context_sha256": "617f8a075dc79f82e14b4cc3ec2de0a4197e6a213501338f8c11ce6db4887d90",
+        "capture": "C05",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-11",
+        "context_sha256": "f334310d7241019711df4ac9ec35d78e905599501fb01f8ed5c41ee7015780a2",
+        "capture": "C06",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-12",
+        "context_sha256": "8a5bdc5f9cd4b43ae55cd720b0425342e36964e90f52e61a3bc474b97d06a244",
+        "capture": "C06",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-13",
+        "context_sha256": "114b4a309b32a64f10054beca9397936de7c4a9c53404e4c0dda517142e6bb3c",
+        "capture": "C06",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-03-14",
+        "context_sha256": "0a56587bc0c0223813d1d8d5341aed6140a17063096b78f9d3e5dd8e12d3a840",
+        "capture": "C06",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "2.64090368609E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-04-01",
+        "context_sha256": "a0f41500f6efc3c50fdeb75d9fe1933c8ef602dc47696db95f88df73d8a606a9",
+        "capture": "C07",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "5.08E-8",
+        "absolute_tolerance": "0.00000586382540815527552518815632462607656051188352774680420013520"
+      },
+      {
+        "test_id": "SV-04-02",
+        "context_sha256": "3555b71fb38b0b8b8b143050ef0d04f9feeb5d2b52e89b1fa7f7e0b34925763f",
+        "capture": "C07",
+        "original_status": "PARTIAL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved Double sum bound",
+        "absolute_delta": "2.2E-10",
+        "absolute_tolerance": "0.00000210092083872062955548660262060288363074317393913982541804784"
+      },
+      {
+        "test_id": "SV-04-03",
+        "context_sha256": "81167d71e13b6d0060498a72258276d955f2fe2e1beda4d32a9752f522656609",
+        "capture": "C07",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-04-04",
+        "context_sha256": "8607110c4d209ca1070539310e48edcd10e5ea53b4470d3be8473263dcdd5454",
+        "capture": "C07",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-04-05",
+        "context_sha256": "fb90567bf948475c6549b44d529a8216d18d02272a9d0446e6c5c767eeb411c6",
+        "capture": "C07",
+        "original_status": "FAIL",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "approved AOV propagation with exact denominator",
+        "absolute_delta": "2.8226579035312E-12",
+        "absolute_tolerance": "3.26633448493209712171250626604161176563538327593955612318649E-10"
+      },
+      {
+        "test_id": "SV-04-06",
+        "context_sha256": "6859fa14decf5b87d1b2e2284dc32b0a90fd8ceaf474ccea7be785b440c0ed57",
+        "capture": "C08",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "required unrelated-measure blanks",
+        "absolute_delta": null,
+        "absolute_tolerance": null
+      },
+      {
+        "test_id": "SV-05-01",
+        "context_sha256": "44adcb49f6f1c5588eb81fe66e86b1649cd2f982d9906f5bd0cf0e386311eed5",
+        "capture": "C09",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-02",
+        "context_sha256": "168e49d07f2f4040f24a798f96037e39e30d721ee6ff05d1b97e46dc6eb00c58",
+        "capture": "C09",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-03",
+        "context_sha256": "f30d455e0211ab3dfdfd0f1a8a5ecad454ae1ff6d859c9019f26b7925b7b0a7b",
+        "capture": "C09",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-04",
+        "context_sha256": "5b307adb834c396dff09e14f7db75233a72416a0b2259ab4379f9338346c8de6",
+        "capture": "C09",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "2.44975214060E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-05-05",
+        "context_sha256": "a79fe056466bde265a30da80c950172e7106b54fb97e96c1a19e854ee8e9940e",
+        "capture": "C10",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-06",
+        "context_sha256": "ff018ea53377866ec7a3e5e1578999be2237cfa1b135d6a3077fa07d421bd668",
+        "capture": "C10",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-07",
+        "context_sha256": "ed467209deaa092bf18e70c0434c81cbbd3f78ee80ffe7ae8250b98f05aeec5f",
+        "capture": "C10",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-08",
+        "context_sha256": "c7cb41e086f6fc3c2e42755c05857fe31f954f7c6d71b6f8d4d0325ce521645f",
+        "capture": "C10",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "0E-8",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-05-09",
+        "context_sha256": "2f475a027d2060dfd40a57b65c6b5f0a05a3d3b0b934c351541a6694c905aadc",
+        "capture": "C11",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-10",
+        "context_sha256": "368d589344802c2285e96d2518a1609779e411850cf675b465be33a199350960",
+        "capture": "C11",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-11",
+        "context_sha256": "5778b7ae7f34e2152eb55efaa5edb45356a4e4eb649518ec1ba6c631bf458ff1",
+        "capture": "C11",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-12",
+        "context_sha256": "734a49a02ff86e27b301a3890a6306768f2b12ea7b6f23438a31d4664c432e44",
+        "capture": "C11",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "8.63930885529E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-05-13",
+        "context_sha256": "4458df4375e4a22adfb409dc126c5792fcce82cf58f0eff13e1cb8b1c753b9b4",
+        "capture": "C12",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-14",
+        "context_sha256": "c17231e2e4ed84caa6673ef91ddf2c6039a575e240ae42837235b747d99ed55b",
+        "capture": "C12",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-15",
+        "context_sha256": "d42fba168761a2855380567bb65ac61d3978f08f021f93be9c67b7676617697b",
+        "capture": "C12",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-05-16",
+        "context_sha256": "d6d43cc550ec40281b092876d030784cc9ea268a6b3ffd03900dd268a7510d69",
+        "capture": "C12",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "7.7917981073E-18",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-01",
+        "context_sha256": "ccfadebda6a240429afd46a1a3de1a24b0730fe4f66f602c9964519be4b9af79",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-02",
+        "context_sha256": "aed4516ba72c995f33c573194fb4c92313f10a48d82f3dd00e8082ffc53cda04",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-03",
+        "context_sha256": "fe12d0630ee2803f5c0c512b698ea20cfea3933ef189d982bd08d8ac4a6a5abd",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-04",
+        "context_sha256": "2b5a6fbbe42ae87f06747a48f3478d7cc7dbfc96c621e4666751fc7c96322067",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-05",
+        "context_sha256": "1e4da265de057fcc6932e627f05538b24834102c5b76ab9cedc568c14285cb9c",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "0",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-06",
+        "context_sha256": "27e7bfea87912736d19f73655effb04179c70db3656c944084a4c6d4cbffe415",
+        "capture": "C13",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "0",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-07",
+        "context_sha256": "070e9632138289da0d57900f6560174ac6187abc76fb00444d7bcc3bd1ed0cf0",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-08",
+        "context_sha256": "7469f52c166e8628c95c1f5ee48830281ce58b27c39578a0a9cb995e4fce9648",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-09",
+        "context_sha256": "6204cc1400525bd160daa5904039fbd3965f342d50f615c991252ab3a74641b7",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-10",
+        "context_sha256": "f6bab05872de05a8e05717896a5b3339e5395e3aa642dbe3bd440759031336a5",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-11",
+        "context_sha256": "2e95ed9865b06487d19a8b10586dd40a70e0439c03c465735c41c6f3fc90118f",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "1.42706193132E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-12",
+        "context_sha256": "7020b8cc7afdbb3fd8d2a45f27a15d4f52b1f223de44963477acd239dd4145db",
+        "capture": "C14",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "1.42706193132E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-13",
+        "context_sha256": "4608d08e8e5e8638a10872478317d572aa246995cbb6705ed4034c225d8eed2f",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-14",
+        "context_sha256": "c0793d48bfe8701458d7c78d0bdba0459ab055bcae9b49c7d623aeda8b7efdfb",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-15",
+        "context_sha256": "17c73ab96b0a542ee55fd3e24a99d12852b5222d85ce2a03f2d3dcb9aca16656",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-16",
+        "context_sha256": "be09097e7e71d626f8aea432a286413f937a3ebae364bb9c573c588a194998f9",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-17",
+        "context_sha256": "734b5b23b47452aca8b30f64124fcbef7c3f03bdf1231a75fbf87aa348291681",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "7.04960835509E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-18",
+        "context_sha256": "325c59ed1d2fd9e24b27e6191eeb38a9500e15494c073b9e0c8e50271e0e1aab",
+        "capture": "C15",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "2.90078328982E-16",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-19",
+        "context_sha256": "fb6fcbe4d599915029b74d537a1d8eb93ff17fa1936799d4ab51a3b31a058943",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-20",
+        "context_sha256": "848e2042a273aab2e1bf49a402976a44d222756060c2ddbdbb3df7ab0bbf770e",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-21",
+        "context_sha256": "cfc808ccfd17e849f3c13ee0715ae71a7b6d9cd2b8ba064075baebd60dd3e13b",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-22",
+        "context_sha256": "abdd943f66dc08e3d3c78a25c791dccdfdca81be74c04cde638acbc5ff1cda5e",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-23",
+        "context_sha256": "03335d1b8994a12f8dbe4a4ce15f9f7f716f936e90c043a1ad99addf2762b1dd",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "1.06802721088E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-24",
+        "context_sha256": "dc506bcc49131f647b77f4dca5d87736bd95215906f72d19cf000b5223bf14f1",
+        "capture": "C16",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "6.0544217687E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-25",
+        "context_sha256": "9d91d6a826c54386b782257e67edefcb8fd1ec18817e7c5605875df1e7063769",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-26",
+        "context_sha256": "925f8b54476045ce94cd42a970e973c0bff1cb18e9722e69e22a5876ef5c8274",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-27",
+        "context_sha256": "65453222e84582990f3640e8de43964bc2105612ddb4178c0f12cb7ae0b2480e",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-28",
+        "context_sha256": "5039deebeb570676e07e6c351a286740716dd5e411b26bcd15c510272c8b06c0",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-06-29",
+        "context_sha256": "533a33d8786dc70a3f801287b86bda2e1dc25202be9e56acdd63a55fd2fef669",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "4.82029349572E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-06-30",
+        "context_sha256": "ec29690d291fb6ab81e2c828478d0a9ec480594ee94ce65f52674ad31073e3c7",
+        "capture": "C17",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "2.22344467940E-16",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-01",
+        "context_sha256": "f7fb695e66dc8866d140d5e05fde15d1ab6c3ff42e6d361b7e7677f9c633523c",
+        "capture": "C18",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "8.06034017376E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-02",
+        "context_sha256": "49f26efc5b61f17d8a6e29a901575cb12dd7219715447d12476bf3f58a32d648",
+        "capture": "C18",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "7.630314641398E-13",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-03",
+        "context_sha256": "533a33d8786dc70a3f801287b86bda2e1dc25202be9e56acdd63a55fd2fef669",
+        "capture": "C19",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "4.82029349572E-17",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-04",
+        "context_sha256": "ec29690d291fb6ab81e2c828478d0a9ec480594ee94ce65f52674ad31073e3c7",
+        "capture": "C19",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "2.22344467940E-16",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-05",
+        "context_sha256": "b25a6e5bda2b9e742c87d56a8ca5fee19cdc487f12c97d0ed69eb42c0bc4138b",
+        "capture": "C19",
+        "original_status": "PASS",
+        "status": "PASS_NUMERICAL_TOLERANCE",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "9.3356856065E-19",
+        "absolute_tolerance": "1E-12"
+      },
+      {
+        "test_id": "SV-07-06",
+        "context_sha256": "1540be753e1fdcfbaee117a9bee1ba7e3e4a5a293fa8d10766b2d9627ad37f2c",
+        "capture": "C20",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-07-07",
+        "context_sha256": "4f4660c7bf6f1658918d06f81371e8376d5169b7e50a4f57770ad83f7518a2ce",
+        "capture": "C20",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "exact integer/count",
+        "absolute_delta": "0",
+        "absolute_tolerance": "0"
+      },
+      {
+        "test_id": "SV-07-08",
+        "context_sha256": "c4d8a533daa5b149399202612124863240ce3b5b29a0fa600829f11f583c58dd",
+        "capture": "C20",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "required blank",
+        "absolute_delta": null,
+        "absolute_tolerance": null
+      },
+      {
+        "test_id": "SV-07-09",
+        "context_sha256": "a3d7000457336b6560008613e065a3139d07a88c98491b4a2820b9cddd3c8949",
+        "capture": "C20",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "required blank",
+        "absolute_delta": null,
+        "absolute_tolerance": null
+      },
+      {
+        "test_id": "SV-07-10",
+        "context_sha256": "8ad0ca8896e8f8b601fdfc09fca3a6ebe141b031dd23089a2b927e73d33a0881",
+        "capture": "C20",
+        "original_status": "PASS",
+        "status": "PASS_EXACT",
+        "basis": "existing ratio tolerance",
+        "absolute_delta": "0",
+        "absolute_tolerance": "1E-12"
+      }
+    ],
+    "source_assessment_hash_encoding": "git_lf"
+  },
+  "approved_post_snapshot_change": {
+    "historical_checkout": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+    "scope_basis": "Project owner approved this exact 19-file runtime acceptance update after the Mining snapshot.",
+    "approved_manifest": [
+      "README.md",
+      "analysis/mdx/README.md",
+      "docs/DataCo_Dashboard_Mapping.md",
+      "docs/DataCo_Excel_Pivot_Guide.md",
+      "docs/DataCo_SSAS_Review.md",
+      "docs/Final_Submission_Checklist.md",
+      "docs/Project_Status.md",
+      "docs/Repository_Artifacts.md",
+      "docs/SSAS_Run_Guide.md",
+      "docs/SSAS_Validation_Notes.md",
+      "docs/SSIS_Validation_Results.md",
+      "reports/runtime_acceptance/2026-12-21/README.md",
+      "reports/runtime_acceptance/2026-12-21/SSAS_Tolerance_Proposal.md",
+      "reports/runtime_acceptance/2026-12-21/excel_powerbi_runtime.json",
+      "reports/runtime_acceptance/2026-12-21/sql_ssis_runtime.json",
+      "reports/runtime_acceptance/2026-12-21/ssas_90_original.json",
+      "reports/runtime_acceptance/2026-12-21/ssas_90_preview.json",
+      "reports/runtime_acceptance/2026-12-21/ssas_runtime.json",
+      "reports/ssas_validation/workflow_status.json"
+    ],
+    "historical_hash_divergences": [
+      {
+        "path": "README.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "0093e972ac7594a6066ad2fdd390838bf44abbe88407290bc42315b5d6555ac0",
+        "approved_current_sha256": "b0872b19d56bc696e53827078b7ef2db1fea4e0e8e77b4f87c1088f1cd6020fb"
+      },
+      {
+        "path": "docs/DataCo_Dashboard_Mapping.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "30ef625bc81299f4ad24a6b0a2bdcfa030a5db1fcfe53685e62b09a2a0b282a3",
+        "approved_current_sha256": "5fc6f5e36bd2e37cc8049776d3006b6dadff1260cc23610d6befb34f9d2359d6"
+      },
+      {
+        "path": "docs/DataCo_Excel_Pivot_Guide.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "4fad5df2db1708f761a4283e70978e6061b0a51693c20ef17e42efe03e94b7ff",
+        "approved_current_sha256": "cab6ace38b96119ef42e7da87abe4fd4fea94582d68d9845d0fa562f2211d757"
+      },
+      {
+        "path": "docs/DataCo_SSAS_Review.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "4f3e0aeaf9749e9f3afcb0d05d940294f10029889edb4fbff0378f03ca116edd",
+        "approved_current_sha256": "8d2253cec9f9adeaa6a5d9432a8a51c9a8867ced21624355067a179b61a836fb"
+      },
+      {
+        "path": "docs/SSAS_Run_Guide.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "1583d3b559a525f608afc899235243a1ed4356e0e7957098b347af67b41c197a",
+        "approved_current_sha256": "a11f90a576e1dcab59816250855fb0008b764fd101da4266da62091cb9210bea"
+      },
+      {
+        "path": "docs/SSAS_Validation_Notes.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "00e6f133416443efca8f4ed1a1d735c72e14e558c4b8f39424f6b00ffd1f385c",
+        "approved_current_sha256": "d42a0ffdce51671035525534e7cf8a0811c8ca854bc56848d3b0249a3a99f1e8"
+      },
+      {
+        "path": "docs/SSIS_Validation_Results.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "86246c1a029af381c7cfc4a1a218663b64c402214248f1be8ffa5d5bb20e77f4",
+        "approved_current_sha256": "e8a602dd621cd8e0cb19342e485436a4d48faefa09dbce3346e73e405a30f1bb"
+      },
+      {
+        "path": "reports/ssas_validation/workflow_status.json",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "2ff5eda6e543f66a186a1b3c35cf491f05ebda38807ce549a538846fca4ade40",
+        "approved_current_sha256": "f646fb2ee8737854b87d5c4b513ca648dc00e9b10f675c4b3af421b37ba62c02"
+      },
+      {
+        "path": "analysis/mdx/README.md",
+        "normalization": "git_lf",
+        "historical_accepted_sha256": "af7c0c4f3ee8f9bf9edf6b45f8b848e4c9fbbb5c0655b195e0470af013d8c235",
+        "approved_current_sha256": "a6657653a7ed8de695b19c851a78240b6107ae60beeb9ce8c96bb26d353e7074"
+      }
+    ],
+    "verification_boundary": "Historical snapshot preservation is evaluated at the pinned checkout. Current documents are evaluated against the approved manifest and runtime artifacts. Original Mining hashes and history remain intact."
+  }
+}

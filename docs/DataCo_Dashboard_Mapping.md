@@ -1,6 +1,6 @@
 # Power BI Dashboard Mapping
 
-Nguyen owns all ten questions and Chapter 5. `powerbi/DataCo_Business_Analysis.pbix` uses Live Connection to `DataCo_SSAS_NaturalKeys` / `DataCo`. Configuration and saved evidence are accepted. Independent runtime verification remains PARTIAL.
+Nguyen owns all ten questions and Chapter 5. `powerbi/DataCo_Business_Analysis.pbix` uses Live Connection to `DataCo_SSAS_NaturalKeys` / `DataCo`. All five Power BI runtime tests passed on a temporary copy in the [21 December review](../reports/runtime_acceptance/2026-12-21/README.md), including 17 qualifying Regions when filtering Q08 to 2016 and Central Africa's 14.24% contribution when filtering Q02 to Africa.
 
 | Page | Questions |
 | --- | --- |

@@ -1,0 +1,937 @@
+{
+  "tested_commit": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+  "sql": [
+    {
+      "utc": "2026-12-21T12:36:25.0767998Z",
+      "database": "DataCoDW_NaturalKeys",
+      "sha256": "1638883B1FE42C0330975B582AE99CF21E887D450397FF870CE82E5D9C08EDE3",
+      "sets": [
+        {
+          "columns": [
+            "DatabaseName"
+          ],
+          "rows": [
+            {
+              "DatabaseName": "DataCoDW_NaturalKeys"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "ItemRows",
+            "DistinctItems",
+            "DistinctOrders"
+          ],
+          "rows": [
+            {
+              "ItemRows": "180519",
+              "DistinctItems": "180519",
+              "DistinctOrders": "65752"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "ConstraintType",
+            "name",
+            "is_disabled",
+            "is_not_trusted"
+          ],
+          "rows": [
+            {
+              "ConstraintType": "FK",
+              "name": "FK_DimCategory_Department",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_DimProduct_Category",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_OrderDate",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_ShippingDate",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_Customer",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_Product",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_Destination",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_ShippingMode",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_TransactionType",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_OrderStatus",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "FK",
+              "name": "FK_FactOrderItem_DeliveryStatus",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            },
+            {
+              "ConstraintType": "CHECK",
+              "name": "CK_FactOrderItem_LineCount",
+              "is_disabled": "False",
+              "is_not_trusted": "False"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            {
+              "name": "instance_id"
+            },
+            {
+              "name": "log_id"
+            },
+            {
+              "name": "diagram_id"
+            },
+            {
+              "name": "queuing_order"
+            },
+            {
+              "name": "queuing_order"
+            },
+            {
+              "name": "queuing_order"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "ShippingMode",
+            "Bytes",
+            "UTF16Hex"
+          ],
+          "rows": [
+            {
+              "ShippingMode": "First Class",
+              "Bytes": "22",
+              "UTF16Hex": "46006900720073007400200043006C00610073007300"
+            },
+            {
+              "ShippingMode": "Same Day",
+              "Bytes": "16",
+              "UTF16Hex": "530061006D0065002000440061007900"
+            },
+            {
+              "ShippingMode": "Second Class",
+              "Bytes": "24",
+              "UTF16Hex": "5300650063006F006E006400200043006C00610073007300"
+            },
+            {
+              "ShippingMode": "Standard Class",
+              "Bytes": "28",
+              "UTF16Hex": "5300740061006E006400610072006400200043006C00610073007300"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "180519",
+              "DistinctOrderId": "65752",
+              "Quantity": "384079",
+              "SalesBeforeDiscount": "36784735.013379846",
+              "DiscountAmount": "3730378.402592569",
+              "SalesAfterDiscount": "33054402.380216615",
+              "ProfitAmount": "3966902.974050357"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "65752",
+              "CanceledOrderCount": "2855",
+              "EligibleOrderCount": "62897",
+              "LateOrderCount": "36048",
+              "EligibleActualShippingDays": "220235"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "172765",
+              "DistinctOrderId": "62897",
+              "Quantity": "367591",
+              "SalesBeforeDiscount": "35214429.653478296",
+              "DiscountAmount": "3569808.322443083",
+              "SalesAfterDiscount": "31644665.075944044",
+              "ProfitAmount": "3806420.633869131"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "5033",
+              "DistinctOrderId": "1685",
+              "Quantity": "11175",
+              "SalesBeforeDiscount": "992418.979391412",
+              "DiscountAmount": "100251.640096392",
+              "SalesAfterDiscount": "892168.549436225",
+              "ProfitAmount": "113146.160261576"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "1745",
+              "CanceledOrderCount": "60",
+              "EligibleOrderCount": "1685",
+              "LateOrderCount": "940",
+              "EligibleActualShippingDays": "5979"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "5026",
+              "DistinctOrderId": "1682",
+              "Quantity": "11143",
+              "SalesBeforeDiscount": "997639.979571442",
+              "DiscountAmount": "100668.590075407",
+              "SalesAfterDiscount": "896972.599743865",
+              "ProfitAmount": "108056.860272741"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "1746",
+              "CanceledOrderCount": "64",
+              "EligibleOrderCount": "1682",
+              "LateOrderCount": "938",
+              "EligibleActualShippingDays": "5947"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "21263",
+              "DistinctOrderId": "17954",
+              "Quantity": "21263",
+              "SalesBeforeDiscount": "2763977.486946500",
+              "DiscountAmount": "280124.649148995",
+              "SalesAfterDiscount": "2483852.701568040",
+              "ProfitAmount": "296711.090172701"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "2323",
+              "CanceledOrderCount": "104",
+              "EligibleOrderCount": "2219",
+              "LateOrderCount": "1276",
+              "EligibleActualShippingDays": "7787"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "1345",
+              "CanceledOrderCount": "65",
+              "EligibleOrderCount": "1280",
+              "LateOrderCount": "753",
+              "EligibleActualShippingDays": "4491"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "1935",
+              "CanceledOrderCount": "83",
+              "EligibleOrderCount": "1852",
+              "LateOrderCount": "1071",
+              "EligibleActualShippingDays": "6434"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "2667",
+              "CanceledOrderCount": "131",
+              "EligibleOrderCount": "2536",
+              "LateOrderCount": "1451",
+              "EligibleActualShippingDays": "8897"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "10079",
+              "CanceledOrderCount": "477",
+              "EligibleOrderCount": "9602",
+              "LateOrderCount": "9602",
+              "EligibleActualShippingDays": "19204"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "3571",
+              "CanceledOrderCount": "164",
+              "EligibleOrderCount": "3407",
+              "LateOrderCount": "1648",
+              "EligibleActualShippingDays": "1648"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "12778",
+              "CanceledOrderCount": "522",
+              "EligibleOrderCount": "12256",
+              "LateOrderCount": "9803",
+              "EligibleActualShippingDays": "49060"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "39324",
+              "CanceledOrderCount": "1692",
+              "EligibleOrderCount": "37632",
+              "LateOrderCount": "14995",
+              "EligibleActualShippingDays": "150323"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "65752",
+              "CanceledOrderCount": "2855",
+              "EligibleOrderCount": "62897",
+              "LateOrderCount": "36048",
+              "EligibleActualShippingDays": "220235"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "LineCount",
+            "DistinctOrderId",
+            "Quantity",
+            "SalesBeforeDiscount",
+            "DiscountAmount",
+            "SalesAfterDiscount",
+            "ProfitAmount"
+          ],
+          "rows": [
+            {
+              "LineCount": "172765",
+              "DistinctOrderId": "62897",
+              "Quantity": "367591",
+              "SalesBeforeDiscount": "35214429.653478296",
+              "DiscountAmount": "3569808.322443083",
+              "SalesAfterDiscount": "31644665.075944044",
+              "ProfitAmount": "3806420.633869131"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "65752",
+              "CanceledOrderCount": "2855",
+              "EligibleOrderCount": "62897",
+              "LateOrderCount": "36048",
+              "EligibleActualShippingDays": "220235"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderCount",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderCount": "2855",
+              "CanceledOrderCount": "2855",
+              "EligibleOrderCount": "0",
+              "LateOrderCount": "0",
+              "EligibleActualShippingDays": "0"
+            }
+          ]
+        }
+      ],
+      "source": "sql/15_Validate_NaturalKeys_ReadOnly.sql"
+    },
+    {
+      "utc": "2026-12-21T12:36:25.8129811Z",
+      "database": "DataCoDW_NaturalKeys",
+      "sha256": "AA4AFBCC2EB89B5353BD246639920DF00A84E905AC9D6B1178D8D4F769AF82B9",
+      "sets": [
+        {
+          "columns": [
+            "SchemaName",
+            "TableName"
+          ],
+          "rows": [
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimCategory"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimCustomer"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimDate"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimDeliveryStatus"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimDepartment"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimDestination"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimOrderStatus"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimProduct"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimShippingMode"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "DimTransactionType"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "FactOrderItem"
+            },
+            {
+              "SchemaName": "dbo",
+              "TableName": "sysdiagrams"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "PKCount"
+          ],
+          "rows": [
+            {
+              "PKCount": "12"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "FKCount"
+          ],
+          "rows": [
+            {
+              "FKCount": "11"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "IdentityCount"
+          ],
+          "rows": [
+            {
+              "IdentityCount": "6"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "CheckCount"
+          ],
+          "rows": [
+            {
+              "CheckCount": "1"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "TableName",
+            "ConstraintName",
+            "Type"
+          ],
+          "rows": [
+            {
+              "TableName": "DimCategory",
+              "ConstraintName": "PK_DimCategory",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimCustomer",
+              "ConstraintName": "PK_DimCustomer",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimDate",
+              "ConstraintName": "PK_DimDate",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimDeliveryStatus",
+              "ConstraintName": "PK_DimDeliveryStatus",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimDepartment",
+              "ConstraintName": "PK__DimDepar__B2079BEDA484F39B",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimDestination",
+              "ConstraintName": "PK_DimDestination",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimOrderStatus",
+              "ConstraintName": "PK_DimOrderStatus",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimProduct",
+              "ConstraintName": "PK_DimProduct",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimShippingMode",
+              "ConstraintName": "PK_DimShippingMode",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "DimTransactionType",
+              "ConstraintName": "PK__DimTrans__D11CA851ED489CA6",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "FactOrderItem",
+              "ConstraintName": "PK_FactOrderItem",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "sysdiagrams",
+              "ConstraintName": "PK__sysdiagr__C2B05B61B4404ACC",
+              "Type": "PRIMARY_KEY_CONSTRAINT"
+            },
+            {
+              "TableName": "sysdiagrams",
+              "ConstraintName": "UK_principal_name",
+              "Type": "UNIQUE_CONSTRAINT"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "ParentTable",
+            "TargetTable",
+            "FKName"
+          ],
+          "rows": [
+            {
+              "ParentTable": "DimCategory",
+              "TargetTable": "DimDepartment",
+              "FKName": "FK_DimCategory_Department"
+            },
+            {
+              "ParentTable": "DimProduct",
+              "TargetTable": "DimCategory",
+              "FKName": "FK_DimProduct_Category"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimCustomer",
+              "FKName": "FK_FactOrderItem_Customer"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimDate",
+              "FKName": "FK_FactOrderItem_OrderDate"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimDate",
+              "FKName": "FK_FactOrderItem_ShippingDate"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimDeliveryStatus",
+              "FKName": "FK_FactOrderItem_DeliveryStatus"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimDestination",
+              "FKName": "FK_FactOrderItem_Destination"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimOrderStatus",
+              "FKName": "FK_FactOrderItem_OrderStatus"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimProduct",
+              "FKName": "FK_FactOrderItem_Product"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimShippingMode",
+              "FKName": "FK_FactOrderItem_ShippingMode"
+            },
+            {
+              "ParentTable": "FactOrderItem",
+              "TargetTable": "DimTransactionType",
+              "FKName": "FK_FactOrderItem_TransactionType"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Dimension",
+            "Rows"
+          ],
+          "rows": [
+            {
+              "Dimension": "DimCustomer",
+              "Rows": "20652"
+            },
+            {
+              "Dimension": "DimProduct",
+              "Rows": "118"
+            },
+            {
+              "Dimension": "DimCategory",
+              "Rows": "51"
+            },
+            {
+              "Dimension": "DimDepartment",
+              "Rows": "11"
+            },
+            {
+              "Dimension": "DimShippingMode",
+              "Rows": "4"
+            },
+            {
+              "Dimension": "DimTransactionType",
+              "Rows": "4"
+            },
+            {
+              "Dimension": "DimOrderStatus",
+              "Rows": "9"
+            },
+            {
+              "Dimension": "DimDeliveryStatus",
+              "Rows": "4"
+            },
+            {
+              "Dimension": "DimDate",
+              "Rows": "1133"
+            },
+            {
+              "Dimension": "DimDestination",
+              "Rows": "3772"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "OrderGrainRows",
+            "DistinctOrders",
+            "ActualShippingDays",
+            "ScheduledShippingDays",
+            "CanceledOrderCount",
+            "EligibleOrderCount",
+            "LateOrderCount",
+            "NonLateOrderCount",
+            "EligibleActualShippingDays"
+          ],
+          "rows": [
+            {
+              "OrderGrainRows": "65752",
+              "DistinctOrders": "65752",
+              "ActualShippingDays": "230191",
+              "ScheduledShippingDays": "192931",
+              "CanceledOrderCount": "2855",
+              "EligibleOrderCount": "62897",
+              "LateOrderCount": "36048",
+              "NonLateOrderCount": "26849",
+              "EligibleActualShippingDays": "220235"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "NegativeProfitRows"
+          ],
+          "rows": [
+            {
+              "NegativeProfitRows": "33784"
+            }
+          ]
+        }
+      ],
+      "source": "Read-only supplementary schema, dimension and fact SELECTs",
+      "executed_sql": "SELECT SCHEMA_NAME(t.schema_id) AS SchemaName,t.name AS TableName FROM sys.tables t WHERE t.is_ms_shipped=0 ORDER BY 1,2;\nSELECT COUNT(*) AS PKCount FROM sys.key_constraints WHERE type='PK';\nSELECT COUNT(*) AS FKCount FROM sys.foreign_keys;\nSELECT COUNT(*) AS IdentityCount FROM sys.identity_columns;\nSELECT COUNT(*) AS CheckCount FROM sys.check_constraints;\nSELECT OBJECT_NAME(parent_object_id) AS TableName,name AS ConstraintName,type_desc AS Type FROM sys.key_constraints ORDER BY 1;\nSELECT OBJECT_NAME(parent_object_id) AS ParentTable,OBJECT_NAME(referenced_object_id) AS TargetTable,name AS FKName FROM sys.foreign_keys ORDER BY 1,2;\nSELECT N'DimCustomer' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimCustomer UNION ALL SELECT N'DimProduct' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimProduct UNION ALL SELECT N'DimCategory' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimCategory UNION ALL SELECT N'DimDepartment' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimDepartment UNION ALL SELECT N'DimShippingMode' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimShippingMode UNION ALL SELECT N'DimTransactionType' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimTransactionType UNION ALL SELECT N'DimOrderStatus' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimOrderStatus UNION ALL SELECT N'DimDeliveryStatus' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimDeliveryStatus UNION ALL SELECT N'DimDate' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimDate UNION ALL SELECT N'DimDestination' AS Dimension,COUNT_BIG(*) AS Rows FROM dbo.DimDestination;\nWITH O AS (\nSELECT DISTINCT OrderId,DeliveryStatus,LateDeliveryRisk,ActualShippingDays,ScheduledShippingDays FROM dbo.FactOrderItem\n)\nSELECT COUNT_BIG(*) AS OrderGrainRows,COUNT(DISTINCT OrderId) AS DistinctOrders,\nSUM(CAST(ActualShippingDays AS bigint)) AS ActualShippingDays,SUM(CAST(ScheduledShippingDays AS bigint)) AS ScheduledShippingDays,\nSUM(CASE WHEN DeliveryStatus=N'Shipping canceled' THEN 1 ELSE 0 END) AS CanceledOrderCount,\nSUM(CASE WHEN DeliveryStatus<>N'Shipping canceled' THEN 1 ELSE 0 END) AS EligibleOrderCount,\nSUM(CASE WHEN DeliveryStatus<>N'Shipping canceled' AND LateDeliveryRisk=1 THEN 1 ELSE 0 END) AS LateOrderCount,\nSUM(CASE WHEN DeliveryStatus<>N'Shipping canceled' AND LateDeliveryRisk=0 THEN 1 ELSE 0 END) AS NonLateOrderCount,\nSUM(CASE WHEN DeliveryStatus<>N'Shipping canceled' THEN CAST(ActualShippingDays AS bigint) ELSE 0 END) AS EligibleActualShippingDays FROM O;\nSELECT COUNT_BIG(*) AS NegativeProfitRows FROM dbo.FactOrderItem WHERE ProfitAmount<0;\n"
+    }
+  ],
+  "sql_reference_matches": 89,
+  "sql_reference_not_applicable": 1,
+  "warehouse_scope": {
+    "dimensions": 10,
+    "physical_facts": 1,
+    "primary_keys": 11,
+    "foreign_keys": 11,
+    "identity_columns": 0,
+    "auxiliary_object_exclusions": [
+      "sysdiagrams",
+      "SQL Server internal tables"
+    ]
+  },
+  "ssis": {
+    "method": "DTExec /Validate against the existing ISPAC whose relevant XML matched the sources",
+    "date_local": "2026-12-21",
+    "utc_offset": "+07:00",
+    "packages": [
+      {
+        "package": "Load_Dimensions_NaturalKeys.dtsx",
+        "exit_code": 0,
+        "log_lines": [
+          "Version 16.0.1000.6 for 64-bit",
+          "Started:  7:36:56 PM",
+          "DTExec: The package validation returned DTSER_SUCCESS (0).",
+          "Finished: 7:36:58 PM",
+          "Elapsed:  1.313 seconds"
+        ]
+      },
+      {
+        "package": "Load_FactOrderItem_NaturalKeys.dtsx",
+        "exit_code": 0,
+        "log_lines": [
+          "Version 16.0.1000.6 for 64-bit",
+          "Started:  7:36:58 PM",
+          "DTExec: The package validation returned DTSER_SUCCESS (0).",
+          "Finished: 7:36:58 PM",
+          "Elapsed:  0.703 seconds"
+        ]
+      },
+      {
+        "package": "Master_ETL_NaturalKeys.dtsx",
+        "exit_code": 0,
+        "log_lines": [
+          "Version 16.0.1000.6 for 64-bit",
+          "Started:  7:36:58 PM",
+          "DTExec: The package validation returned DTSER_SUCCESS (0).",
+          "Finished: 7:36:59 PM",
+          "Elapsed:  0.297 seconds"
+        ]
+      }
+    ]
+  }
+}

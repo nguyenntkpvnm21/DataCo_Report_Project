@@ -1,0 +1,5809 @@
+{
+  "tested_commit": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+  "server_alias": "Natural Keys instance",
+  "catalog": "DataCo_SSAS_NaturalKeys",
+  "cube": "DataCo",
+  "actual_cube_dimensions": [
+    "[DimCustomer]",
+    "[DimDeliveryStatus]",
+    "[DimDestination]",
+    "[DimOrderStatus]",
+    "[DimProduct]",
+    "[DimShippingMode]",
+    "[DimTransactionType]",
+    "[Measures]",
+    "[Order Date]",
+    "[Shipping Date]"
+  ],
+  "measures": [
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Quantity]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Sales Before Discount]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "5"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Discount Amount]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "5"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Sales After Discount]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "5"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Profit Amount]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "5"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Line Count]",
+      "MEASUREGROUP_NAME": "Fact Order Item",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "19"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Distinct Orders]",
+      "MEASUREGROUP_NAME": "Distinct Orders",
+      "MEASURE_AGGREGATOR": "8",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Actual Shipping Days]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Scheduled Shipping Days]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Order Count]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Canceled Order Count]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Eligible Order Count]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Late Order Count]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Eligible Actual Shipping Days]",
+      "MEASUREGROUP_NAME": "Order Delivery",
+      "MEASURE_AGGREGATOR": "1",
+      "DATA_TYPE": "3"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Average Order Value]",
+      "MEASUREGROUP_NAME": null,
+      "MEASURE_AGGREGATOR": "127",
+      "DATA_TYPE": "12"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Profit Margin]",
+      "MEASUREGROUP_NAME": null,
+      "MEASURE_AGGREGATOR": "127",
+      "DATA_TYPE": "12"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Late Delivery Rate]",
+      "MEASUREGROUP_NAME": null,
+      "MEASURE_AGGREGATOR": "127",
+      "DATA_TYPE": "12"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Average Actual Shipping Days]",
+      "MEASUREGROUP_NAME": null,
+      "MEASURE_AGGREGATOR": "127",
+      "DATA_TYPE": "12"
+    },
+    {
+      "MEASURE_UNIQUE_NAME": "[Measures].[Shipping Cancellation Rate]",
+      "MEASUREGROUP_NAME": null,
+      "MEASURE_AGGREGATOR": "127",
+      "DATA_TYPE": "12"
+    }
+  ],
+  "order_delivery_dimensions": [
+    "[DimCustomer]",
+    "[DimDeliveryStatus]",
+    "[DimDestination]",
+    "[DimOrderStatus]",
+    "[DimShippingMode]",
+    "[DimTransactionType]",
+    "[Order Date]",
+    "[Shipping Date]"
+  ],
+  "queries": {
+    "V01": {
+      "utc": "2026-12-21T12:36:25.3672275Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 1,
+      "mdx": "SELECT {\n    [Measures].[Line Count],\n    [Measures].[Distinct Orders],\n    [Measures].[Quantity],\n    [Measures].[Sales Before Discount],\n    [Measures].[Discount Amount],\n    [Measures].[Sales After Discount],\n    [Measures].[Profit Amount]\n} ON COLUMNS\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Line Count]",
+              "Line Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Quantity]",
+              "Quantity"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales Before Discount]",
+              "Sales Before Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Discount Amount]",
+              "Discount Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "180519",
+        "65752",
+        "384079",
+        "36784735.013380617",
+        "3730378.4025924844",
+        "33054402.380216189",
+        "3966902.9740502862"
+      ],
+      "test_ids": []
+    },
+    "V02": {
+      "utc": "2026-12-21T12:36:25.4856801Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 12,
+      "mdx": "SELECT {\n    [Measures].[Order Count],\n    [Measures].[Canceled Order Count],\n    [Measures].[Eligible Order Count],\n    [Measures].[Late Order Count],\n    [Measures].[Actual Shipping Days],\n    [Measures].[Scheduled Shipping Days],\n    [Measures].[Eligible Actual Shipping Days]\n} ON COLUMNS\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Actual Shipping Days]",
+              "Actual Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Scheduled Shipping Days]",
+              "Scheduled Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Actual Shipping Days]",
+              "Eligible Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "65752",
+        "2855",
+        "62897",
+        "36048",
+        "230191",
+        "192931",
+        "220235"
+      ],
+      "test_ids": []
+    },
+    "V03": {
+      "utc": "2026-12-21T12:36:25.5106062Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 23,
+      "mdx": "SELECT {\n    [Measures].[Average Order Value],\n    [Measures].[Profit Margin],\n    [Measures].[Late Delivery Rate],\n    [Measures].[Average Actual Shipping Days],\n    [Measures].[Shipping Cancellation Rate]\n} ON COLUMNS\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Margin]",
+              "Profit Margin"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Shipping Cancellation Rate]",
+              "Shipping Cancellation Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "502.71326165312371",
+        "0.12001133550744719",
+        "0.57312749415711406",
+        "3.5015183554064584",
+        "0.043420732449203067"
+      ],
+      "test_ids": []
+    },
+    "V04": {
+      "utc": "2026-12-21T12:36:25.5257849Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 32,
+      "mdx": "SELECT {\n    [Measures].[Order Count],\n    [Measures].[Canceled Order Count],\n    [Measures].[Eligible Order Count],\n    [Measures].[Late Order Count],\n    [Measures].[Late Delivery Rate],\n    [Measures].[Average Actual Shipping Days]\n} ON COLUMNS,\n\nNON EMPTY\n    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS\nON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[First Class]",
+              "First Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Same Day]",
+              "Same Day"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Second Class]",
+              "Second Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Standard Class]",
+              "Standard Class"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "10079",
+        "477",
+        "9602",
+        "9602",
+        "1",
+        "2",
+        "3571",
+        "164",
+        "3407",
+        "1648",
+        "0.48371000880540066",
+        "0.48371000880540066",
+        "12778",
+        "522",
+        "12256",
+        "9803",
+        "0.799853133159269",
+        "4.0029373368146217",
+        "39324",
+        "1692",
+        "37632",
+        "14995",
+        "0.39846407312925169",
+        "3.9945525085034013"
+      ],
+      "test_ids": []
+    },
+    "V05": {
+      "utc": "2026-12-21T12:36:25.5559175Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 47,
+      "mdx": "WITH\nMEMBER [Measures].[Orders Placed in Feb 2018] AS\n    CoalesceEmpty(\n        ([Measures].[Order Count],\n         [Order Date].[Calendar Month].&[2018]&[2]),\n        0\n    )\n\nMEMBER [Measures].[Orders Shipped in Feb 2018] AS\n    CoalesceEmpty(\n        ([Measures].[Order Count],\n         [Shipping Date].[Calendar Month].&[2018]&[2]),\n        0\n    )\n\nSELECT {\n    [Measures].[Orders Placed in Feb 2018],\n    [Measures].[Orders Shipped in Feb 2018]\n} ON COLUMNS\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Orders Placed in Feb 2018]",
+              "Orders Placed in Feb 2018"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Orders Shipped in Feb 2018]",
+              "Orders Shipped in Feb 2018"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "0",
+        "248"
+      ],
+      "test_ids": []
+    },
+    "V06": {
+      "utc": "2026-12-21T12:36:25.6100341Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 68,
+      "mdx": "SELECT {\n    [Measures].[Sales After Discount],\n    [Measures].[Distinct Orders],\n    [Measures].[Average Order Value],\n    [Measures].[Order Count],\n    [Measures].[Late Delivery Rate]\n} ON COLUMNS,\n\nTOPCOUNT(\n    [DimProduct].[Product Hierarchy].[Product].MEMBERS,\n    3,\n    [Measures].[Sales After Discount]\n) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1004]",
+              "Field & Stream Sportsman 16 Gun Fire Safe"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[365]",
+              "Perfect Fitness Perfect Rip Deck"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[957]",
+              "Diamondback Women's Serene Classic Comfort Bi"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "6226935.29056512",
+        "15164",
+        "410.63936234272751",
+        null,
+        null,
+        "3973180.3627709411",
+        "20359",
+        "195.15596850390202",
+        null,
+        null,
+        "3700783.6284585372",
+        "12299",
+        "300.90118127152914",
+        null,
+        null
+      ],
+      "test_ids": []
+    },
+    "V07": {
+      "utc": "2026-12-21T12:36:25.7720173Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 84,
+      "mdx": "WITH\nMEMBER [Measures].[Department Name] AS\n    ANCESTOR(\n        [DimProduct].[Product Hierarchy].CURRENTMEMBER,\n        [DimProduct].[Product Hierarchy].[Department]\n    ).NAME\n\nSELECT {\n    [Measures].[Department Name],\n    [Measures].[Sales After Discount]\n} ON COLUMNS,\n\nGENERATE(\n    [DimProduct].[Product Hierarchy].[Department].MEMBERS,\n\n    TOPCOUNT(\n        NONEMPTY(\n            DESCENDANTS(\n                [DimProduct].[Product Hierarchy].CURRENTMEMBER,\n                [DimProduct].[Product Hierarchy].[Product]\n            ),\n            {[Measures].[Sales After Discount]}\n        ),\n        2,\n        [Measures].[Sales After Discount]\n    )\n) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Department Name]",
+              "Department Name"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1360]",
+              "Smart watch"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[44]",
+              "adidas Men's F10 Messi TRX FG Soccer Cleat"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[191]",
+              "Nike Men's Free 5.0+ Running Shoe"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[249]",
+              "Under Armour Women's Micro G Skulpt Running S"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[365]",
+              "Perfect Fitness Perfect Rip Deck"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[403]",
+              "Nike Men's CJ Elite 2 TD Football Cleat"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[502]",
+              "Nike Men's Dri-FIT Victory Golf Polo"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[627]",
+              "Under Armour Girls' Toddler Spine Surge Runni"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1355]",
+              "Lawn mower"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[728]",
+              "LIJA Women's Eyelet Sleeveless Golf Polo"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1004]",
+              "Field & Stream Sportsman 16 Gun Fire Safe"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[957]",
+              "Diamondback Women's Serene Classic Comfort Bi"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1346]",
+              "Sports Books"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1358]",
+              "Rock music"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1354]",
+              "DVDs"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1351]",
+              "Dell Laptop"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1349]",
+              "Web Camera"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1359]",
+              "Adult dog supplies"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1356]",
+              "First aid kit"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "Fitness",
+        "105063.61151119984",
+        "Fitness",
+        "50354.210667769963",
+        "Footwear",
+        "3295693.2986681294",
+        "Footwear",
+        "41933.229912389994",
+        "Apparel",
+        "3973180.3627709411",
+        "Apparel",
+        "2598494.4207050577",
+        "Golf",
+        "2828708.5",
+        "Golf",
+        "1140770.9567904877",
+        "Outdoors",
+        "231765.46029159942",
+        "Outdoors",
+        "55158.07002658",
+        "Fan Shop",
+        "6226935.29056512",
+        "Fan Shop",
+        "3700783.6284585372",
+        "Book Shop",
+        "11303.420032739992",
+        "Discs Shop",
+        "101687.2898662001",
+        "Discs Shop",
+        "71319.379686399989",
+        "Technology",
+        "595395",
+        "Technology",
+        "240496.67901670007",
+        "Pet Shop",
+        "37318.299846530092",
+        "Health and Beauty",
+        "95358.110287900039"
+      ],
+      "test_ids": []
+    },
+    "V08": {
+      "utc": "2026-12-21T12:36:25.8468737Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 114,
+      "mdx": "SELECT {\n    [Measures].[Distinct Orders],\n    [Measures].[Sales Before Discount],\n    [Measures].[Discount Amount],\n    [Measures].[Sales After Discount],\n    [Measures].[Profit Amount]\n} ON COLUMNS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales Before Discount]",
+              "Sales Before Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Discount Amount]",
+              "Discount Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "62897",
+        "35214429.653478056",
+        "3569808.3224430769",
+        "31644665.075944092",
+        "3806420.6338691344"
+      ],
+      "test_ids": []
+    },
+    "V09": {
+      "utc": "2026-12-21T12:36:25.8589617Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 129,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Line Count],\n        [Measures].[Distinct Orders],\n        [Measures].[Sales After Discount]\n    } ON COLUMNS,\n\n    NON EMPTY {\n        [Order Date].[Calendar Year].[Calendar Year].MEMBERS\n        *\n        [Order Date].[Calendar Month].[Calendar Month].MEMBERS\n    } ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Line Count]",
+              "Line Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2018]",
+              "2018"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2018]&[1]",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "5322",
+        "1787",
+        "945382.16053441959",
+        "4729",
+        "1585",
+        "833012.42925311974",
+        "5362",
+        "1781",
+        "944050.11047234829",
+        "5126",
+        "1710",
+        "912004.4002613",
+        "5357",
+        "1776",
+        "943939.769956126",
+        "5134",
+        "1725",
+        "920242.060275578",
+        "5299",
+        "1763",
+        "932936.79022664926",
+        "5273",
+        "1762",
+        "925192.87053575681",
+        "5140",
+        "1706",
+        "914522.37014340016",
+        "5302",
+        "1775",
+        "943131.10021302244",
+        "5235",
+        "1729",
+        "924602.57054660085",
+        "5371",
+        "1805",
+        "950526.92055229517",
+        "5317",
+        "1772",
+        "940283.630375406",
+        "4894",
+        "1650",
+        "870116.74978671724",
+        "5210",
+        "1764",
+        "921487.73055993463",
+        "5097",
+        "1706",
+        "900492.919909291",
+        "5302",
+        "1763",
+        "924978.2207438607",
+        "5054",
+        "1690",
+        "901448.0101860686",
+        "5305",
+        "1758",
+        "939216.4005996444",
+        "5334",
+        "1766",
+        "942408.94046774926",
+        "5160",
+        "1730",
+        "900371.62996158993",
+        "5398",
+        "1776",
+        "941882.28019466123",
+        "5210",
+        "1721",
+        "941197.36096782237",
+        "5269",
+        "1763",
+        "932112.89008412929",
+        "5217",
+        "1745",
+        "925472.61984051962",
+        "4906",
+        "1614",
+        "891924.2896925956",
+        "5347",
+        "1782",
+        "942290.43065157882",
+        "5212",
+        "1739",
+        "932318.20057465381",
+        "5317",
+        "1763",
+        "993199.05077957991",
+        "4951",
+        "1676",
+        "927445.97016682522",
+        "5318",
+        "1776",
+        "992423.43050274334",
+        "5305",
+        "1768",
+        "996507.88074760349",
+        "5189",
+        "1723",
+        "1027111.7287129276",
+        "2255",
+        "2101",
+        "966081.40976943215",
+        "2055",
+        "2055",
+        "563393.47010095767",
+        "2124",
+        "2124",
+        "452741.53087499307",
+        "2123",
+        "2123",
+        "297952.05099456443"
+      ],
+      "test_ids": []
+    },
+    "V10": {
+      "utc": "2026-12-21T12:36:25.9122600Z",
+      "source": "ssas/validation/DataCo_Cube_Validation_NaturalKeys.mdx",
+      "line": 144,
+      "mdx": "SELECT\n    NON EMPTY\n    {[Measures].[Sales After Discount]}\n    *\n    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS\n    ON COLUMNS,\n\n    NON EMPTY\n    DRILLDOWNLEVEL(\n        [DimDestination].[Destination Hierarchy].[Market].MEMBERS\n    )\n    ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ],
+            [
+              "[DimShippingMode].[Shipping Mode].&[First Class]",
+              "First Class"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ],
+            [
+              "[DimShippingMode].[Shipping Mode].&[Same Day]",
+              "Same Day"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ],
+            [
+              "[DimShippingMode].[Shipping Mode].&[Second Class]",
+              "Second Class"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ],
+            [
+              "[DimShippingMode].[Shipping Mode].&[Standard Class]",
+              "Standard Class"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Africa]",
+              "Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+              "Central Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+              "East Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+              "North Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+              "Southern Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+              "West Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Europe]",
+              "Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Eastern Europe]",
+              "Eastern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Northern Europe]",
+              "Northern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Southern Europe]",
+              "Southern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Western Europe]",
+              "Western Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[LATAM]",
+              "LATAM"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Caribbean]",
+              "Caribbean"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Central America]",
+              "Central America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[South America]",
+              "South America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Central Asia]",
+              "Central Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Eastern Asia]",
+              "Eastern Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Oceania]",
+              "Oceania"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[South Asia]",
+              "South Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Southeast Asia]",
+              "Southeast Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[West Asia]",
+              "West Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[USCA]",
+              "USCA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[Canada]",
+              "Canada"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[East of USA]",
+              "East of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[South of  USA]",
+              "South of  USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[US Center]",
+              "US Center"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[West of USA]",
+              "West of USA"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "303155.17346292036",
+        "120085.091177821",
+        "381422.87403490191",
+        "1257016.2541747694",
+        "51581.620652709993",
+        "14083.710146219995",
+        "51378.620512190013",
+        "175868.61185082115",
+        "49849.200457210034",
+        "16228.560157879992",
+        "64786.210676021023",
+        "207190.34260098211",
+        "87160.0410848502",
+        "32361.100267409991",
+        "107184.60113978034",
+        "345536.22384504328",
+        "34255.100381949975",
+        "14185.350147239998",
+        "26394.980312059983",
+        "129467.09137634053",
+        "80309.210886200133",
+        "43226.370459071026",
+        "131678.46139485054",
+        "398953.9845015824",
+        "1537845.5448298936",
+        "519236.805007293",
+        "1898043.2976111632",
+        "5814072.6742213937",
+        "118161.51124018042",
+        "28828.410281939989",
+        "135397.94153683051",
+        "413919.32470286154",
+        "277571.25260270096",
+        "102863.92082202197",
+        "388606.15342438238",
+        "1170321.1002036086",
+        "298608.53294843424",
+        "107382.78120859998",
+        "322099.06266857428",
+        "1109435.4401873364",
+        "843504.24803857808",
+        "280161.69269473106",
+        "1051940.139981376",
+        "3120396.8091275869",
+        "1416574.6053725055",
+        "468434.66516353184",
+        "1774013.0789381992",
+        "5576739.7423669705",
+        "210350.67219750042",
+        "80103.930876149971",
+        "293720.81309141521",
+        "897493.270048945",
+        "793412.758333143",
+        "252139.92284467179",
+        "976047.45023900131",
+        "3072249.5847460218",
+        "412811.17484186217",
+        "136190.81144271005",
+        "504244.81560778274",
+        "1606996.887572004",
+        "1138951.5911120155",
+        "386659.763526847",
+        "1463744.0450579827",
+        "4444907.2531419368",
+        "10476.240045449997",
+        "10913.760074669999",
+        "20677.91020505999",
+        "55885.780588969996",
+        "193541.14167967471",
+        "70939.750528435019",
+        "258314.88273948897",
+        "811517.63770689676",
+        "244475.62245664757",
+        "110180.10101185796",
+        "359260.62360280653",
+        "1096080.2005003262",
+        "235073.41204986197",
+        "63631.270549963985",
+        "279389.78299322509",
+        "819270.10778062779",
+        "279437.42256381066",
+        "80439.580655250029",
+        "334336.3331444909",
+        "1044340.0997865307",
+        "175947.75231657084",
+        "50555.300706669972",
+        "211764.51237291127",
+        "617813.42677858542",
+        "703924.157765857",
+        "250785.20298784625",
+        "899305.240238217",
+        "2699485.32002455",
+        "30323.960311899988",
+        "6523.0600395499987",
+        "28889.940302319981",
+        "102520.46103328028",
+        "190263.89202552114",
+        "73124.37094351009",
+        "228248.2326729919",
+        "740318.638254507",
+        "109702.94128434041",
+        "41098.620513979979",
+        "139727.17135708057",
+        "416375.60475886083",
+        "172839.23188669092",
+        "56796.760566486046",
+        "212943.99241952112",
+        "591549.44663239282",
+        "200794.13225740439",
+        "73242.39092432012",
+        "289495.90348630346",
+        "848721.16934550891"
+      ],
+      "test_ids": []
+    },
+    "Q01": {
+      "utc": "2026-12-21T12:36:25.9783523Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 1,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Distinct Orders]\n    } ON COLUMNS,\n\n    NON EMPTY (\n        [Order Date].[Calendar Year].[Calendar Year].MEMBERS\n        *\n        [Order Date].[Calendar Month].[Calendar Month].MEMBERS\n    ) ON ROWS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2018]",
+              "2018"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2018]&[1]",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "907160.95014955068",
+        "1713",
+        "792251.44883987913",
+        "1505",
+        "905104.94022780843",
+        "1702",
+        "874291.5298081903",
+        "1639",
+        "896447.76946173829",
+        "1684",
+        "880042.83974418929",
+        "1651",
+        "902952.20996344986",
+        "1704",
+        "884167.79015911743",
+        "1678",
+        "876028.63968240109",
+        "1634",
+        "902397.72969681257",
+        "1696",
+        "888904.72014271212",
+        "1658",
+        "910714.36011371552",
+        "1731",
+        "905806.79007373739",
+        "1703",
+        "834114.12936801754",
+        "1574",
+        "887580.72024493525",
+        "1700",
+        "859196.22937604238",
+        "1630",
+        "879611.72027731128",
+        "1675",
+        "864069.76974713884",
+        "1617",
+        "887329.290026706",
+        "1662",
+        "913695.17018447944",
+        "1698",
+        "867989.9996229806",
+        "1664",
+        "909666.52981644194",
+        "1703",
+        "895350.00047827372",
+        "1639",
+        "894716.68956217915",
+        "1690",
+        "892168.54943622043",
+        "1685",
+        "851835.17936151719",
+        "1538",
+        "906184.15032052912",
+        "1710",
+        "890789.370132385",
+        "1666",
+        "940724.09009312012",
+        "1672",
+        "885463.80970913568",
+        "1605",
+        "941307.079851884",
+        "1693",
+        "958772.38034650462",
+        "1695",
+        "976907.91821385792",
+        "1640",
+        "926038.00976442883",
+        "2019",
+        "538206.29016980715",
+        "1956",
+        "432004.27090693684",
+        "2031",
+        "284672.01086978224",
+        "2037"
+      ],
+      "test_ids": []
+    },
+    "Q02": {
+      "utc": "2026-12-21T12:36:26.0150526Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 20,
+      "mdx": "WITH\nMEMBER [Measures].[Sales Contribution] AS\n    IIF(\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].DefaultMember\n        ) = 0,\n        NULL,\n        [Measures].[Sales After Discount]\n        /\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].DefaultMember\n        )\n    ),\n    FORMAT_STRING = \"0.00%\"\n\nSELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Sales Contribution]\n    } ON COLUMNS,\n\n    NON EMPTY\n    DRILLDOWNLEVEL(\n        [DimDestination].[Destination Hierarchy].[Market].MEMBERS\n    ) ON ROWS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales Contribution]",
+              "Sales Contribution"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Africa]",
+              "Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+              "Central Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+              "East Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+              "North Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+              "Southern Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+              "West Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Europe]",
+              "Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Eastern Europe]",
+              "Eastern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Northern Europe]",
+              "Northern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Southern Europe]",
+              "Southern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Western Europe]",
+              "Western Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[LATAM]",
+              "LATAM"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Caribbean]",
+              "Caribbean"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Central America]",
+              "Central America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[South America]",
+              "South America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Central Asia]",
+              "Central Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Eastern Asia]",
+              "Eastern Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Oceania]",
+              "Oceania"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[South Asia]",
+              "South Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Southeast Asia]",
+              "Southeast Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[West Asia]",
+              "West Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[USCA]",
+              "USCA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[Canada]",
+              "Canada"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[East of USA]",
+              "East of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[South of  USA]",
+              "South of  USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[US Center]",
+              "US Center"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[West of USA]",
+              "West of USA"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1982179.8719051024",
+        "0.062638674391025",
+        "282261.69299297215",
+        "0.00891972445641538",
+        "326530.04383578338",
+        "0.010318644329214524",
+        "547332.81606487371",
+        "0.017296211375640368",
+        "194755.68210308129",
+        "0.0061544554709517937",
+        "631299.63690839172",
+        "0.019949638758802929",
+        "9348369.3176698145",
+        "0.29541691451733315",
+        "672090.94749968813",
+        "0.02123868101895646",
+        "1864435.5864842974",
+        "0.058917848617131355",
+        "1755487.5761143859",
+        "0.055474993080236047",
+        "5056355.2075714432",
+        "0.15978539180100931",
+        "8829847.1676152479",
+        "0.27903114621135922",
+        "1416575.9956440742",
+        "0.04476508100952975",
+        "4884996.0539869191",
+        "0.15437028776456974",
+        "2528275.1179842539",
+        "0.0798957774372597",
+        "7137290.2800568519",
+        "0.22554481973274343",
+        "95558.480876790229",
+        "0.0030197343105847147",
+        "1282401.2022861307",
+        "0.040525036343677323",
+        "1736607.7768639252",
+        "0.054878374370410835",
+        "1347836.9929162806",
+        "0.042592866433618558",
+        "1665459.9154920557",
+        "0.052630037685502923",
+        "1009425.9116216693",
+        "0.031898770588949077",
+        "4346978.4386968184",
+        "0.13736844514753108",
+        "159215.51158420075",
+        "0.0050313539802712129",
+        "1179786.0333729619",
+        "0.037282304317065487",
+        "673490.43750450923",
+        "0.021282906167222761",
+        "995156.931092942",
+        "0.031447857915533721",
+        "1339329.5251422042",
+        "0.042324022767437887"
+      ],
+      "test_ids": []
+    },
+    "Q03": {
+      "utc": "2026-12-21T12:36:26.0591553Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 55,
+      "mdx": "SELECT\n    {[Measures].[Sales After Discount]} ON COLUMNS,\n\n    TOPCOUNT(\n        NONEMPTY(\n            [DimProduct].[Product Hierarchy].[Product].MEMBERS,\n            [Measures].[Sales After Discount]\n        ),\n        10,\n        [Measures].[Sales After Discount]\n    ) ON ROWS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1004]",
+              "Field & Stream Sportsman 16 Gun Fire Safe"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[365]",
+              "Perfect Fitness Perfect Rip Deck"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[957]",
+              "Diamondback Women's Serene Classic Comfort Bi"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[191]",
+              "Nike Men's Free 5.0+ Running Shoe"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[502]",
+              "Nike Men's Dri-FIT Victory Golf Polo"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1073]",
+              "Pelican Sunstream 100 Kayak"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1014]",
+              "O'Brien Men's Neoprene Life Vest"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[403]",
+              "Nike Men's CJ Elite 2 TD Football Cleat"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[627]",
+              "Under Armour Girls' Toddler Spine Surge Runni"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Product].&[1351]",
+              "Dell Laptop"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "5964765.4434503969",
+        "3805977.2707611183",
+        "3546428.2746516173",
+        "3151671.159327019",
+        "2706768.5",
+        "2666730.681619999",
+        "2485575.5771425162",
+        "2483852.7015680908",
+        "1092050.6465439666",
+        "572527.5"
+      ],
+      "test_ids": []
+    },
+    "Q04": {
+      "utc": "2026-12-21T12:36:26.1004682Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 74,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Profit Amount],\n        [Measures].[Profit Margin]\n    } ON COLUMNS,\n\n    ORDER(\n        NONEMPTY(\n            [DimProduct].[Product Hierarchy].[Category].MEMBERS,\n            [Measures].[Sales After Discount]\n        ),\n        [Measures].[Sales After Discount],\n        BDESC\n    ) ON ROWS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Margin]",
+              "Profit Margin"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[45]",
+              "Fishing"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[17]",
+              "Cleats"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[43]",
+              "Camping & Hiking"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[9]",
+              "Cardio Equipment"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[24]",
+              "Women's Apparel"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[48]",
+              "Water Sports"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[46]",
+              "Indoor/Outdoor Games"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[18]",
+              "Men's Footwear"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[29]",
+              "Shop By Sport"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[64]",
+              "Computers"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[62]",
+              "Cameras"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[68]",
+              "Garden"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[37]",
+              "Electronics"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[63]",
+              "Children's Clothing"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[66]",
+              "Crafts"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[26]",
+              "Girls' Apparel"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[76]",
+              "Women's Clothing"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[40]",
+              "Accessories"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[35]",
+              "Golf Gloves"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[73]",
+              "Sporting Goods"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[13]",
+              "Electronics"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[71]",
+              "Music"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[65]",
+              "Consumer Electronics"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[33]",
+              "Golf Shoes"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[69]",
+              "Health and Beauty"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[38]",
+              "Kids' Golf Clubs"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[3]",
+              "Baseball & Softball"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[12]",
+              "Boxing & MMA"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[67]",
+              "DVDs"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[36]",
+              "Golf Balls"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[41]",
+              "Trade-In"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[44]",
+              "Hunting & Shooting"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[10]",
+              "Strength Training"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[7]",
+              "Hockey"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[30]",
+              "Men's Golf Clubs"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[6]",
+              "Tennis & Racquet"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[31]",
+              "Women's Golf Clubs"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[70]",
+              "Men's Clothing"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[72]",
+              "Pet Supplies"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[5]",
+              "Lacrosse"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[11]",
+              "Fitness Accessories"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[32]",
+              "Golf Apparel"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[75]",
+              "Video Games"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[4]",
+              "Basketball"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[2]",
+              "Soccer"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[16]",
+              "As Seen on  TV!"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[59]",
+              "Books"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[60]",
+              "Baby"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[34]",
+              "Golf Bags & Carts"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[74]",
+              "Toys"
+            ]
+          ],
+          [
+            [
+              "[DimProduct].[Product Hierarchy].[Category].&[61]",
+              "CDs"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "5964765.4434503969",
+        "731576.18715491635",
+        "0.12264961532699038",
+        "3815653.4106072183",
+        "474629.50977876346",
+        "0.12439010012265016",
+        "3546428.2746516173",
+        "409895.61813110078",
+        "0.11557984157211436",
+        "3174909.1592964288",
+        "362984.6985723516",
+        "0.11432916041377079",
+        "2706768.5",
+        "334335.5295287706",
+        "0.12351833174088238",
+        "2679256.7812279989",
+        "308981.34006635629",
+        "0.11532352637164517",
+        "2485575.5771425162",
+        "302403.77048119309",
+        "0.12166347837583942",
+        "2483852.7015680908",
+        "296711.09017270122",
+        "0.11945599269448763",
+        "1126786.1569050665",
+        "125077.03033322372",
+        "0.11100334306269052",
+        "572527.5",
+        "69232.110158819982",
+        "0.12092364149987551",
+        "228131.11908020012",
+        "29604.429904605011",
+        "0.12976936256643484",
+        "223105.71029189948",
+        "32750.270120060995",
+        "0.14679261269114227",
+        "221607.34038247995",
+        "27423.619873387004",
+        "0.12374869815257748",
+        "199355.26046880038",
+        "26726.609624273038",
+        "0.13406523390164476",
+        "189855.45031989968",
+        "25473.880055770005",
+        "0.13417513172704509",
+        "128459.6101957",
+        "16916.259982596",
+        "0.13168543760038784",
+        "122294.83030510036",
+        "18729.249924592008",
+        "0.15314833732436928",
+        "114706.95951023",
+        "15752.160069262001",
+        "0.13732523411412684",
+        "100404.54032589098",
+        "13653.670023068",
+        "0.13598657967808228",
+        "99131.331420699862",
+        "11240.760107198003",
+        "0.11339260702041566",
+        "98939.750420479992",
+        "11086.440053758999",
+        "0.11205243601932682",
+        "97764.51986220009",
+        "14094.009921901994",
+        "0.14416283066461758",
+        "93027.909851899924",
+        "12752.289925904995",
+        "0.13708025845368979",
+        "92640.279983590008",
+        "11603.530142503",
+        "0.12525361694241868",
+        "91249.680295100043",
+        "9281.1199951140079",
+        "0.10171126041317637",
+        "82576.299499189976",
+        "9355.5898849719979",
+        "0.11329630828351385",
+        "81168.290849119963",
+        "12239.200068043003",
+        "0.15078794859428413",
+        "73024.89994136",
+        "7928.3800033099978",
+        "0.10857091224605027",
+        "67783.609712699952",
+        "7168.8300745639972",
+        "0.10576052389285552",
+        "65824.769567",
+        "7572.6800203119983",
+        "0.1150430160276386",
+        "58891.650444499988",
+        "7363.829984593",
+        "0.12504030586700465",
+        "48892.730073969986",
+        "5882.7799498859995",
+        "0.12032013636763422",
+        "48456.6295268",
+        "243.77009342699989",
+        "0.0050306861167918725",
+        "41551.290059399995",
+        "5968.4199856549976",
+        "0.14363982386883278",
+        "41386.329802149994",
+        "5279.6099745160009",
+        "0.12756893398751509",
+        "38585.960332719987",
+        "5969.959987037",
+        "0.15471845032646794",
+        "37716.719818149992",
+        "5372.2399202239994",
+        "0.14243656251461129",
+        "37456.4600078",
+        "1829.199969733",
+        "0.048835366966127718",
+        "35834.979858310093",
+        "3505.1799606070031",
+        "0.097814481114997909",
+        "34187.66980025",
+        "4095.8399849680009",
+        "0.11980459647875884",
+        "30738.760030449994",
+        "5287.4600144549986",
+        "0.17201279457002203",
+        "30463.899713120016",
+        "3399.419983502",
+        "0.11158847079705811",
+        "28696.039874719881",
+        "2521.3499961199991",
+        "0.087864040025300225",
+        "23869.859648199992",
+        "1909.9699950739996",
+        "0.080015970903206751",
+        "23722.01973621",
+        "3846.0099529170011",
+        "0.16212826714102832",
+        "17917.66994448",
+        "1448.5199724949998",
+        "0.0808430994087629",
+        "10904.040031659992",
+        "854.44000632799975",
+        "0.078359947675093314",
+        "10490.670139399994",
+        "1430.829992105",
+        "0.136390714138576",
+        "9403.7900006",
+        "1810.069992479",
+        "0.19248302996595096",
+        "5255.6499699609949",
+        "861.26000017299941",
+        "0.16387316603951677",
+        "2666.5899983520012",
+        "360.60999944899993",
+        "0.13523263781528588"
+      ],
+      "test_ids": []
+    },
+    "Q05": {
+      "utc": "2026-12-21T12:36:26.1823836Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 99,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Distinct Orders],\n        [Measures].[Average Order Value]\n    } ON COLUMNS,\n\n    NON EMPTY\n    [DimCustomer].[Customer Segment].[Customer Segment].MEMBERS\n    ON ROWS\n\nFROM [DataCo]\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimCustomer].[Customer Segment].&[Consumer]",
+              "Consumer"
+            ]
+          ],
+          [
+            [
+              "[DimCustomer].[Customer Segment].&[Corporate]",
+              "Corporate"
+            ]
+          ],
+          [
+            [
+              "[DimCustomer].[Customer Segment].&[Home Office]",
+              "Home Office"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "16417549.608701833",
+        "32614",
+        "503.38963661929944",
+        "9621051.67841953",
+        "19017",
+        "505.9184770689136",
+        "5606063.7888218444",
+        "11266",
+        "497.60907055049211"
+      ],
+      "test_ids": []
+    },
+    "Q06": {
+      "utc": "2026-12-21T12:36:26.2003638Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 118,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Order Count],\n        [Measures].[Eligible Order Count],\n        [Measures].[Average Actual Shipping Days]\n    } ON COLUMNS,\n\n    NON EMPTY\n    [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS\n    ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[First Class]",
+              "First Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Same Day]",
+              "Same Day"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Second Class]",
+              "Second Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Standard Class]",
+              "Standard Class"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "10079",
+        "9602",
+        "2",
+        "3571",
+        "3407",
+        "0.48371000880540066",
+        "12778",
+        "12256",
+        "4.0029373368146217",
+        "39324",
+        "37632",
+        "3.9945525085034013"
+      ],
+      "test_ids": []
+    },
+    "Q07": {
+      "utc": "2026-12-21T12:36:26.2182880Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 132,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Eligible Order Count],\n        [Measures].[Late Order Count],\n        [Measures].[Late Delivery Rate]\n    } ON COLUMNS,\n\n    ORDER(\n        NONEMPTY(\n            [DimShippingMode].[Shipping Mode].[Shipping Mode].MEMBERS,\n            [Measures].[Eligible Order Count]\n        ),\n        [Measures].[Late Delivery Rate],\n        BDESC\n    ) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[First Class]",
+              "First Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Second Class]",
+              "Second Class"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Same Day]",
+              "Same Day"
+            ]
+          ],
+          [
+            [
+              "[DimShippingMode].[Shipping Mode].&[Standard Class]",
+              "Standard Class"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "9602",
+        "9602",
+        "1",
+        "12256",
+        "9803",
+        "0.799853133159269",
+        "3407",
+        "1648",
+        "0.48371000880540066",
+        "37632",
+        "14995",
+        "0.39846407312925169"
+      ],
+      "test_ids": []
+    },
+    "Q08": {
+      "utc": "2026-12-21T12:36:26.2425290Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 151,
+      "mdx": "WITH\nMEMBER [Measures].[Market Name] AS\n    ANCESTOR(\n        [DimDestination].[Destination Hierarchy].CURRENTMEMBER,\n        [DimDestination].[Destination Hierarchy].[Market]\n    ).NAME\n\nSELECT\n    {\n        [Measures].[Market Name],\n        [Measures].[Eligible Order Count],\n        [Measures].[Late Order Count],\n        [Measures].[Late Delivery Rate]\n    } ON COLUMNS,\n\n    ORDER(\n        FILTER(\n            NONEMPTY(\n                [DimDestination].[Destination Hierarchy].[Region].MEMBERS,\n                [Measures].[Eligible Order Count]\n            ),\n            [Measures].[Eligible Order Count] >= 100\n        ),\n        [Measures].[Late Delivery Rate],\n        BDESC\n    ) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Market Name]",
+              "Market Name"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+              "Central Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+              "East Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[South of  USA]",
+              "South of  USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[West Asia]",
+              "West Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Western Europe]",
+              "Western Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Eastern Europe]",
+              "Eastern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Southeast Asia]",
+              "Southeast Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[South Asia]",
+              "South Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[US Center]",
+              "US Center"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[East of USA]",
+              "East of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Eastern Asia]",
+              "Eastern Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Central America]",
+              "Central America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[West of USA]",
+              "West of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+              "North Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Oceania]",
+              "Oceania"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[South America]",
+              "South America"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Central Asia]",
+              "Central Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+              "Southern Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Northern Europe]",
+              "Northern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Southern Europe]",
+              "Southern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[LATAM]&[Caribbean]",
+              "Caribbean"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+              "West Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[Canada]",
+              "Canada"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "Africa",
+        "533",
+        "320",
+        "0.600375234521576",
+        "Africa",
+        "589",
+        "348",
+        "0.5908319185059423",
+        "USCA",
+        "1280",
+        "753",
+        "0.58828125",
+        "Pacific Asia",
+        "1935",
+        "1132",
+        "0.58501291989664084",
+        "Europe",
+        "9563",
+        "5585",
+        "0.584021750496706",
+        "Europe",
+        "1246",
+        "723",
+        "0.5802568218298555",
+        "Pacific Asia",
+        "4173",
+        "2421",
+        "0.5801581595974119",
+        "Pacific Asia",
+        "3219",
+        "1865",
+        "0.5793724759242",
+        "USCA",
+        "1852",
+        "1071",
+        "0.57829373650108",
+        "USCA",
+        "2219",
+        "1276",
+        "0.57503379900856244",
+        "Pacific Asia",
+        "3171",
+        "1818",
+        "0.57332071901608328",
+        "LATAM",
+        "9001",
+        "5156",
+        "0.57282524163981785",
+        "USCA",
+        "2536",
+        "1451",
+        "0.57216088328075709",
+        "Africa",
+        "1013",
+        "578",
+        "0.57058242843040474",
+        "Pacific Asia",
+        "4175",
+        "2382",
+        "0.57053892215568858",
+        "LATAM",
+        "4738",
+        "2696",
+        "0.56901646264246519",
+        "Pacific Asia",
+        "180",
+        "102",
+        "0.56666666666666665",
+        "Africa",
+        "380",
+        "214",
+        "0.56315789473684208",
+        "Europe",
+        "3564",
+        "1996",
+        "0.56004489337822672",
+        "Europe",
+        "3390",
+        "1895",
+        "0.55899705014749268",
+        "LATAM",
+        "2675",
+        "1487",
+        "0.55588785046728972",
+        "Africa",
+        "1174",
+        "626",
+        "0.53321976149914818",
+        "USCA",
+        "291",
+        "153",
+        "0.52577319587628868"
+      ],
+      "test_ids": []
+    },
+    "Q09": {
+      "utc": "2026-12-21T12:36:26.2957223Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 181,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Eligible Order Count],\n        [Measures].[Late Order Count],\n        [Measures].[Late Delivery Rate]\n    } ON COLUMNS,\n\n    NON EMPTY (\n        [Order Date].[Calendar Year].[Calendar Year].MEMBERS\n        *\n        [Order Date].[Calendar Month].[Calendar Month].MEMBERS\n    ) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2015]",
+              "2015"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2015]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2016]",
+              "2016"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2016]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[1]",
+              "1"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[2]",
+              "2"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[3]",
+              "3"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[4]",
+              "4"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[5]",
+              "5"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[6]",
+              "6"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[7]",
+              "7"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[8]",
+              "8"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[9]",
+              "9"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[10]",
+              "10"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[11]",
+              "11"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2017]",
+              "2017"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2017]&[12]",
+              "12"
+            ]
+          ],
+          [
+            [
+              "[Order Date].[Calendar Year].&[2018]",
+              "2018"
+            ],
+            [
+              "[Order Date].[Calendar Month].&[2018]&[1]",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1713",
+        "963",
+        "0.56217162872154114",
+        "1505",
+        "871",
+        "0.5787375415282392",
+        "1702",
+        "978",
+        "0.57461809635722683",
+        "1639",
+        "927",
+        "0.565588773642465",
+        "1684",
+        "969",
+        "0.57541567695961993",
+        "1651",
+        "941",
+        "0.56995760145366448",
+        "1704",
+        "963",
+        "0.5651408450704225",
+        "1678",
+        "966",
+        "0.57568533969010727",
+        "1634",
+        "951",
+        "0.58200734394124842",
+        "1696",
+        "973",
+        "0.57370283018867929",
+        "1658",
+        "941",
+        "0.56755126658624844",
+        "1731",
+        "988",
+        "0.57076834199884463",
+        "1703",
+        "998",
+        "0.58602466236054018",
+        "1574",
+        "893",
+        "0.56734434561626435",
+        "1700",
+        "987",
+        "0.58058823529411763",
+        "1630",
+        "925",
+        "0.56748466257668717",
+        "1675",
+        "971",
+        "0.5797014925373134",
+        "1617",
+        "968",
+        "0.59863945578231292",
+        "1662",
+        "922",
+        "0.55475330926594468",
+        "1698",
+        "983",
+        "0.57891637220259129",
+        "1664",
+        "949",
+        "0.5703125",
+        "1703",
+        "976",
+        "0.57310628302994715",
+        "1639",
+        "935",
+        "0.57046979865771807",
+        "1690",
+        "990",
+        "0.58579881656804733",
+        "1685",
+        "940",
+        "0.55786350148367958",
+        "1538",
+        "879",
+        "0.57152145643693109",
+        "1710",
+        "984",
+        "0.57543859649122808",
+        "1666",
+        "917",
+        "0.55042016806722693",
+        "1672",
+        "965",
+        "0.57715311004784686",
+        "1605",
+        "911",
+        "0.567601246105919",
+        "1693",
+        "966",
+        "0.570584760779681",
+        "1695",
+        "981",
+        "0.57876106194690269",
+        "1640",
+        "941",
+        "0.573780487804878",
+        "2019",
+        "1137",
+        "0.563150074294205",
+        "1956",
+        "1132",
+        "0.57873210633946826",
+        "2031",
+        "1172",
+        "0.57705563761693746",
+        "2037",
+        "1195",
+        "0.586647029945999"
+      ],
+      "test_ids": []
+    },
+    "Q10": {
+      "utc": "2026-12-21T12:36:26.3626312Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 197,
+      "mdx": "SELECT\n    NON EMPTY {\n        [Measures].[Order Count],\n        [Measures].[Canceled Order Count],\n        [Measures].[Shipping Cancellation Rate]\n    } ON COLUMNS,\n\n    NON EMPTY (\n        [DimDestination].[Market].[Market].MEMBERS\n        *\n        [DimTransactionType].[Transaction Type].[Transaction Type].MEMBERS\n    ) ON ROWS\n\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Shipping Cancellation Rate]",
+              "Shipping Cancellation Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Market].&[Africa]",
+              "Africa"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[CASH]",
+              "CASH"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Africa]",
+              "Africa"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[DEBIT]",
+              "DEBIT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Africa]",
+              "Africa"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[PAYMENT]",
+              "PAYMENT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Africa]",
+              "Africa"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[TRANSFER]",
+              "TRANSFER"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Europe]",
+              "Europe"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[CASH]",
+              "CASH"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Europe]",
+              "Europe"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[DEBIT]",
+              "DEBIT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Europe]",
+              "Europe"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[PAYMENT]",
+              "PAYMENT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Europe]",
+              "Europe"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[TRANSFER]",
+              "TRANSFER"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[LATAM]",
+              "LATAM"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[CASH]",
+              "CASH"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[LATAM]",
+              "LATAM"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[DEBIT]",
+              "DEBIT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[LATAM]",
+              "LATAM"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[PAYMENT]",
+              "PAYMENT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[LATAM]",
+              "LATAM"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[TRANSFER]",
+              "TRANSFER"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[CASH]",
+              "CASH"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[DEBIT]",
+              "DEBIT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[PAYMENT]",
+              "PAYMENT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[Pacific Asia]",
+              "Pacific Asia"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[TRANSFER]",
+              "TRANSFER"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[USCA]",
+              "USCA"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[CASH]",
+              "CASH"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[USCA]",
+              "USCA"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[DEBIT]",
+              "DEBIT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[USCA]",
+              "USCA"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[PAYMENT]",
+              "PAYMENT"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Market].&[USCA]",
+              "USCA"
+            ],
+            [
+              "[DimTransactionType].[Transaction Type].&[TRANSFER]",
+              "TRANSFER"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "405",
+        "0",
+        "0",
+        "1503",
+        "0",
+        "0",
+        "854",
+        "0",
+        "0",
+        "1092",
+        "165",
+        "0.15109890109890109",
+        "2035",
+        "0",
+        "0",
+        "7210",
+        "0",
+        "0",
+        "4312",
+        "0",
+        "0",
+        "5004",
+        "798",
+        "0.15947242206235013",
+        "1935",
+        "0",
+        "0",
+        "6535",
+        "0",
+        "0",
+        "3878",
+        "0",
+        "0",
+        "4833",
+        "767",
+        "0.15870060004138217",
+        "1935",
+        "0",
+        "0",
+        "6744",
+        "0",
+        "0",
+        "4134",
+        "0",
+        "0",
+        "4764",
+        "724",
+        "0.15197313182199831",
+        "939",
+        "0",
+        "0",
+        "3348",
+        "0",
+        "0",
+        "1908",
+        "0",
+        "0",
+        "2384",
+        "401",
+        "0.16820469798657717"
+      ],
+      "test_ids": []
+    },
+    "C01": {
+      "utc": "2026-12-21T12:38:50.4154128Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-01-01",
+      "mdx": "SELECT {[Measures].[Line Count], [Measures].[Distinct Orders], [Measures].[Quantity], [Measures].[Sales Before Discount], [Measures].[Discount Amount], [Measures].[Sales After Discount], [Measures].[Profit Amount], [Measures].[Order Count]} ON 0\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Line Count]",
+              "Line Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Quantity]",
+              "Quantity"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales Before Discount]",
+              "Sales Before Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Discount Amount]",
+              "Discount Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "180519",
+        "65752",
+        "384079",
+        "36784735.013380617",
+        "3730378.4025924844",
+        "33054402.380216189",
+        "3966902.9740502862",
+        "65752"
+      ],
+      "test_ids": [
+        "SV-01-01",
+        "SV-01-02",
+        "SV-01-03",
+        "SV-01-04",
+        "SV-01-05",
+        "SV-01-06",
+        "SV-01-07",
+        "SV-01-08"
+      ],
+      "cell_types": [
+        "System.UInt32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double",
+        "System.Double",
+        "System.Double",
+        "System.Int32"
+      ]
+    },
+    "C02": {
+      "utc": "2026-12-21T12:38:50.5124039Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-02-01",
+      "mdx": "SELECT {[Measures].[Sales Before Discount], [Measures].[Discount Amount], [Measures].[Sales After Discount], [Measures].[Profit Amount], [Measures].[Distinct Orders], [Measures].[Average Order Value]} ON 0\nFROM [DataCo]\nWHERE EXCEPT([DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS, {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]})",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales Before Discount]",
+              "Sales Before Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Discount Amount]",
+              "Discount Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "35214429.653478056",
+        "3569808.3224430769",
+        "31644665.075944092",
+        "3806420.6338691344",
+        "62897",
+        "503.11883040437687"
+      ],
+      "test_ids": [
+        "SV-02-01",
+        "SV-02-02",
+        "SV-02-03",
+        "SV-02-04",
+        "SV-02-05",
+        "SV-02-06"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double",
+        "System.Double",
+        "System.Double",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C03": {
+      "utc": "2026-12-21T12:38:50.5417722Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-03-01",
+      "mdx": "SELECT {[Measures].[Sales After Discount], [Measures].[Profit Amount], [Measures].[Distinct Orders]} ON 0\nFROM [DataCo]\nWHERE {[Order Date].[Calendar Month].&[2017]&[1]} * EXCEPT([DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS, {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]})",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "892168.54943622043",
+        "113146.16026157617",
+        "1685"
+      ],
+      "test_ids": [
+        "SV-03-01",
+        "SV-03-02",
+        "SV-03-03"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double",
+        "System.Int32"
+      ]
+    },
+    "C04": {
+      "utc": "2026-12-21T12:38:50.5587948Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-03-04",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[Order Date].[Calendar Month].&[2017]&[1]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1745",
+        "1685",
+        "940",
+        "0.55786350148367958"
+      ],
+      "test_ids": [
+        "SV-03-04",
+        "SV-03-05",
+        "SV-03-06",
+        "SV-03-07"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C05": {
+      "utc": "2026-12-21T12:38:50.5729487Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-03-08",
+      "mdx": "SELECT {[Measures].[Sales After Discount], [Measures].[Profit Amount], [Measures].[Distinct Orders]} ON 0\nFROM [DataCo]\nWHERE {[Shipping Date].[Calendar Month].&[2017]&[1]} * EXCEPT([DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS, {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]})",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "896972.59974386054",
+        "108056.86027274124",
+        "1682"
+      ],
+      "test_ids": [
+        "SV-03-08",
+        "SV-03-09",
+        "SV-03-10"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double",
+        "System.Int32"
+      ]
+    },
+    "C06": {
+      "utc": "2026-12-21T12:38:50.6242683Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-03-11",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[Shipping Date].[Calendar Month].&[2017]&[1]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1746",
+        "1682",
+        "938",
+        "0.55766944114149819"
+      ],
+      "test_ids": [
+        "SV-03-11",
+        "SV-03-12",
+        "SV-03-13",
+        "SV-03-14"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C07": {
+      "utc": "2026-12-21T12:38:50.6388902Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-04-01",
+      "mdx": "SELECT {[Measures].[Sales After Discount], [Measures].[Profit Amount], [Measures].[Quantity], [Measures].[Distinct Orders], [Measures].[Average Order Value]} ON 0\nFROM [DataCo]\nWHERE {[DimProduct].[Product Hierarchy].[Product].&[403]} * EXCEPT([DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS, {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]})",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Profit Amount]",
+              "Profit Amount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Quantity]",
+              "Quantity"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Distinct Orders]",
+              "Distinct Orders"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "2483852.7015680908",
+        "296711.09017270122",
+        "21263",
+        "17954",
+        "138.345366022507"
+      ],
+      "test_ids": [
+        "SV-04-01",
+        "SV-04-02",
+        "SV-04-03",
+        "SV-04-04",
+        "SV-04-05"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C08": {
+      "utc": "2026-12-21T12:38:50.6613959Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-04-06",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days], [Measures].[Shipping Cancellation Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimProduct].[Product Hierarchy].[Product].&[403]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Shipping Cancellation Rate]",
+              "Shipping Cancellation Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "test_ids": [
+        "SV-04-06"
+      ],
+      "cell_types": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "C09": {
+      "utc": "2026-12-21T12:38:50.6778607Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-05-01",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimDestination].[Destination Hierarchy].[Country].&[USCA]&[East of USA]&[Estados Unidos]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "2323",
+        "2219",
+        "1276",
+        "0.57503379900856244"
+      ],
+      "test_ids": [
+        "SV-05-01",
+        "SV-05-02",
+        "SV-05-03",
+        "SV-05-04"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C10": {
+      "utc": "2026-12-21T12:38:50.7365898Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-05-05",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimDestination].[Destination Hierarchy].[Country].&[USCA]&[South of  USA]&[Estados Unidos]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1345",
+        "1280",
+        "753",
+        "0.58828125"
+      ],
+      "test_ids": [
+        "SV-05-05",
+        "SV-05-06",
+        "SV-05-07",
+        "SV-05-08"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C11": {
+      "utc": "2026-12-21T12:38:50.7549143Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-05-09",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimDestination].[Destination Hierarchy].[Country].&[USCA]&[US Center]&[Estados Unidos]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1935",
+        "1852",
+        "1071",
+        "0.57829373650108"
+      ],
+      "test_ids": [
+        "SV-05-09",
+        "SV-05-10",
+        "SV-05-11",
+        "SV-05-12"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C12": {
+      "utc": "2026-12-21T12:38:50.7725330Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-05-13",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimDestination].[Destination Hierarchy].[Country].&[USCA]&[West of USA]&[Estados Unidos]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "2667",
+        "2536",
+        "1451",
+        "0.57216088328075709"
+      ],
+      "test_ids": [
+        "SV-05-13",
+        "SV-05-14",
+        "SV-05-15",
+        "SV-05-16"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double"
+      ]
+    },
+    "C13": {
+      "utc": "2026-12-21T12:38:50.7881151Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-06-01",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Canceled Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days]} ON 0\nFROM [DataCo]\nWHERE {[DimShippingMode].[Shipping Mode].&[First Class]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "10079",
+        "477",
+        "9602",
+        "9602",
+        "1",
+        "2"
+      ],
+      "test_ids": [
+        "SV-06-01",
+        "SV-06-02",
+        "SV-06-03",
+        "SV-06-04",
+        "SV-06-05",
+        "SV-06-06"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C14": {
+      "utc": "2026-12-21T12:38:50.8078125Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-06-07",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Canceled Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days]} ON 0\nFROM [DataCo]\nWHERE {[DimShippingMode].[Shipping Mode].&[Same Day]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "3571",
+        "164",
+        "3407",
+        "1648",
+        "0.48371000880540066",
+        "0.48371000880540066"
+      ],
+      "test_ids": [
+        "SV-06-07",
+        "SV-06-08",
+        "SV-06-09",
+        "SV-06-10",
+        "SV-06-11",
+        "SV-06-12"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C15": {
+      "utc": "2026-12-21T12:38:50.8209639Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-06-13",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Canceled Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days]} ON 0\nFROM [DataCo]\nWHERE {[DimShippingMode].[Shipping Mode].&[Second Class]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "12778",
+        "522",
+        "12256",
+        "9803",
+        "0.799853133159269",
+        "4.0029373368146217"
+      ],
+      "test_ids": [
+        "SV-06-13",
+        "SV-06-14",
+        "SV-06-15",
+        "SV-06-16",
+        "SV-06-17",
+        "SV-06-18"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C16": {
+      "utc": "2026-12-21T12:38:50.8332866Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-06-19",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Canceled Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days]} ON 0\nFROM [DataCo]\nWHERE {[DimShippingMode].[Shipping Mode].&[Standard Class]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "39324",
+        "1692",
+        "37632",
+        "14995",
+        "0.39846407312925169",
+        "3.9945525085034013"
+      ],
+      "test_ids": [
+        "SV-06-19",
+        "SV-06-20",
+        "SV-06-21",
+        "SV-06-22",
+        "SV-06-23",
+        "SV-06-24"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C17": {
+      "utc": "2026-12-21T12:38:50.8453344Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-06-25",
+      "mdx": "SELECT {[Measures].[Order Count], [Measures].[Canceled Order Count], [Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days]} ON 0\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Order Count]",
+              "Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Canceled Order Count]",
+              "Canceled Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "65752",
+        "2855",
+        "62897",
+        "36048",
+        "0.57312749415711406",
+        "3.5015183554064584"
+      ],
+      "test_ids": [
+        "SV-06-25",
+        "SV-06-26",
+        "SV-06-27",
+        "SV-06-28",
+        "SV-06-29",
+        "SV-06-30"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C18": {
+      "utc": "2026-12-21T12:38:50.8764198Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-07-01",
+      "mdx": "SELECT {[Measures].[Profit Margin], [Measures].[Average Order Value]} ON 0\nFROM [DataCo]\nWHERE EXCEPT([DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS, {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]})",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Profit Margin]",
+              "Profit Margin"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Order Value]",
+              "Average Order Value"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "0.12028633024663393",
+        "503.11883040437687"
+      ],
+      "test_ids": [
+        "SV-07-01",
+        "SV-07-02"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C19": {
+      "utc": "2026-12-21T12:38:50.8874524Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-07-03",
+      "mdx": "SELECT {[Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days], [Measures].[Shipping Cancellation Rate]} ON 0\nFROM [DataCo]",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Shipping Cancellation Rate]",
+              "Shipping Cancellation Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "0.57312749415711406",
+        "3.5015183554064584",
+        "0.043420732449203067"
+      ],
+      "test_ids": [
+        "SV-07-03",
+        "SV-07-04",
+        "SV-07-05"
+      ],
+      "cell_types": [
+        "System.Double",
+        "System.Double",
+        "System.Double"
+      ]
+    },
+    "C20": {
+      "utc": "2026-12-21T12:38:50.8978731Z",
+      "source": "reports/ssas_validation/reference_tests.json",
+      "line": "SV-07-06",
+      "mdx": "SELECT {[Measures].[Eligible Order Count], [Measures].[Late Order Count], [Measures].[Late Delivery Rate], [Measures].[Average Actual Shipping Days], [Measures].[Shipping Cancellation Rate]} ON 0\nFROM [DataCo]\nWHERE {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Average Actual Shipping Days]",
+              "Average Actual Shipping Days"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Shipping Cancellation Rate]",
+              "Shipping Cancellation Rate"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "0",
+        "0",
+        null,
+        null,
+        "1"
+      ],
+      "test_ids": [
+        "SV-07-06",
+        "SV-07-07",
+        "SV-07-08",
+        "SV-07-09",
+        "SV-07-10"
+      ],
+      "cell_types": [
+        "System.Int32",
+        "System.Int32",
+        null,
+        null,
+        "System.Double"
+      ]
+    },
+    "Q02_Africa": {
+      "utc": "2026-12-21T12:38:50.9378317Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 20,
+      "mdx": "WITH\nMEMBER [Measures].[Sales Contribution] AS\n    IIF(\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].DefaultMember\n        ) = 0,\n        NULL,\n        [Measures].[Sales After Discount]\n        /\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].DefaultMember\n        )\n    ),\n    FORMAT_STRING = \"0.00%\"\n\nSELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Sales Contribution]\n    } ON COLUMNS,\n\n    NON EMPTY\n    DRILLDOWNLEVEL(\n        [DimDestination].[Destination Hierarchy].[Market].MEMBERS\n    ) ON ROWS\n\nFROM (SELECT {[DimDestination].[Destination Hierarchy].[Market].&[Africa]} ON 0 FROM [DataCo])\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Sales After Discount]",
+              "Sales After Discount"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Sales Contribution]",
+              "Sales Contribution"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Market].&[Africa]",
+              "Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+              "Central Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+              "East Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+              "North Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+              "Southern Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+              "West Africa"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "1982179.8719051024",
+        "0.062638674391025",
+        "282261.69299297215",
+        "0.00891972445641538",
+        "326530.04383578338",
+        "0.010318644329214524",
+        "547332.81606487371",
+        "0.017296211375640368",
+        "194755.68210308129",
+        "0.0061544554709517937",
+        "631299.63690839172",
+        "0.019949638758802929"
+      ],
+      "test_ids": []
+    },
+    "Q08_2016": {
+      "utc": "2026-12-21T12:38:50.9528906Z",
+      "source": "ssas/analysis/DataCo_Business_Analysis.mdx",
+      "line": 151,
+      "mdx": "WITH\nMEMBER [Measures].[Market Name] AS\n    ANCESTOR(\n        [DimDestination].[Destination Hierarchy].CURRENTMEMBER,\n        [DimDestination].[Destination Hierarchy].[Market]\n    ).NAME\n\nSELECT\n    {\n        [Measures].[Market Name],\n        [Measures].[Eligible Order Count],\n        [Measures].[Late Order Count],\n        [Measures].[Late Delivery Rate]\n    } ON COLUMNS,\n\n    ORDER(\n        FILTER(\n            NONEMPTY(\n                [DimDestination].[Destination Hierarchy].[Region].MEMBERS,\n                [Measures].[Eligible Order Count]\n            ),\n            [Measures].[Eligible Order Count] >= 100\n        ),\n        [Measures].[Late Delivery Rate],\n        BDESC\n    ) ON ROWS\n\nFROM [DataCo]\nWHERE {[Order Date].[Calendar Year].&[2016]}",
+      "axes": [
+        [
+          [
+            [
+              "[Measures].[Market Name]",
+              "Market Name"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Eligible Order Count]",
+              "Eligible Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Order Count]",
+              "Late Order Count"
+            ]
+          ],
+          [
+            [
+              "[Measures].[Late Delivery Rate]",
+              "Late Delivery Rate"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+              "Central Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+              "East Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[South of  USA]",
+              "South of  USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[South Asia]",
+              "South Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[West Asia]",
+              "West Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Eastern Asia]",
+              "Eastern Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[US Center]",
+              "US Center"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Eastern Europe]",
+              "Eastern Europe"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Southeast Asia]",
+              "Southeast Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[East of USA]",
+              "East of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+              "North Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Oceania]",
+              "Oceania"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[West of USA]",
+              "West of USA"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+              "Southern Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Pacific Asia]&[Central Asia]",
+              "Central Asia"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+              "West Africa"
+            ]
+          ],
+          [
+            [
+              "[DimDestination].[Destination Hierarchy].[Region].&[USCA]&[Canada]",
+              "Canada"
+            ]
+          ]
+        ]
+      ],
+      "values": [
+        "Africa",
+        "487",
+        "293",
+        "0.60164271047227924",
+        "Africa",
+        "522",
+        "313",
+        "0.59961685823754785",
+        "USCA",
+        "1280",
+        "753",
+        "0.58828125",
+        "Pacific Asia",
+        "1348",
+        "788",
+        "0.58456973293768544",
+        "Pacific Asia",
+        "1664",
+        "971",
+        "0.58353365384615385",
+        "Pacific Asia",
+        "980",
+        "568",
+        "0.57959183673469383",
+        "USCA",
+        "1852",
+        "1071",
+        "0.57829373650108",
+        "Europe",
+        "1095",
+        "633",
+        "0.57808219178082187",
+        "Pacific Asia",
+        "1317",
+        "760",
+        "0.57706909643128323",
+        "USCA",
+        "2219",
+        "1276",
+        "0.57503379900856244",
+        "Africa",
+        "905",
+        "520",
+        "0.574585635359116",
+        "Pacific Asia",
+        "1831",
+        "1052",
+        "0.57454942654287278",
+        "USCA",
+        "2536",
+        "1451",
+        "0.57216088328075709",
+        "Africa",
+        "346",
+        "197",
+        "0.569364161849711",
+        "Pacific Asia",
+        "156",
+        "85",
+        "0.54487179487179482",
+        "Africa",
+        "1034",
+        "557",
+        "0.53868471953578334",
+        "USCA",
+        "253",
+        "135",
+        "0.53359683794466406"
+      ],
+      "test_ids": []
+    }
+  },
+  "q02_explicit_member_original_check": {
+    "utc": "2026-12-21T12:45:21.1332021Z",
+    "mdx": "WITH\nMEMBER [Measures].[Sales Contribution] AS\n    IIF(\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].[Market].&[Africa]\n        ) = 0,\n        NULL,\n        [Measures].[Sales After Discount]\n        /\n        (\n            [Measures].[Sales After Discount],\n            [DimDestination].[Destination Hierarchy].[Market].&[Africa]\n        )\n    ),\n    FORMAT_STRING = \"0.00%\"\n\nSELECT\n    NON EMPTY {\n        [Measures].[Sales After Discount],\n        [Measures].[Sales Contribution]\n    } ON COLUMNS,\n\n    NON EMPTY\n    DRILLDOWNLEVEL(\n        [DimDestination].[Destination Hierarchy].[Market].MEMBERS\n    ) ON ROWS\n\nFROM (SELECT {[DimDestination].[Destination Hierarchy].[Market].&[Africa]} ON 0 FROM [DataCo])\n\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+    "rows": [
+      {
+        "Sales": 1982179.8719051024,
+        "member": "Africa",
+        "Share": 1,
+        "ShareFormatted": "100.00%"
+      },
+      {
+        "Sales": 282261.69299297215,
+        "member": "Central Africa",
+        "Share": 0.142399636376938,
+        "ShareFormatted": "14.24%"
+      },
+      {
+        "Sales": 326530.0438357834,
+        "member": "East Africa",
+        "Share": 0.16473280173203986,
+        "ShareFormatted": "16.47%"
+      },
+      {
+        "Sales": 547332.8160648737,
+        "member": "North Africa",
+        "Share": 0.2761267147460357,
+        "ShareFormatted": "27.61%"
+      },
+      {
+        "Sales": 194755.6821030813,
+        "member": "Southern Africa",
+        "Share": 0.09825328410579547,
+        "ShareFormatted": "9.83%"
+      },
+      {
+        "Sales": 631299.6369083917,
+        "member": "West Africa",
+        "Share": 0.31848756303919096,
+        "ShareFormatted": "31.85%"
+      }
+    ]
+  },
+  "q02_explicit_market_set_follow_up": [
+    {
+      "markets": [
+        "Africa"
+      ],
+      "catalog": "DataCo_SSAS_NaturalKeys",
+      "mdx": "WITH\nSET [Selected Markets] AS {\n    [DimDestination].[Destination Hierarchy].[Market].&[Africa]\n}\nMEMBER [Measures].[Selected Market Sales] AS\n    SUM([Selected Markets], [Measures].[Sales After Discount])\nMEMBER [Measures].[Sales Contribution] AS\n    IIF(\n        [Measures].[Selected Market Sales] = 0,\n        NULL,\n        [Measures].[Sales After Discount] / [Measures].[Selected Market Sales]\n    ),\n    FORMAT_STRING = \"0.00%\"\nSELECT\n    {[Measures].[Sales After Discount], [Measures].[Sales Contribution]} ON COLUMNS,\n    NON EMPTY DRILLDOWNLEVEL([Selected Markets]) ON ROWS\nFROM [DataCo]\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "cube": "DataCo",
+      "utc": "2026-12-21T12:54:45.7507497Z",
+      "rows": [
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Market].&[Africa]",
+          "share_display": "100.00%",
+          "member": "Africa",
+          "share": "1",
+          "sales": "1982179.8719051024"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+          "share_display": "14.24%",
+          "member": "Central Africa",
+          "share": "0.142399636376938",
+          "sales": "282261.69299297215"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+          "share_display": "16.47%",
+          "member": "East Africa",
+          "share": "0.16473280173203986",
+          "sales": "326530.04383578338"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+          "share_display": "27.61%",
+          "member": "North Africa",
+          "share": "0.27612671474603567",
+          "sales": "547332.81606487371"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+          "share_display": "9.83%",
+          "member": "Southern Africa",
+          "share": "0.098253284105795466",
+          "sales": "194755.68210308129"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+          "share_display": "31.85%",
+          "member": "West Africa",
+          "share": "0.31848756303919096",
+          "sales": "631299.63690839172"
+        }
+      ]
+    },
+    {
+      "markets": [
+        "Africa",
+        "Europe"
+      ],
+      "catalog": "DataCo_SSAS_NaturalKeys",
+      "mdx": "WITH\nSET [Selected Markets] AS {\n    [DimDestination].[Destination Hierarchy].[Market].&[Africa],\n    [DimDestination].[Destination Hierarchy].[Market].&[Europe]\n}\nMEMBER [Measures].[Selected Market Sales] AS\n    SUM([Selected Markets], [Measures].[Sales After Discount])\nMEMBER [Measures].[Sales Contribution] AS\n    IIF(\n        [Measures].[Selected Market Sales] = 0,\n        NULL,\n        [Measures].[Sales After Discount] / [Measures].[Selected Market Sales]\n    ),\n    FORMAT_STRING = \"0.00%\"\nSELECT\n    {[Measures].[Sales After Discount], [Measures].[Sales Contribution]} ON COLUMNS,\n    NON EMPTY DRILLDOWNLEVEL([Selected Markets]) ON ROWS\nFROM [DataCo]\nWHERE EXCEPT(\n    [DimDeliveryStatus].[Delivery Status].[Delivery Status].MEMBERS,\n    {[DimDeliveryStatus].[Delivery Status].&[Shipping canceled]}\n)",
+      "cube": "DataCo",
+      "utc": "2026-12-21T12:54:45.9962839Z",
+      "rows": [
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Market].&[Africa]",
+          "share_display": "17.49%",
+          "member": "Africa",
+          "share": "0.17494120000192745",
+          "sales": "1982179.8719051024"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Central Africa]",
+          "share_display": "2.49%",
+          "member": "Central Africa",
+          "share": "0.024911563267619657",
+          "sales": "282261.69299297215"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[East Africa]",
+          "share_display": "2.88%",
+          "member": "East Africa",
+          "share": "0.028818554014682644",
+          "sales": "326530.04383578338"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[North Africa]",
+          "share_display": "4.83%",
+          "member": "North Africa",
+          "share": "0.048305938830261394",
+          "sales": "547332.81606487371"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[Southern Africa]",
+          "share_display": "1.72%",
+          "member": "Southern Africa",
+          "share": "0.017188547425598163",
+          "sales": "194755.68210308129"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Africa]&[West Africa]",
+          "share_display": "5.57%",
+          "member": "West Africa",
+          "share": "0.055716596463765582",
+          "sales": "631299.63690839172"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Market].&[Europe]",
+          "share_display": "82.51%",
+          "member": "Europe",
+          "share": "0.82505879999807263",
+          "sales": "9348369.3176698145"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Eastern Europe]",
+          "share_display": "5.93%",
+          "member": "Eastern Europe",
+          "share": "0.059316714155221169",
+          "sales": "672090.94749968813"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Northern Europe]",
+          "share_display": "16.45%",
+          "member": "Northern Europe",
+          "share": "0.16454944551140904",
+          "sales": "1864435.5864842974"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Southern Europe]",
+          "share_display": "15.49%",
+          "member": "Southern Europe",
+          "share": "0.15493402365082057",
+          "sales": "1755487.5761143859"
+        },
+        {
+          "unique_name": "[DimDestination].[Destination Hierarchy].[Region].&[Europe]&[Western Europe]",
+          "share_display": "44.63%",
+          "member": "Western Europe",
+          "share": "0.44625861668062189",
+          "sales": "5056355.2075714432"
+        }
+      ]
+    }
+  ]
+}

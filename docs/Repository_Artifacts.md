@@ -35,7 +35,7 @@ Current technical authority: the actual SQL/SSIS/SSAS Natural Keys implementatio
 | reports/mining/, notebooks/DataCo_Mining_*.ipynb, scripts/dataco_mining/, requirements-mining*.txt | Active / evidence | Official classification, frozen results, reproduction tools and historical pilots |
 | DataCo_Mining_Handoff.zip and DataCo_Mining_Handoff.zip.sha256 | Active handoff | Mining results, verifier and reproduction instructions |
 | data/mining/ | Internal / excluded | Private cohort, split IDs, predictions and fitted binaries |
-| SQL/SSAS and BI clients | Pending verification | Fresh SQL/MDX and connected-client refresh need an authenticated instance |
+| reports/runtime_acceptance/2026-12-21/ | Current runtime evidence | Local SQL, SSIS validation, MDX, Excel and Power BI checks, with the original SSAS outcomes, pre-approval preview and official 90/90 assessment |
 | Other docs/images/SSIS_* and DataCo_DW_Schema.png | Legacy | Earlier staging/two-fact execution and schema screenshots |
 | docs/images/Excel_*.png | Active preparation evidence | Source-based Excel preparation, not cube-connected analysis |
 | scripts/ssis_acceptance.py, scripts/ssis_capture.ps1 | Legacy helpers | Historical staging comparator/capture; current acceptance does not require running them |

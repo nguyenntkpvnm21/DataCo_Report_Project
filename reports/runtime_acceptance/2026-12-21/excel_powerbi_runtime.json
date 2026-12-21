@@ -1,0 +1,246 @@
+{
+  "tested_commit": "84a7077640bb04bbf4f422bfc7b417afc613baa9",
+  "excel": {
+    "preparation_opened": true,
+    "preparation_sheets": 12,
+    "olap_refresh_all": true,
+    "method": "Excel Desktop on a temporary OLAP copy; per-PivotTable refresh and comparison to the reviewed published cache",
+    "utc": "2026-12-21T12:37:07.6539550Z",
+    "pivot_tables": [
+      {
+        "sheet": "Q01_SalesTrend",
+        "rows": 41,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:02",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q02_MarketSales",
+        "rows": 32,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:03",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q03_Top10Products",
+        "rows": 13,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:03",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q04_CategoryProfitability",
+        "rows": 55,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:04",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q05_CustomerSegment",
+        "rows": 7,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:04",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q06_ShippingPerformance",
+        "rows": 6,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:05",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q07_LateByShippingMode",
+        "rows": 6,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:05",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q08_LateByRegion",
+        "rows": 30,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:06",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q09_LateTrend",
+        "rows": 43,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:06",
+        "pivot": "PivotTable1"
+      },
+      {
+        "sheet": "Q10_CancellationRate",
+        "rows": 27,
+        "refreshed": true,
+        "stamp": "12/21/2026 19:37:07",
+        "pivot": "PivotTable1"
+      }
+    ],
+    "checks_by_sheet": {
+      "Q01_SalesTrend": {
+        "numeric_cells": 76,
+        "text_cells": 48,
+        "max_abs_difference_from_reviewed_cache": "1.75E-7"
+      },
+      "Q02_MarketSales": {
+        "numeric_cells": 58,
+        "text_cells": 40,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q03_Top10Products": {
+        "numeric_cells": 10,
+        "text_cells": 14,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q04_CategoryProfitability": {
+        "numeric_cells": 156,
+        "text_cells": 58,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q05_CustomerSegment": {
+        "numeric_cells": 12,
+        "text_cells": 10,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q06_ShippingPerformance": {
+        "numeric_cells": 15,
+        "text_cells": 9,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q07_LateByShippingMode": {
+        "numeric_cells": 15,
+        "text_cells": 9,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q08_LateByRegion": {
+        "numeric_cells": 87,
+        "text_cells": 39,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q09_LateTrend": {
+        "numeric_cells": 114,
+        "text_cells": 46,
+        "max_abs_difference_from_reviewed_cache": "0"
+      },
+      "Q10_CancellationRate": {
+        "numeric_cells": 78,
+        "text_cells": 30,
+        "max_abs_difference_from_reviewed_cache": "0"
+      }
+    }
+  },
+  "power_bi": {
+    "method": "Power BI Desktop Live Connection on a temporary PBIX copy; rendered values read via accessibility",
+    "local_pbix_sha256": "4c9f10531dd7c5088b932178c445431e0d8978a5ea28ae2d5153876fa69ffc49",
+    "captures_utc": {
+      "pbi_All_Sales": "2026-12-21T12:40:14.4019235Z",
+      "pbi_All_Product": "2026-12-21T12:40:10.5024133Z",
+      "pbi_All_Shipping": "2026-12-21T12:40:06.5693709Z",
+      "pbi_Region_Africa": "2026-12-21T12:43:52.9698928Z",
+      "pbi_Region_All": "2026-12-21T12:44:01.2960933Z",
+      "pbi_Shipping_2016": "2026-12-21T12:44:14.9454092Z",
+      "pbi_Sales_Final_Reset": "2026-12-21T12:46:12.0396135Z",
+      "pbi_Shipping_Final_Reset": "2026-12-21T12:46:14.7022810Z"
+    },
+    "tests": {
+      "PBI-01": {
+        "sales": true,
+        "product": true,
+        "shipping": true
+      },
+      "PBI-02": {
+        "all": "Region Central Africa. Sales After Discount 282,261.69 (0.89%).",
+        "Africa": "Region Central Africa. Sales After Discount 282,261.69 (14.24%)."
+      },
+      "PBI-03": {
+        "bars": 10,
+        "first": "5964765.443450397",
+        "last": "572527.5"
+      },
+      "PBI-04": {
+        "year": 2016,
+        "present": 17,
+        "excluded_below_100": [
+          "Northern Europe: 33",
+          "Southern Europe: 50",
+          "Western Europe: 47"
+        ],
+        "top": "Select Row Africa Central Africa 487 293 60.16%"
+      },
+      "PBI-05": {
+        "eligible": 62897,
+        "late": 36048,
+        "late_rate": "57.31%",
+        "canceled": 2855,
+        "all_orders": 65752,
+        "cancel_rate": "4.34%",
+        "all_restored": true
+      }
+    },
+    "top10_sales_descending": [
+      "5964765.443450397",
+      "3805977.2707611183",
+      "3546428.2746516173",
+      "3151671.159327019",
+      "2706768.5",
+      "2666730.681619999",
+      "2485575.577142516",
+      "2483852.701568091",
+      "1092050.6465439666",
+      "572527.5"
+    ],
+    "donut_regions_all": [
+      "Region Western Europe. Sales After Discount 5,056,355.21 (15.98%).",
+      "Region Central America. Sales After Discount 4,884,996.05 (15.44%).",
+      "Region South America. Sales After Discount 2,528,275.12 (7.99%).",
+      "Region Northern Europe. Sales After Discount 1,864,435.59 (5.89%).",
+      "Region Southern Europe. Sales After Discount 1,755,487.58 (5.55%).",
+      "Region Oceania. Sales After Discount 1,736,607.78 (5.49%).",
+      "Region Southeast Asia. Sales After Discount 1,665,459.92 (5.26%).",
+      "Region Caribbean. Sales After Discount 1,416,576.00 (4.48%).",
+      "Region South Asia. Sales After Discount 1,347,836.99 (4.26%).",
+      "Region West of USA. Sales After Discount 1,339,329.53 (4.23%).",
+      "Region Eastern Asia. Sales After Discount 1,282,401.20 (4.05%).",
+      "Region East of USA. Sales After Discount 1,179,786.03 (3.73%).",
+      "Region West Asia. Sales After Discount 1,009,425.91 (3.19%).",
+      "Region US Center. Sales After Discount 995,156.93 (3.14%).",
+      "Region South of USA. Sales After Discount 673,490.44 (2.13%).",
+      "Region Eastern Europe. Sales After Discount 672,090.95 (2.12%).",
+      "Region West Africa. Sales After Discount 631,299.64 (1.99%).",
+      "Region North Africa. Sales After Discount 547,332.82 (1.73%).",
+      "Region East Africa. Sales After Discount 326,530.04 (1.03%).",
+      "Region Central Africa. Sales After Discount 282,261.69 (0.89%).",
+      "Region Southern Africa. Sales After Discount 194,755.68 (0.62%).",
+      "Region Canada. Sales After Discount 159,215.51 (0.5%).",
+      "Region Central Asia. Sales After Discount 95,558.48 (0.3%)."
+    ],
+    "donut_regions_africa": [
+      "Region West Africa. Sales After Discount 631,299.64 (31.85%).",
+      "Region North Africa. Sales After Discount 547,332.82 (27.61%).",
+      "Region East Africa. Sales After Discount 326,530.04 (16.47%).",
+      "Region Central Africa. Sales After Discount 282,261.69 (14.24%).",
+      "Region Southern Africa. Sales After Discount 194,755.68 (9.83%)."
+    ],
+    "q08_year_2016_rows": [
+      "Select Row Africa Central Africa 487 293 60.16%",
+      "Select Row Africa East Africa 522 313 59.96%",
+      "Select Row USCA South of USA 1,280 753 58.83%",
+      "Select Row Pacific Asia South Asia 1,348 788 58.46%",
+      "Select Row Pacific Asia West Asia 1,664 971 58.35%",
+      "Select Row Pacific Asia Eastern Asia 980 568 57.96%",
+      "Select Row USCA US Center 1,852 1,071 57.83%",
+      "Select Row Europe Eastern Europe 1,095 633 57.81%",
+      "Select Row Pacific Asia Southeast Asia 1,317 760 57.71%",
+      "Select Row USCA East of USA 2,219 1,276 57.50%",
+      "Select Row Africa North Africa 905 520 57.46%",
+      "Select Row Pacific Asia Oceania 1,831 1,052 57.45%",
+      "Select Row USCA West of USA 2,536 1,451 57.22%",
+      "Select Row Africa Southern Africa 346 197 56.94%",
+      "Select Row Pacific Asia Central Asia 156 85 54.49%",
+      "Select Row Africa West Africa 1,034 557 53.87%",
+      "Select Row USCA Canada 253 135 53.36%"
+    ]
+  }
+}

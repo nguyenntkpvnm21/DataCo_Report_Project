@@ -13,6 +13,6 @@ Active project/catalog: `DataCo_SSAS_NaturalKeys`; cube: `DataCo`. The relationa
 
 Unfiltered controls: 180519 items, 65752 distinct orders, sales after discount 33054402.38 at display precision. Main sales excludes Shipping canceled and has 62897 orders and sales 31644665.08. February 2018 has zero orders placed and 248 shipped. Order Delivery has no Product relationship; IgnoreUnrelatedDimensions is false, so unsupported product-level delivery cells are empty.
 
-Q02's shipped query has full market scope. For a selected-market comparison, restrict the cube using a subselect before evaluating its All/default-member denominator; restricting only visible rows does not redefine the denominator. Preserve the same time, status and other analytical scope. Validate a filtered variant on SSAS before claiming it is executed. See `analysis/mdx/README.md`.
+Q02's shipped query has full market scope. For a selected geographical scope, aggregate the selected members explicitly in the denominator and apply the same time, status and other filters to the numerator. In the live Africa check, a subselect with `.DefaultMember` still used the full-market denominator. See [the tested MDX examples](../analysis/mdx/README.md#q02-contribution-in-a-selected-geographical-scope).
 
 Saved screenshots document prior Natural Keys execution. They are not a fresh runtime query, and do not close all ninety validation contexts. The older `ssas/DataCo_SSAS/` project and its validation MDX/SQL are historical references.

@@ -237,7 +237,7 @@ The December 18 group task uses the same ten questions across SSAS Manual, MDX, 
 - Q01–Q05 exclude Shipping canceled.
 - Q06–Q09 use the order-level and eligible-order measures without an additional Delivery Status filter.
 - Q10 includes all orders to preserve the correct cancellation denominator.
-- Q02 uses the entire selected analytical market-scope total. The shipped full-scope MDX uses the hierarchy default member; selected-market variants need a subselect, since an axis-only restriction does not redefine that denominator. See `analysis/mdx/README.md`.
+- Q02 uses the total of the selected analytical scope. The shipped full-scope MDX uses the hierarchy default member. For a selected geographical scope, explicitly aggregate the selected members in the denominator as shown in [the tested MDX example](analysis/mdx/README.md).
 - Q03 returns ten eligible products by sales; profit/quantity and ProductId tie-breaking are optional. The current CSV has no rank-10/rank-11 tie. Q04 requires sales/profit/margin without mandatory median screening.
 - Q08 ranks Region nodes with at least 100 Eligible Orders, displays Market context and ranks by late rate descending. Country ranking is not required.
 
@@ -282,7 +282,7 @@ The repository contains the technical products below. See `docs/Repository_Artif
 | `DataCo_Mining_Handoff.zip` and `.sha256` sidecar | Mining code, notebooks, metrics, figures and reproduction instructions |
 | Report on Google Docs | Working report; final DOCX/PDF are exported for Google Drive submission, outside this Git repository |
 
-Excel contains ten connected PivotTables with cached results and ten screenshots. Power BI contains three pages and sixteen screenshots. Power BI configuration and saved evidence were accepted. Independent runtime verification remains PARTIAL.
+Excel contains ten connected PivotTables and ten screenshots. Power BI contains three pages and sixteen screenshots. Excel Refresh All and the five Power BI Live Connection tests passed on temporary copies. The [runtime acceptance evidence](reports/runtime_acceptance/2026-12-21/README.md) records 90 SSAS passes, with 56 exact and 34 within numerical tolerance.
 
 ### Local setup
 
